@@ -15,6 +15,7 @@
     <title>Admin Panel | Frontline Map</title>
 
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 
 
@@ -760,6 +761,85 @@
 
 
 
+        /* INCIDENT MARKER ADMIN */
+        .incident-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .incident-controls-grid select {
+            width: 100%;
+            background: #151a20;
+            border: 1px solid #3b4652;
+            border-radius: 3px;
+            padding: 12px;
+            color: white;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        #incident-placement-map {
+            width: 100%;
+            height: 430px;
+            border: 1px solid #3b4652;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #151a20;
+            z-index: 1;
+        }
+        .incident-help, .incident-status {
+            color: #aab5c0;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 10px 0 14px;
+        }
+        .incident-status { white-space: pre-wrap; }
+        .incident-draft-list { margin: 12px 0 16px; }
+        .incident-draft-row, .incident-group-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #39434e;
+        }
+        .incident-draft-row:last-child, .incident-group-item:last-child { border-bottom: none; }
+        .incident-draft-info, .incident-group-info { min-width: 0; }
+        .incident-draft-info strong, .incident-group-info strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .incident-draft-info small, .incident-group-info small {
+            color: #9ba8b5;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+        .incident-draft-row button, .incident-group-item button {
+            flex: 0 0 auto;
+            padding: 8px 11px;
+            font-size: 10px;
+        }
+        .incident-marker-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #263746;
+            box-shadow: 0 1px 5px #000a;
+            font-size: 17px;
+            line-height: 1;
+        }
+        .incident-marker-icon.draft { background: #9b6a22; }
+        .incident-div-icon { background: transparent; border: 0; }
+        @media (max-width: 700px) {
+            .incident-controls-grid { grid-template-columns: 1fr; gap: 0; }
+            #incident-placement-map { height: 360px; }
+            .incident-draft-row, .incident-group-item { align-items: flex-start; }
+        }
+
         @media (max-width: 600px) {
 
             .admin-group > summary {
@@ -1020,6 +1100,66 @@
 
 
 
+
+
+        <!-- INCIDENT MARKER MANAGEMENT -->
+        <details class="admin-group" id="incidents-group" open>
+            <summary>
+                <span>INCIDENT MARKERS</span>
+                <span class="group-summary-hint">Link map icons to news and manage marker groups</span>
+            </summary>
+            <div class="admin-group-content">
+                <div class="panel">
+                    <h2>ADD MARKERS TO A NEWS ITEM</h2>
+                    <div class="incident-controls-grid">
+                        <div>
+                            <label for="incident-news-select">Linked news</label>
+                            <select id="incident-news-select" required>
+                                <option value="">Loading news...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="incident-type-select">Incident type</label>
+                            <select id="incident-type-select">
+                                <option value="firefight">⚔️ Firefight</option>
+                                <option value="bombardment">💥 Bombardment / shelling</option>
+                                <option value="capture">🚩 Territory captured</option>
+                                <option value="announcement">📢 Government announcement</option>
+                                <option value="aircraft">✈️ Aircraft / airstrike</option>
+                                <option value="armored">🛡️ Tanks / armored vehicles</option>
+                                <option value="arrest">🚔 Arrests</option>
+                                <option value="explosion">💣 Explosion</option>
+                                <option value="drone">🛸 Drone activity</option>
+                                <option value="missile">🚀 Missile launch / impact</option>
+                                <option value="air_defense">🎯 Air defense</option>
+                                <option value="infrastructure">🏚️ Infrastructure damage</option>
+                                <option value="humanitarian">🆘 Humanitarian / evacuation</option>
+                                <option value="other">📍 Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="incident-map-date-select">Frontline map date</label>
+                            <select id="incident-map-date-select" required>
+                                <option value="">Loading map dates...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="incident-help">Choose a news item and incident type, then click the map to place as many icons as needed. You can change the incident type between clicks. Click a draft icon or use REMOVE to undo it. Nothing is saved until you press SAVE MARKERS. The public archive displays icons for the 10 most recent news items that have markers; older groups remain stored for historical dates.</p>
+                    <div id="incident-placement-map" aria-label="Click the map to place incident markers"></div>
+                    <div id="incident-draft-list" class="incident-draft-list">No markers added yet.</div>
+                    <div class="form-buttons">
+                        <button type="button" id="save-incident-markers-button" disabled>SAVE MARKERS (0)</button>
+                        <button type="button" class="secondary" id="clear-incident-drafts-button" disabled>CLEAR DRAFTS</button>
+                    </div>
+                    <div id="incident-admin-status" class="incident-status" role="status"></div>
+                </div>
+                <div class="panel">
+                    <h2>SAVED MARKER GROUPS</h2>
+                    <p class="incident-help">Each group contains all current icons linked to one news item. Deleting a group removes its current markers and updates today's snapshot; previously archived dates remain unchanged.</p>
+                    <div id="incident-groups-list">Loading marker groups...</div>
+                </div>
+            </div>
+        </details>
 
 
         <!-- FRONTLINE DATE ARCHIVE -->
@@ -1364,6 +1504,8 @@
 
 
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 
@@ -1546,6 +1688,43 @@ const mapArchiveStatus = document.getElementById('map-archive-status');
 const adminMapArchiveList = document.getElementById('admin-map-archive-list');
 
 const saveMapVersionButton = document.getElementById('save-map-version-button');
+
+// INCIDENT MARKER ADMIN ELEMENTS
+const incidentNewsSelect = document.getElementById('incident-news-select');
+const incidentTypeSelect = document.getElementById('incident-type-select');
+const incidentMapDateSelect = document.getElementById('incident-map-date-select');
+const incidentDraftList = document.getElementById('incident-draft-list');
+const incidentGroupsList = document.getElementById('incident-groups-list');
+const incidentAdminStatus = document.getElementById('incident-admin-status');
+const saveIncidentMarkersButton = document.getElementById('save-incident-markers-button');
+const clearIncidentDraftsButton = document.getElementById('clear-incident-drafts-button');
+
+const INCIDENT_TYPES = [
+    { value: 'firefight', label: 'Firefight', icon: '⚔️' },
+    { value: 'bombardment', label: 'Bombardment / shelling', icon: '💥' },
+    { value: 'capture', label: 'Territory captured', icon: '🚩' },
+    { value: 'announcement', label: 'Government announcement', icon: '📢' },
+    { value: 'aircraft', label: 'Aircraft / airstrike', icon: '✈️' },
+    { value: 'armored', label: 'Tanks / armored vehicles', icon: '🛡️' },
+    { value: 'arrest', label: 'Arrests', icon: '🚔' },
+    { value: 'explosion', label: 'Explosion', icon: '💣' },
+    { value: 'drone', label: 'Drone activity', icon: '🛸' },
+    { value: 'missile', label: 'Missile launch / impact', icon: '🚀' },
+    { value: 'air_defense', label: 'Air defense', icon: '🎯' },
+    { value: 'infrastructure', label: 'Infrastructure damage', icon: '🏚️' },
+    { value: 'humanitarian', label: 'Humanitarian / evacuation', icon: '🆘' },
+    { value: 'other', label: 'Other', icon: '📍' }
+];
+
+let incidentMap = null;
+let incidentDraftLayer = null;
+let incidentSavedLayer = null;
+let incidentFrontlineLayer = null;
+let incidentFrontlineLoaded = false;
+let incidentDrafts = [];
+let incidentNewsCache = [];
+let incidentModuleReady = false;
+
 
 
 
@@ -1770,6 +1949,7 @@ async function checkAdmin() {
     loadAdminStateProfile();
 
     loadAdminMapArchive();
+    loadIncidentAdmin();
 
 }
 
@@ -3029,12 +3209,427 @@ async function loadAdminNews() {
     adminNewsList.insertBefore(selectedPhotosButton, adminNewsList.firstChild);
 
     applyShowMore(adminNewsList, '.admin-news-item', 5);
+    if (incidentModuleReady) loadIncidentNewsOptions().then(loadIncidentGroups);
     window.scrollTo(0, previousScrollY);
 
 }
 
 
 
+
+
+// ========================================
+// INCIDENT MARKER MANAGEMENT
+// ========================================
+
+function getIncidentType(type) {
+    return INCIDENT_TYPES.find(item => item.value === type) ||
+        { value: 'other', label: 'Other', icon: '📍' };
+}
+
+function makeIncidentIcon(type, draft = false) {
+    const meta = getIncidentType(type);
+    return L.divIcon({
+        className: 'incident-div-icon',
+        html: `<div class="incident-marker-icon${draft ? ' draft' : ''}">${meta.icon}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+    });
+}
+
+function initializeIncidentMap() {
+    if (incidentMap) {
+        setTimeout(() => incidentMap.invalidateSize(), 100);
+        return;
+    }
+
+    incidentMap = L.map('incident-placement-map', {
+        preferCanvas: true,
+        zoomControl: true
+    }).setView([33.8, 35.8], 8);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(incidentMap);
+
+    // Keep the archived frontline GeoJSON underneath incident markers.
+    incidentFrontlineLayer = L.geoJSON(null, {
+        style: feature => {
+            const properties = feature?.properties || {};
+            return {
+                color: properties.stroke || '#3388ff',
+                weight: Number(properties['stroke-width'] ?? properties.strokeWidth ?? 2),
+                opacity: Number(properties['stroke-opacity'] ?? properties.strokeOpacity ?? 1),
+                fillColor: properties.fill || properties.stroke || '#3388ff',
+                fillOpacity: Number(properties['fill-opacity'] ?? properties.fillOpacity ?? 0.25)
+            };
+        }
+    }).addTo(incidentMap);
+
+    incidentDraftLayer = L.layerGroup().addTo(incidentMap);
+    incidentSavedLayer = L.layerGroup().addTo(incidentMap);
+
+    incidentMap.on('click', function(event) {
+        const newsId = incidentNewsSelect.value;
+        const mapDate = incidentMapDateSelect.value;
+        const type = incidentTypeSelect.value;
+
+        if (!newsId) {
+            incidentAdminStatus.textContent = 'Select a news item before placing markers.';
+            return;
+        }
+        if (!mapDate) {
+            incidentAdminStatus.textContent = 'Select a frontline map date before placing markers.';
+            return;
+        }
+
+        const draft = {
+            id: crypto.randomUUID(),
+            newsId,
+            mapDate,
+            type,
+            latitude: Number(event.latlng.lat.toFixed(6)),
+            longitude: Number(event.latlng.lng.toFixed(6)),
+            marker: null
+        };
+
+        draft.marker = L.marker([draft.latitude, draft.longitude], {
+            icon: makeIncidentIcon(type, true),
+            keyboard: true
+        }).addTo(incidentDraftLayer);
+        draft.marker.bindTooltip(`${getIncidentType(type).label} — draft`);
+        draft.marker.on('click', () => removeIncidentDraft(draft.id));
+
+        incidentDrafts.push(draft);
+        renderIncidentDrafts();
+        incidentAdminStatus.textContent = `${incidentDrafts.length} unsaved marker(s).`;
+    });
+}
+
+function removeIncidentDraft(id) {
+    const index = incidentDrafts.findIndex(item => item.id === id);
+    if (index < 0) return;
+    incidentDrafts[index].marker.remove();
+    incidentDrafts.splice(index, 1);
+    renderIncidentDrafts();
+}
+
+function clearIncidentDrafts() {
+    incidentDrafts.forEach(item => item.marker?.remove());
+    incidentDrafts = [];
+    renderIncidentDrafts();
+}
+
+function renderIncidentDrafts() {
+    incidentDraftList.replaceChildren();
+
+    if (!incidentDrafts.length) {
+        incidentDraftList.textContent = 'No markers added yet.';
+    } else {
+        incidentDrafts.forEach((draft, index) => {
+            const row = document.createElement('div');
+            row.className = 'incident-draft-row';
+
+            const info = document.createElement('div');
+            info.className = 'incident-draft-info';
+            const title = document.createElement('strong');
+            title.textContent = `${index + 1}. ${getIncidentType(draft.type).icon} ${getIncidentType(draft.type).label}`;
+            const coords = document.createElement('small');
+            coords.textContent = `${draft.latitude.toFixed(5)}, ${draft.longitude.toFixed(5)}`;
+            info.append(title, coords);
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'danger';
+            remove.textContent = 'REMOVE';
+            remove.addEventListener('click', () => removeIncidentDraft(draft.id));
+
+            row.append(info, remove);
+            incidentDraftList.appendChild(row);
+        });
+    }
+
+    saveIncidentMarkersButton.disabled = incidentDrafts.length === 0;
+    saveIncidentMarkersButton.textContent = `SAVE MARKERS (${incidentDrafts.length})`;
+    clearIncidentDraftsButton.disabled = incidentDrafts.length === 0;
+    // Keep one batch linked to one news item and one map version.
+    incidentNewsSelect.disabled = incidentDrafts.length > 0;
+    incidentMapDateSelect.disabled = incidentDrafts.length > 0;
+}
+
+async function loadIncidentNewsOptions() {
+    const previousValue = incidentNewsSelect.value;
+    const { data, error } = await db
+        .from('news')
+        .select('id, title, created_at')
+        .order('created_at', { ascending: false })
+        .limit(200);
+
+    if (error) {
+        incidentNewsSelect.innerHTML = '<option value="">Could not load news</option>';
+        incidentAdminStatus.textContent = 'Could not load news list: ' + error.message;
+        return;
+    }
+
+    incidentNewsCache = data || [];
+    incidentNewsSelect.replaceChildren();
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = incidentNewsCache.length
+        ? 'Choose a news item...'
+        : 'No published news yet';
+    incidentNewsSelect.appendChild(placeholder);
+
+    incidentNewsCache.forEach(news => {
+        const option = document.createElement('option');
+        option.value = news.id;
+        option.textContent = news.title || '(Untitled news)';
+        incidentNewsSelect.appendChild(option);
+    });
+
+    if (incidentNewsCache.some(news => String(news.id) === String(previousValue))) {
+        incidentNewsSelect.value = previousValue;
+    }
+}
+
+async function loadIncidentMapOptions() {
+    const previousValue = incidentMapDateSelect.value;
+    const today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+
+    const { data, error } = await db
+        .from('frontline_maps')
+        .select('map_date, title, storage_path')
+        .lte('map_date', today)
+        .order('map_date', { ascending: false })
+        .limit(100);
+
+    if (error) {
+        incidentMapDateSelect.innerHTML = '<option value="">Could not load map dates</option>';
+        incidentAdminStatus.textContent = 'Could not load frontline map dates: ' + error.message;
+        return;
+    }
+
+    incidentMapDateSelect.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = data?.length ? 'Choose a map version...' : 'No map version available';
+    incidentMapDateSelect.appendChild(placeholder);
+
+    (data || []).forEach(record => {
+        const option = document.createElement('option');
+        option.value = record.map_date;
+        option.textContent = `${record.map_date} — ${record.title || 'Frontline map'}`;
+        option.dataset.storagePath = record.storage_path || '';
+        incidentMapDateSelect.appendChild(option);
+    });
+
+    if (data?.some(record => record.map_date === previousValue)) {
+        incidentMapDateSelect.value = previousValue;
+    } else if (data?.length) {
+        incidentMapDateSelect.value = data[0].map_date;
+    }
+}
+
+async function loadIncidentFrontlineMap(mapDate, fitInitially = false) {
+    if (!incidentMap || !incidentFrontlineLayer || !mapDate) return;
+
+    const selectedOption = Array.from(incidentMapDateSelect.options)
+        .find(option => option.value === mapDate);
+    const storagePath = selectedOption?.dataset.storagePath;
+
+    if (!storagePath) {
+        incidentFrontlineLayer.clearLayers();
+        incidentAdminStatus.textContent = 'The selected map version has no stored GeoJSON file.';
+        return;
+    }
+
+    incidentAdminStatus.textContent = `Loading frontline map for ${mapDate}...`;
+
+    try {
+        const { data: file, error } = await db.storage
+            .from('frontline-maps')
+            .download(storagePath);
+        if (error) throw error;
+
+        const geoJsonText = await file.text();
+        const geoJson = JSON.parse(geoJsonText);
+        if (!geoJson || !['FeatureCollection', 'Feature', 'Polygon', 'MultiPolygon', 'LineString', 'MultiLineString', 'Point', 'MultiPoint', 'GeometryCollection'].includes(geoJson.type)) {
+            throw new Error('The selected file is not valid GeoJSON.');
+        }
+
+        incidentFrontlineLayer.clearLayers();
+        incidentFrontlineLayer.addData(geoJson);
+
+        if (fitInitially && !incidentFrontlineLoaded) {
+            const bounds = incidentFrontlineLayer.getBounds();
+            if (bounds.isValid()) incidentMap.fitBounds(bounds, { padding: [20, 20], maxZoom: 11 });
+            incidentFrontlineLoaded = true;
+        }
+
+        incidentAdminStatus.textContent = `Frontline map loaded: ${mapDate}. You can now place markers on the current map.`;
+    } catch (error) {
+        console.error('Could not load selected frontline GeoJSON:', error);
+        incidentFrontlineLayer.clearLayers();
+        incidentAdminStatus.textContent = 'Could not load frontline map: ' + error.message;
+    }
+}
+
+incidentMapDateSelect.addEventListener('change', async () => {
+    if (incidentDrafts.length) return;
+    await loadIncidentFrontlineMap(incidentMapDateSelect.value, false);
+});
+
+async function loadIncidentGroups() {
+    incidentGroupsList.textContent = 'Loading marker groups...';
+
+    const { data: incidents, error } = await db
+        .from('incidents')
+        .select('id, news_id, map_date, incident_type, latitude, longitude, created_at')
+        .order('created_at', { ascending: false })
+        .limit(1000);
+
+    if (error) {
+        incidentGroupsList.textContent = 'Could not load marker groups: ' + error.message;
+        return;
+    }
+
+    if (incidentSavedLayer) incidentSavedLayer.clearLayers();
+
+    const newsById = new Map(incidentNewsCache.map(news => [String(news.id), news]));
+    const groups = new Map();
+
+    (incidents || []).forEach(record => {
+        const key = String(record.news_id);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(record);
+
+        if (incidentSavedLayer && incidentMap) {
+            const meta = getIncidentType(record.incident_type);
+            const marker = L.marker([record.latitude, record.longitude], {
+                icon: makeIncidentIcon(record.incident_type)
+            });
+            const popup = document.createElement('div');
+            const popupTitle = document.createElement('strong');
+            popupTitle.textContent = newsById.get(key)?.title || 'News item';
+            const popupType = document.createElement('div');
+            popupType.textContent = `${meta.icon} ${meta.label}`;
+            popup.append(popupTitle, popupType);
+            marker.bindPopup(popup);
+            marker.addTo(incidentSavedLayer);
+        }
+    });
+
+    incidentGroupsList.replaceChildren();
+
+    if (!groups.size) {
+        incidentGroupsList.textContent = 'No markers saved yet. Select a news item and click the map above.';
+        return;
+    }
+
+    groups.forEach((records, newsId) => {
+        const item = document.createElement('div');
+        item.className = 'incident-group-item';
+
+        const info = document.createElement('div');
+        info.className = 'incident-group-info';
+        const title = document.createElement('strong');
+        title.textContent = newsById.get(newsId)?.title || 'News item';
+        const dates = [...new Set(records.map(record => record.map_date))].sort().reverse();
+        const details = document.createElement('small');
+        details.textContent = `${records.length} marker(s) · Map date(s): ${dates.join(', ')}`;
+        info.append(title, details);
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'danger';
+        removeButton.textContent = 'DELETE GROUP';
+        removeButton.addEventListener('click', async () => {
+            const newsTitle = newsById.get(newsId)?.title || 'this news item';
+            if (!confirm(`Delete all ${records.length} current marker(s) linked to "${newsTitle}"? Previous archived dates will remain unchanged.`)) return;
+
+            removeButton.disabled = true;
+            try {
+                const { error: deleteError } = await db
+                    .from('incidents')
+                    .delete()
+                    .eq('news_id', newsId);
+                if (deleteError) throw deleteError;
+
+                incidentAdminStatus.textContent = 'Marker group deleted. Today\'s snapshot has been refreshed.';
+                await loadIncidentGroups();
+            } catch (deleteError) {
+                alert('Could not delete marker group: ' + deleteError.message);
+                removeButton.disabled = false;
+            }
+        });
+
+        item.append(info, removeButton);
+        incidentGroupsList.appendChild(item);
+    });
+}
+
+async function loadIncidentAdmin() {
+    try {
+        await loadIncidentNewsOptions();
+        await loadIncidentMapOptions();
+        initializeIncidentMap();
+        await loadIncidentFrontlineMap(incidentMapDateSelect.value, true);
+        await loadIncidentGroups();
+        incidentModuleReady = true;
+    } catch (error) {
+        console.error('Could not initialize incident marker admin:', error);
+        incidentAdminStatus.textContent = 'Could not initialize incident markers: ' + error.message;
+    }
+}
+
+saveIncidentMarkersButton.addEventListener('click', async () => {
+    if (!incidentDrafts.length) return;
+
+    const selectedNewsId = incidentNewsSelect.value;
+    if (!selectedNewsId) {
+        incidentAdminStatus.textContent = 'Select a news item first.';
+        return;
+    }
+
+    saveIncidentMarkersButton.disabled = true;
+    clearIncidentDraftsButton.disabled = true;
+    incidentAdminStatus.textContent = 'Saving markers...';
+
+    const rows = incidentDrafts.map(draft => ({
+        news_id: selectedNewsId,
+        map_date: draft.mapDate,
+        incident_type: draft.type,
+        latitude: draft.latitude,
+        longitude: draft.longitude
+    }));
+
+    try {
+        const { error } = await db.from('incidents').insert(rows);
+        if (error) throw error;
+
+        clearIncidentDrafts();
+        incidentAdminStatus.textContent = `Saved ${rows.length} marker(s). Today's snapshot was updated automatically.`;
+        await loadIncidentGroups();
+    } catch (error) {
+        incidentAdminStatus.textContent = 'Could not save markers: ' + error.message;
+        renderIncidentDrafts();
+    }
+});
+
+clearIncidentDraftsButton.addEventListener('click', () => {
+    clearIncidentDrafts();
+    incidentAdminStatus.textContent = 'Draft markers cleared.';
+});
+
+document.getElementById('incidents-group').addEventListener('toggle', () => {
+    if (document.getElementById('incidents-group').open && incidentMap) {
+        setTimeout(() => incidentMap.invalidateSize(), 120);
+    }
+});
 
 
 // ========================================
@@ -3318,6 +3913,11 @@ mapArchiveForm.addEventListener('submit', async function(event) {
 
 
         await loadAdminMapArchive();
+        await loadIncidentMapOptions();
+        if (incidentMap) {
+            incidentFrontlineLoaded = false;
+            await loadIncidentFrontlineMap(incidentMapDateSelect.value, true);
+        }
 
 
 
@@ -3470,6 +4070,11 @@ async function loadAdminMapArchive() {
 
 
                     await loadAdminMapArchive();
+                    if (incidentModuleReady) {
+                        await loadIncidentMapOptions();
+                        incidentFrontlineLoaded = false;
+                        await loadIncidentFrontlineMap(incidentMapDateSelect.value, true);
+                    }
 
 
 

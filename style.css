@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -421,6 +420,7 @@ body {
         right: 12px;
     }
 }
+
 /* MAP LEGEND */
 
 #map-legend {
@@ -473,6 +473,14 @@ body {
 .legend-black {
     background: #111111;
     border: 1px solid #777777;
+}
+
+.legend-yellow {
+    background: #ffff00;
+}
+
+.legend-pink {
+    background: #ff2a95;
 }
 
 /* MOBILE MAP LEGEND */
