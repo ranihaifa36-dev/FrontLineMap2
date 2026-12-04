@@ -52,6 +52,8 @@ let incidentSnapshotLayer = L.layerGroup().addTo(map);
 let savedArchiveDays = [];
 let frontlineMapsById = new Map();
 let incidentMarkersByNewsId = new Map();
+let frontlineMapsByDate = new Map();
+let selectedIncidentNewsId = null;
 let archiveLoadToken = 0;
 
 const INCIDENT_TYPES = {
@@ -125,7 +127,7 @@ function makePublicIncidentIcon(type) {
 
     return L.divIcon({
         className: 'incident-div-icon',
-        html: `<div style="
+        html: `<div class="incident-marker-shell" style="
             width:32px;
             height:32px;
             display:flex;
@@ -137,18 +139,36 @@ function makePublicIncidentIcon(type) {
             box-shadow:0 1px 5px #000a;
             font-size:17px;
             line-height:1;
+            transition:outline 120ms ease, box-shadow 120ms ease, transform 120ms ease;
         ">${meta.icon}</div>`,
         iconSize: [32, 32],
         iconAnchor: [16, 16]
     });
 }
 
-function scrollToNewsItem(newsId) {
-    const card = newsList.querySelector(
-        `.news-card[data-news-id="${CSS.escape(String(newsId))}"]`
+async function scrollToNewsItem(newsId) {
+    const targetId = String(newsId);
+    let card = newsList.querySelector(
+        `.news-card[data-news-id="${CSS.escape(targetId)}"]`
     );
 
-    if (!card) return;
+    // Keep loading older pages until the matching news card is found.
+    while (!card && hasMoreNews) {
+        const previousOffset = currentNewsOffset;
+        await loadMoreNews();
+
+        card = newsList.querySelector(
+            `.news-card[data-news-id="${CSS.escape(targetId)}"]`
+        );
+
+        // Avoid a loop if a page request is already in progress or fails.
+        if (!card && currentNewsOffset === previousOffset) break;
+    }
+
+    if (!card) {
+        showMapArchiveStatus('The related news is not available in the loaded feed.');
+        return;
+    }
 
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     card.style.outline = '2px solid #d5a642';
@@ -157,12 +177,38 @@ function scrollToNewsItem(newsId) {
     setTimeout(() => {
         card.style.outline = '';
         card.style.outlineOffset = '';
-    }, 2500);
+    }, 3000);
 }
 
-function showNewsMarkersOnMap(newsId) {
-    const markers = incidentMarkersByNewsId.get(String(newsId)) || [];
+function selectIncidentNewsGroup(newsId) {
+    const key = String(newsId);
+    const markers = incidentMarkersByNewsId.get(key) || [];
     if (!markers.length) return;
+
+    selectedIncidentNewsId = key;
+
+    // Highlight every marker belonging to this news item.
+    incidentMarkersByNewsId.forEach((group, groupNewsId) => {
+        group.forEach(item => {
+            const element = item.marker.getElement();
+            const shell = element?.querySelector('.incident-marker-shell');
+            if (!shell) return;
+
+            if (groupNewsId === key) {
+                shell.style.outline = '3px solid #f4c542';
+                shell.style.outlineOffset = '2px';
+                shell.style.boxShadow = '0 0 0 5px rgba(244,197,66,0.22)';
+                shell.style.transform = 'scale(1.12)';
+                shell.style.zIndex = '1000';
+            } else {
+                shell.style.outline = '';
+                shell.style.outlineOffset = '';
+                shell.style.boxShadow = '0 1px 5px #000a';
+                shell.style.transform = '';
+                shell.style.zIndex = '';
+            }
+        });
+    });
 
     const bounds = L.latLngBounds(
         markers.map(item => item.marker.getLatLng())
@@ -170,11 +216,11 @@ function showNewsMarkersOnMap(newsId) {
 
     if (markers.length === 1) {
         map.setView(markers[0].marker.getLatLng(), Math.max(map.getZoom(), 11));
-        markers[0].marker.openPopup();
     } else {
-        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 12 });
-        markers[0].marker.openPopup();
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 12 });
     }
+
+    scrollToNewsItem(key);
 }
 
 function renderIncidentSnapshots(records) {
@@ -182,104 +228,37 @@ function renderIncidentSnapshots(records) {
     incidentMarkersByNewsId.clear();
 
     (records || []).forEach(record => {
-        const meta = getIncidentType(record.incident_type);
         const marker = L.marker(
             [Number(record.latitude), Number(record.longitude)],
             { icon: makePublicIncidentIcon(record.incident_type) }
         );
 
-        const popup = document.createElement('div');
-        popup.style.minWidth = '180px';
-        popup.style.maxWidth = '260px';
-
-        const title = document.createElement('strong');
-        title.textContent = record.news_title || 'Untitled news';
-        popup.appendChild(title);
-
-        const type = document.createElement('div');
-        type.textContent = `${meta.icon} ${meta.label}`;
-        type.style.margin = '6px 0';
-        popup.appendChild(type);
-
-        if (record.news_content) {
-            const content = document.createElement('div');
-            content.textContent = record.news_content;
-            content.style.whiteSpace = 'pre-wrap';
-            content.style.marginTop = '6px';
-            popup.appendChild(content);
-        }
-
-        if (record.news_image_url) {
-            const image = document.createElement('img');
-            image.src = record.news_image_url;
-            image.alt = record.news_title || 'News image';
-            image.loading = 'lazy';
-            image.style.width = '100%';
-            image.style.maxHeight = '150px';
-            image.style.objectFit = 'cover';
-            image.style.marginTop = '8px';
-            popup.appendChild(image);
-        }
-
-        const newsButton = document.createElement('button');
-        newsButton.type = 'button';
-        newsButton.textContent = 'FIND IN NEWS FEED';
-        newsButton.style.display = 'block';
-        newsButton.style.marginTop = '9px';
-        newsButton.style.padding = '7px 10px';
-        newsButton.style.cursor = 'pointer';
-        newsButton.addEventListener('click', () => {
-            scrollToNewsItem(record.news_id);
-            marker.closePopup();
+        marker.on('click', () => {
+            selectIncidentNewsGroup(record.news_id);
         });
-        popup.appendChild(newsButton);
 
-        marker.bindPopup(popup);
         marker.addTo(incidentSnapshotLayer);
 
         const key = String(record.news_id);
         if (!incidentMarkersByNewsId.has(key)) {
             incidentMarkersByNewsId.set(key, []);
         }
-        incidentMarkersByNewsId.get(key).push({
-            marker,
-            record
+        incidentMarkersByNewsId.get(key).push({ marker, record });
+    });
+
+    // Reapply the selected outline when the marker layer is redrawn.
+    if (selectedIncidentNewsId) {
+        const selected = incidentMarkersByNewsId.get(selectedIncidentNewsId) || [];
+        selected.forEach(item => {
+            const shell = item.marker.getElement()?.querySelector('.incident-marker-shell');
+            if (shell) {
+                shell.style.outline = '3px solid #f4c542';
+                shell.style.outlineOffset = '2px';
+                shell.style.boxShadow = '0 0 0 5px rgba(244,197,66,0.22)';
+                shell.style.transform = 'scale(1.12)';
+            }
         });
-    });
-
-    renderNewsMapButtons();
-}
-
-function renderNewsMapButtons() {
-    if (!newsList) return;
-
-    newsList.querySelectorAll('.news-map-button').forEach(button => {
-        button.remove();
-    });
-
-    newsList.querySelectorAll('.news-card').forEach(card => {
-        const newsId = String(card.dataset.newsId);
-        if (!incidentMarkersByNewsId.has(newsId)) return;
-
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'news-map-button';
-        button.textContent = 'SHOW ON MAP';
-        button.style.marginTop = '10px';
-        button.style.padding = '8px 12px';
-        button.style.background = '#252d36';
-        button.style.color = '#e8edf2';
-        button.style.border = '1px solid #48525e';
-        button.style.borderRadius = '3px';
-        button.style.fontSize = '10px';
-        button.style.letterSpacing = '1px';
-        button.style.cursor = 'pointer';
-        button.addEventListener('click', () => {
-            showNewsMarkersOnMap(newsId);
-        });
-
-        card.appendChild(button);
-    });
+    }
 }
 
 async function showSelectedArchiveDay() {
@@ -297,9 +276,9 @@ async function showSelectedArchiveDay() {
     const currentZoom = map.getZoom();
 
     try {
-        const mapVersion = selected.frontline_map_id
+        const mapVersion = (selected.frontline_map_id
             ? frontlineMapsById.get(selected.frontline_map_id)
-            : null;
+            : null) || frontlineMapsByDate.get(selected.archive_date) || null;
 
         if (mapVersion) {
             const { data, error } = await db.storage
@@ -370,38 +349,57 @@ async function showSelectedArchiveDay() {
 
 async function loadFrontlineArchive() {
     try {
-        // archive_days is the master timeline: it also includes days
-        // that did not receive a separately uploaded GeoJSON file.
-        const { data: days, error: daysError } = await db
-            .from('archive_days')
-            .select('archive_date, frontline_map_id')
-            .order('archive_date', { ascending: false });
-
-        if (daysError) throw daysError;
-
-        savedArchiveDays = days || [];
-        frontlineMapsById.clear();
-
-        const mapIds = [
-            ...new Set(
-                savedArchiveDays
-                    .map(day => day.frontline_map_id)
-                    .filter(Boolean)
-            )
-        ];
-
-        if (mapIds.length) {
-            const { data: maps, error: mapsError } = await db
-                .from('frontline_maps')
+        // Load the full day timeline and every uploaded GeoJSON version.
+        // Older uploads may not have a matching archive_days row.
+        const [daysResult, mapsResult] = await Promise.all([
+            db.from('archive_days')
+                .select('archive_date, frontline_map_id')
+                .order('archive_date', { ascending: false }),
+            db.from('frontline_maps')
                 .select('id, map_date, title, storage_path')
-                .in('id', mapIds);
+                .order('map_date', { ascending: false })
+        ]);
 
-            if (mapsError) throw mapsError;
+        if (daysResult.error) throw daysResult.error;
+        if (mapsResult.error) throw mapsResult.error;
 
-            (maps || []).forEach(item => {
-                frontlineMapsById.set(item.id, item);
+        const days = daysResult.data || [];
+        const maps = mapsResult.data || [];
+
+        frontlineMapsById.clear();
+        frontlineMapsByDate.clear();
+
+        maps.forEach(item => {
+            frontlineMapsById.set(item.id, item);
+            // Results are newest-first; retain the newest upload for a date.
+            if (!frontlineMapsByDate.has(item.map_date)) {
+                frontlineMapsByDate.set(item.map_date, item);
+            }
+        });
+
+        const mergedDays = new Map();
+
+        days.forEach(day => {
+            mergedDays.set(day.archive_date, {
+                archive_date: day.archive_date,
+                frontline_map_id: day.frontline_map_id || null
             });
-        }
+        });
+
+        // Add uploaded map dates even if no archive_days row exists for them.
+        maps.forEach(item => {
+            if (!mergedDays.has(item.map_date)) {
+                mergedDays.set(item.map_date, {
+                    archive_date: item.map_date,
+                    frontline_map_id: item.id
+                });
+            } else if (!mergedDays.get(item.map_date).frontline_map_id) {
+                mergedDays.get(item.map_date).frontline_map_id = item.id;
+            }
+        });
+
+        savedArchiveDays = Array.from(mergedDays.values())
+            .sort((a, b) => b.archive_date.localeCompare(a.archive_date));
 
         mapDateSelect.replaceChildren();
 
@@ -416,7 +414,6 @@ async function loadFrontlineArchive() {
 
             incidentSnapshotLayer.clearLayers();
             incidentMarkersByNewsId.clear();
-            renderNewsMapButtons();
             return;
         }
 
@@ -427,7 +424,7 @@ async function loadFrontlineArchive() {
             mapDateSelect.appendChild(option);
         });
 
-        // The newest archive day is first because the query is descending.
+        // The newest available date is first because the list is descending.
         mapDateSelect.value = savedArchiveDays[0].archive_date;
         mapDateSelect.disabled = false;
 
@@ -644,26 +641,6 @@ function createNewsCard(news) {
 
     card.appendChild(content);
 
-    const newsId = String(news.id);
-    if (incidentMarkersByNewsId.has(newsId)) {
-        const mapButton = document.createElement('button');
-        mapButton.type = 'button';
-        mapButton.className = 'news-map-button';
-        mapButton.textContent = 'SHOW ON MAP';
-        mapButton.style.marginTop = '10px';
-        mapButton.style.padding = '8px 12px';
-        mapButton.style.background = '#252d36';
-        mapButton.style.color = '#e8edf2';
-        mapButton.style.border = '1px solid #48525e';
-        mapButton.style.borderRadius = '3px';
-        mapButton.style.fontSize = '10px';
-        mapButton.style.letterSpacing = '1px';
-        mapButton.style.cursor = 'pointer';
-        mapButton.addEventListener('click', () => {
-            showNewsMarkersOnMap(newsId);
-        });
-        card.appendChild(mapButton);
-    }
 
     return card;
 }
