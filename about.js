@@ -1,3 +1,4 @@
+
 // Cache the permanent empire flag locally after its first successful download.
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -22,6 +23,164 @@ const db = window.supabase.createClient(
     SUPABASE_KEY
 );
 
+// ========================================
+// TRANSLATIONS
+// ========================================
+
+const ABOUT_TEXT = {
+    en: {
+        backToMap: 'BACK TO MAP',
+        aboutUs: 'ABOUT US',
+        heroHistory: 'THE HISTORY OF KIRYAT ELIEZER EMPIRE',
+        heroFigures: 'IMPORTANT PEOPLE OF THE KIRYAT ELIEZER EMPIRE',
+        heroProfile: 'OFFICIAL PROFILE OF THE KIRYAT ELIEZER EMPIRE',
+        disclaimer: 'The Kiryat Eliezer Empire is entirely fictional. All news, events, borders and historical accounts presented on this website are imaginary and created for entertainment purposes only.',
+        history: 'HISTORY',
+        keyFigures: 'KEY FIGURES',
+        stateProfile: 'STATE PROFILE',
+        chronicles: 'THE CHRONICLES OF THE EMPIRE',
+        loadingHistory: 'Loading history...',
+        noHistory: 'The history of the empire has not been published yet.',
+        previous: 'PREVIOUS',
+        next: 'NEXT',
+        page: 'PAGE',
+        of: 'OF',
+        chapter: 'CHAPTER',
+        untitledChapter: 'Untitled chapter',
+        published: 'PUBLISHED:',
+        geography: 'GEOGRAPHY & DEMOGRAPHICS',
+        capital: 'Capital',
+        population: 'Population',
+        area: 'Area',
+        officialLanguages: 'OFFICIAL LANGUAGES',
+        nationalAnthem: 'NATIONAL ANTHEM',
+        anthemTitle: 'National Anthem',
+        anthemLyrics: 'NATIONAL ANTHEM LYRICS',
+        noAnthem: 'The national anthem has not been uploaded yet.',
+        loadingProfile: 'Loading state profile...',
+        noProfile: 'The state profile has not been configured yet.',
+        loadingFigures: 'Loading key figures...',
+        figuresSubtitle: 'IMPORTANT PEOPLE OF THE KIRYAT ELIEZER EMPIRE',
+        noFigures: 'No key figures have been published yet.',
+        unnamedFigure: 'Unnamed figure',
+        keyFigurePortrait: 'Key figure portrait',
+        chapterImage: 'Chapter image',
+        close: 'Close',
+        couldNotLoadHistory: 'Could not load history: ',
+        couldNotLoadProfile: 'Could not load state profile: ',
+        couldNotLoadFigures: 'Could not load key figures: '
+    },
+
+    ru: {
+        backToMap: 'НАЗАД К КАРТЕ',
+        aboutUs: 'О НАС',
+        heroHistory: 'ИСТОРИЯ ИМПЕРИИ КИРЬЯТ-ЭЛИЕЗЕР',
+        heroFigures: 'ВАЖНЫЕ ЛИЧНОСТИ ИМПЕРИИ КИРЬЯТ-ЭЛИЕЗЕР',
+        heroProfile: 'ОФИЦИАЛЬНЫЙ ПРОФИЛЬ ИМПЕРИИ КИРЬЯТ-ЭЛИЕЗЕР',
+        disclaimer: 'Империя Кирьят-Элиэзер полностью вымышлена. Все новости, события, границы и исторические сведения, представленные на этом сайте, являются вымышленными и созданы исключительно в развлекательных целях.',
+        history: 'ИСТОРИЯ',
+        keyFigures: 'КЛЮЧЕВЫЕ ФИГУРЫ',
+        stateProfile: 'ПРОФИЛЬ ГОСУДАРСТВА',
+        chronicles: 'ЛЕТОПИСЬ ИМПЕРИИ',
+        loadingHistory: 'Загрузка истории...',
+        noHistory: 'История империи пока не опубликована.',
+        previous: 'НАЗАД',
+        next: 'ДАЛЕЕ',
+        page: 'СТРАНИЦА',
+        of: 'ИЗ',
+        chapter: 'ГЛАВА',
+        untitledChapter: 'Глава без названия',
+        published: 'ОПУБЛИКОВАНО:',
+        geography: 'ГЕОГРАФИЯ И ДЕМОГРАФИЯ',
+        capital: 'Столица',
+        population: 'Население',
+        area: 'Площадь',
+        officialLanguages: 'ОФИЦИАЛЬНЫЕ ЯЗЫКИ',
+        nationalAnthem: 'ГОСУДАРСТВЕННЫЙ ГИМН',
+        anthemTitle: 'Государственный гимн',
+        anthemLyrics: 'ТЕКСТ ГОСУДАРСТВЕННОГО ГИМНА',
+        noAnthem: 'Государственный гимн ещё не загружен.',
+        loadingProfile: 'Загрузка профиля государства...',
+        noProfile: 'Профиль государства ещё не настроен.',
+        loadingFigures: 'Загрузка ключевых фигур...',
+        figuresSubtitle: 'ВАЖНЫЕ ЛИЧНОСТИ ИМПЕРИИ КИРЬЯТ-ЭЛИЕЗЕР',
+        noFigures: 'Ключевые фигуры пока не опубликованы.',
+        unnamedFigure: 'Безымянная фигура',
+        keyFigurePortrait: 'Портрет ключевой фигуры',
+        chapterImage: 'Изображение главы',
+        close: 'Закрыть',
+        couldNotLoadHistory: 'Не удалось загрузить историю: ',
+        couldNotLoadProfile: 'Не удалось загрузить профиль государства: ',
+        couldNotLoadFigures: 'Не удалось загрузить ключевые фигуры: '
+    },
+
+    he: {
+        backToMap: 'חזרה למפה',
+        aboutUs: 'אודות',
+        heroHistory: 'ההיסטוריה של אימפריית קריית אליעזר',
+        heroFigures: 'אישים חשובים באימפריית קריית אליעזר',
+        heroProfile: 'הפרופיל הרשמי של אימפריית קריית אליעזר',
+        disclaimer: 'אימפריית קריית אליעזר היא בדיונית לחלוטין. כל החדשות, האירועים, הגבולות והתיאורים ההיסטוריים המוצגים באתר זה הם דמיוניים ונוצרו למטרות בידור בלבד.',
+        history: 'היסטוריה',
+        keyFigures: 'דמויות מפתח',
+        stateProfile: 'פרופיל המדינה',
+        chronicles: 'דברי ימי האימפריה',
+        loadingHistory: 'טוען היסטוריה...',
+        noHistory: 'ההיסטוריה של האימפריה עדיין לא פורסמה.',
+        previous: 'הקודם',
+        next: 'הבא',
+        page: 'עמוד',
+        of: 'מתוך',
+        chapter: 'פרק',
+        untitledChapter: 'פרק ללא כותרת',
+        published: 'פורסם:',
+        geography: 'גאוגרפיה ודמוגרפיה',
+        capital: 'עיר בירה',
+        population: 'אוכלוסייה',
+        area: 'שטח',
+        officialLanguages: 'שפות רשמיות',
+        nationalAnthem: 'המנון לאומי',
+        anthemTitle: 'המנון לאומי',
+        anthemLyrics: 'מילות ההמנון הלאומי',
+        noAnthem: 'ההמנון הלאומי עדיין לא הועלה.',
+        loadingProfile: 'טוען פרופיל מדינה...',
+        noProfile: 'פרופיל המדינה עדיין לא הוגדר.',
+        loadingFigures: 'טוען דמויות מפתח...',
+        figuresSubtitle: 'אישים חשובים באימפריית קריית אליעזר',
+        noFigures: 'דמויות מפתח עדיין לא פורסמו.',
+        unnamedFigure: 'דמות ללא שם',
+        keyFigurePortrait: 'דיוקן של דמות מפתח',
+        chapterImage: 'תמונת פרק',
+        close: 'סגור',
+        couldNotLoadHistory: 'לא ניתן לטעון את ההיסטוריה: ',
+        couldNotLoadProfile: 'לא ניתן לטעון את פרופיל המדינה: ',
+        couldNotLoadFigures: 'לא ניתן לטעון את דמויות המפתח: '
+    }
+};
+
+function getCurrentLanguage() {
+    const settings = window.getKiryatEmpireSettings
+        ? window.getKiryatEmpireSettings()
+        : {};
+
+    const language = settings.language || 'en';
+
+    return ABOUT_TEXT[language] ? language : 'en';
+}
+
+function t(key) {
+    return ABOUT_TEXT[getCurrentLanguage()][key] || ABOUT_TEXT.en[key] || key;
+}
+
+function getDateLocale() {
+    const language = getCurrentLanguage();
+
+    return {
+        en: 'en-US',
+        ru: 'ru-RU',
+        he: 'he-IL'
+    }[language];
+}
 
 // ========================================
 // SETTINGS
@@ -33,6 +192,10 @@ let currentPage = 0;
 let totalChapters = 0;
 let isLoadingChapters = false;
 
+let currentChapters = [];
+let currentChapterImages = [];
+let currentChapterStart = 0;
+let currentKeyFigures = [];
 
 // ========================================
 // ELEMENTS
@@ -49,14 +212,18 @@ const historySection =
 
 const keyFiguresSection =
     document.getElementById('key-figures-section');
-const stateProfileSection = document.getElementById('state-profile-section');
+
+const stateProfileSection =
+    document.getElementById('state-profile-section');
 
 const historyTab =
     document.getElementById('history-tab');
 
 const keyFiguresTab =
     document.getElementById('key-figures-tab');
-const stateProfileTab = document.getElementById('state-profile-tab');
+
+const stateProfileTab =
+    document.getElementById('state-profile-tab');
 
 const heroSubtitle =
     document.querySelector('.hero-subtitle');
@@ -82,9 +249,124 @@ const lightbox =
 const lightboxImage =
     document.getElementById('lightbox-image');
 
-const lightboxClose =
-    document.getElementById('lightbox-close');
+// ========================================
+// TRANSLATE STATIC PAGE ELEMENTS
+// ========================================
 
+function translateAboutPage() {
+    document.documentElement.lang = getCurrentLanguage();
+    document.documentElement.dir =
+        getCurrentLanguage() === 'he' ? 'rtl' : 'ltr';
+
+    document.title = `${t('aboutUs')} | Kiryat Eliezer Empire`;
+
+    document.querySelector('header a').textContent = t('backToMap');
+
+    document.querySelector('.hero h2').textContent = t('aboutUs');
+    document.querySelector('.fiction-disclaimer').textContent = t('disclaimer');
+
+    historyTab.textContent = t('history');
+    keyFiguresTab.textContent = t('keyFigures');
+    stateProfileTab.textContent = t('stateProfile');
+
+    document.querySelector('#history-section .section-heading h2').textContent =
+        t('history');
+
+    document.querySelector('#history-section .section-heading p').textContent =
+        t('chronicles');
+
+    document.querySelector('#key-figures-section .section-heading h2').textContent =
+        t('keyFigures');
+
+    document.querySelector('#key-figures-section .section-heading p').textContent =
+        t('figuresSubtitle');
+
+    document.querySelector('#state-profile-section .section-heading h2').textContent =
+        t('stateProfile');
+
+    document.querySelector('#state-profile-section .section-heading p').textContent =
+        t('heroProfile');
+
+    previousButton.textContent = t('previous');
+    nextButton.textContent = t('next');
+
+    // FIX: Select the first profile block directly.
+    // The previous :nth-of-type(1) selector did not match the HTML structure.
+    const geographyHeading = document.querySelector(
+        '#state-profile-content .profile-block h3'
+    );
+
+    if (geographyHeading) {
+        geographyHeading.textContent = t('geography');
+    }
+
+    const factLabels = document.querySelectorAll('.profile-fact span');
+    if (factLabels[0]) factLabels[0].textContent = t('capital');
+    if (factLabels[1]) factLabels[1].textContent = t('population');
+    if (factLabels[2]) factLabels[2].textContent = t('area');
+
+    const profileHeadings = document.querySelectorAll('#state-profile-content .profile-block h3');
+    if (profileHeadings[1]) profileHeadings[1].textContent = t('officialLanguages');
+    if (profileHeadings[2]) profileHeadings[2].textContent = t('nationalAnthem');
+
+    const anthemLyricsHeading = document.querySelector('.anthem-lyrics h4');
+    if (anthemLyricsHeading) {
+        anthemLyricsHeading.textContent = t('anthemLyrics');
+    }
+
+    const languages = document.querySelector('.profile-languages');
+
+    if (languages) {
+        languages.textContent = getCurrentLanguage() === 'he'
+            ? 'עברית · רוסית · אנגלית'
+            : getCurrentLanguage() === 'ru'
+                ? 'Иврит · Русский · Английский'
+                : 'Hebrew · Russian · English';
+    }
+
+    const lightboxClose = document.getElementById('lightbox-close');
+    if (lightboxClose) {
+        lightboxClose.setAttribute('aria-label', t('close'));
+    }
+
+    const flag = document.querySelector('.profile-flag');
+
+    if (flag) {
+        flag.alt = getCurrentLanguage() === 'he'
+            ? 'דגל אימפריית קריית אליעזר'
+            : getCurrentLanguage() === 'ru'
+                ? 'Флаг Империи Кирьят-Элиэзер'
+                : 'Flag of the Kiryat Eliezer Empire';
+    }
+
+    const footer = document.querySelector('footer');
+    if (footer) {
+        footer.textContent = 'KIRYAT ELIEZER EMPIRE';
+    }
+
+    if (currentChapters.length > 0) {
+        displayChapters(currentChapters, currentChapterImages, currentChapterStart);
+        updatePagination();
+    }
+
+    if (currentKeyFigures.length > 0) {
+        displayKeyFigures(currentKeyFigures);
+    }
+
+    updateHeroSubtitle();
+}
+
+function updateHeroSubtitle() {
+    const activeTab = document.querySelector('.about-tab.active');
+
+    if (activeTab === historyTab) {
+        heroSubtitle.textContent = t('heroHistory');
+    } else if (activeTab === keyFiguresTab) {
+        heroSubtitle.textContent = t('heroFigures');
+    } else {
+        heroSubtitle.textContent = t('heroProfile');
+    }
+}
 
 // ========================================
 // IMAGE LIGHTBOX
@@ -92,7 +374,7 @@ const lightboxClose =
 
 function openImage(src, alt) {
     lightboxImage.src = src;
-    lightboxImage.alt = alt || 'Chapter image';
+    lightboxImage.alt = alt || t('chapterImage');
 
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -105,7 +387,8 @@ function closeImage() {
     document.body.style.overflow = '';
 }
 
-lightboxClose.addEventListener('click', closeImage);
+document.getElementById('lightbox-close')
+    .addEventListener('click', closeImage);
 
 lightbox.addEventListener('click', function(event) {
     if (event.target === lightbox) {
@@ -122,29 +405,23 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-
 // ========================================
 // FORMAT DATE
 // ========================================
 
 function formatDate(dateString) {
-    if (!dateString) {
-        return '';
-    }
+    if (!dateString) return '';
 
     const date = new Date(dateString);
 
-    if (Number.isNaN(date.getTime())) {
-        return '';
-    }
+    if (Number.isNaN(date.getTime())) return '';
 
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleDateString(getDateLocale(), {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
     });
 }
-
 
 // ========================================
 // SHOW STATUS
@@ -154,106 +431,61 @@ function showStatus(message) {
     chaptersContainer.replaceChildren();
 
     const status = document.createElement('div');
-
     status.id = 'chapters-status';
     status.textContent = message;
 
     chaptersContainer.appendChild(status);
-
     pagination.hidden = true;
 }
-
 
 // ========================================
 // DISPLAY CHAPTERS
 // ========================================
 
 function displayChapters(chapters, images, startNumber) {
-
     chaptersContainer.replaceChildren();
 
     if (!chapters || chapters.length === 0) {
-        showStatus(
-            'The history of the empire has not been published yet.'
-        );
+        showStatus(t('noHistory'));
         return;
     }
 
     chapters.forEach((chapter, index) => {
-
-        const chapterElement =
-            document.createElement('article');
-
+        const chapterElement = document.createElement('article');
         chapterElement.className = 'chapter';
 
-
-        // CHAPTER NUMBER
-
-        const number =
-            document.createElement('div');
-
+        const number = document.createElement('div');
         number.className = 'chapter-number';
-
         number.textContent =
-            'CHAPTER ' +
-            String(startNumber + index + 1).padStart(2, '0');
+            `${t('chapter')} ${String(startNumber + index + 1).padStart(2, '0')}`;
 
+        const title = document.createElement('h2');
+        title.textContent = chapter.title || t('untitledChapter');
 
-        // CHAPTER TITLE
-
-        const title =
-            document.createElement('h2');
-
-        title.textContent =
-            chapter.title || 'Untitled chapter';
-
-
-        // CHAPTER CONTENT
-
-        const content =
-            document.createElement('div');
-
+        const content = document.createElement('div');
         content.className = 'chapter-content';
-
-        content.textContent =
-            chapter.content || '';
-
+        content.textContent = chapter.content || '';
 
         chapterElement.appendChild(number);
         chapterElement.appendChild(title);
         chapterElement.appendChild(content);
-
-
-        // CHAPTER IMAGES
 
         const chapterImages = images.filter(
             image => image.chapter_id === chapter.id
         );
 
         if (chapterImages.length > 0) {
-
-            const imagesContainer =
-                document.createElement('div');
-
+            const imagesContainer = document.createElement('div');
             imagesContainer.className = 'chapter-images';
 
             chapterImages.forEach(imageData => {
-
-                const image =
-                    document.createElement('img');
-
+                const image = document.createElement('img');
                 image.src = imageData.image_url;
-
-                image.alt =
-                    chapter.title || 'Chapter image';
-
+                image.alt = chapter.title || t('chapterImage');
                 image.loading = 'lazy';
 
                 image.addEventListener('click', function() {
-                    openImage(
-                        imageData.image_url,
-                        chapter.title
-                    );
+                    openImage(imageData.image_url, chapter.title);
                 });
 
                 image.addEventListener('error', function() {
@@ -261,75 +493,51 @@ function displayChapters(chapters, images, startNumber) {
                 });
 
                 imagesContainer.appendChild(image);
-
             });
 
             chapterElement.appendChild(imagesContainer);
         }
 
-
-        // DATE
-
-        const date =
-            document.createElement('div');
-
+        const date = document.createElement('div');
         date.style.color = '#71808e';
         date.style.fontSize = '10px';
         date.style.marginTop = '20px';
-
-        date.textContent =
-            'PUBLISHED: ' + formatDate(chapter.created_at);
+        date.textContent = `${t('published')} ${formatDate(chapter.created_at)}`;
 
         chapterElement.appendChild(date);
-
         chaptersContainer.appendChild(chapterElement);
-
     });
-
 }
-
 
 // ========================================
 // UPDATE PAGINATION
 // ========================================
 
 function updatePagination() {
-
     const totalPages = Math.ceil(totalChapters / PAGE_SIZE);
 
     pagination.hidden = totalPages <= 1;
 
     pageIndicator.textContent =
-        `PAGE ${currentPage + 1} OF ${totalPages}`;
+        `${t('page')} ${currentPage + 1} ${t('of')} ${totalPages}`;
 
     previousButton.disabled = currentPage === 0;
-
-    nextButton.disabled =
-        currentPage >= totalPages - 1;
+    nextButton.disabled = currentPage >= totalPages - 1;
 }
-
 
 // ========================================
 // LOAD HISTORY PAGE
 // ========================================
 
 async function loadChapters() {
-
-    if (isLoadingChapters) {
-        return;
-    }
+    if (isLoadingChapters) return;
 
     isLoadingChapters = true;
-
-    showStatus('Loading history...');
+    showStatus(t('loadingHistory'));
 
     try {
-
         const start = currentPage * PAGE_SIZE;
         const end = start + PAGE_SIZE - 1;
-
-
-        // LOAD ONLY THE CURRENT PAGE
 
         const {
             data: chapters,
@@ -342,27 +550,18 @@ async function loadChapters() {
             .order('created_at', { ascending: true })
             .range(start, end);
 
-        if (chaptersError) {
-            throw chaptersError;
-        }
+        if (chaptersError) throw chaptersError;
 
         totalChapters = count || 0;
 
-
-        // NO CHAPTERS
-
         if (!chapters || chapters.length === 0) {
-
+            currentChapters = [];
+            currentChapterImages = [];
             displayChapters([], [], start);
-
             return;
         }
 
-
-        // LOAD IMAGES ONLY FOR CURRENT PAGE
-
-        const chapterIds =
-            chapters.map(chapter => chapter.id);
+        const chapterIds = chapters.map(chapter => chapter.id);
 
         const {
             data: images,
@@ -374,51 +573,30 @@ async function loadChapters() {
             .order('sort_order', { ascending: true })
             .order('created_at', { ascending: true });
 
-        if (imagesError) {
-            throw imagesError;
-        }
+        if (imagesError) throw imagesError;
 
+        currentChapters = chapters;
+        currentChapterImages = images || [];
+        currentChapterStart = start;
 
-        // DISPLAY CURRENT PAGE
-
-        displayChapters(
-            chapters,
-            images || [],
-            start
-        );
-
+        displayChapters(chapters, images || [], start);
         updatePagination();
 
     } catch (error) {
-
-        console.error(
-            'Error loading empire history:',
-            error
-        );
-
-        showStatus(
-            'Could not load history: ' + error.message
-        );
-
+        console.error('Error loading empire history:', error);
+        showStatus(t('couldNotLoadHistory') + error.message);
     } finally {
-
         isLoadingChapters = false;
-
     }
-
 }
-
 
 // ========================================
 // PAGINATION BUTTONS
 // ========================================
 
 previousButton.addEventListener('click', function() {
-
     if (currentPage > 0 && !isLoadingChapters) {
-
         currentPage--;
-
         loadChapters();
 
         window.scrollTo({
@@ -426,20 +604,16 @@ previousButton.addEventListener('click', function() {
             behavior: 'smooth'
         });
     }
-
 });
 
 nextButton.addEventListener('click', function() {
-
     const totalPages = Math.ceil(totalChapters / PAGE_SIZE);
 
     if (
         currentPage < totalPages - 1 &&
         !isLoadingChapters
     ) {
-
         currentPage++;
-
         loadChapters();
 
         window.scrollTo({
@@ -447,11 +621,7 @@ nextButton.addEventListener('click', function() {
             behavior: 'smooth'
         });
     }
-
 });
-
-
-
 
 // ========================================
 // ABOUT US SECTION TABS
@@ -460,6 +630,7 @@ nextButton.addEventListener('click', function() {
 function activateAboutTab(tabName) {
     const showHistory = tabName === 'history';
     const showKeyFigures = tabName === 'key-figures';
+
     historySection.hidden = !showHistory;
     keyFiguresSection.hidden = !showKeyFigures;
     stateProfileSection.hidden = tabName !== 'state-profile';
@@ -468,11 +639,7 @@ function activateAboutTab(tabName) {
     keyFiguresTab.classList.toggle('active', showKeyFigures);
     stateProfileTab.classList.toggle('active', tabName === 'state-profile');
 
-    heroSubtitle.textContent = showHistory
-        ? 'THE HISTORY OF KIRYAT ELIEZER EMPIRE'
-        : showKeyFigures
-            ? 'IMPORTANT PEOPLE OF THE KIRYAT ELIEZER EMPIRE'
-            : 'OFFICIAL PROFILE OF THE KIRYAT ELIEZER EMPIRE';
+    updateHeroSubtitle();
 
     if (showKeyFigures && !keyFiguresLoaded) loadKeyFigures();
     if (tabName === 'state-profile' && !stateProfileLoaded) loadStateProfile();
@@ -482,27 +649,6 @@ historyTab.addEventListener('click', function() {
     activateAboutTab('history');
 });
 
-async function loadStateProfile() {
-    const status = document.getElementById('state-profile-status');
-    const content = document.getElementById('state-profile-content');
-    if (stateProfileLoaded) return;
-    status.textContent = 'Loading state profile...';
-    const { data, error } = await db.from('empire_profile').select('*').eq('id', 1).maybeSingle();
-    if (error) { status.textContent = 'Could not load state profile: ' + error.message; return; }
-    if (!data) { status.textContent = 'The state profile has not been configured yet.'; return; }
-    document.getElementById('profile-country-name').textContent = data.country_name || 'Kiryat Eliezer Empire';
-    document.getElementById('profile-capital').textContent = data.capital || 'Haifa';
-    document.getElementById('profile-population').textContent = data.population == null ? '—' : Number(data.population).toLocaleString('en-US');
-    document.getElementById('profile-area').textContent = data.area_km2 == null ? '—' : Number(data.area_km2).toLocaleString('en-US') + ' km²';
-    const audio = document.getElementById('profile-anthem-audio');
-    const anthemTitle = document.getElementById('profile-anthem-title');
-    if (data.anthem_url) { audio.src = data.anthem_url; audio.hidden = false; anthemTitle.textContent = data.anthem_title || 'National Anthem'; }
-    else { audio.hidden = true; anthemTitle.textContent = 'The national anthem has not been uploaded yet.'; }
-    status.hidden = true;
-    content.hidden = false;
-    stateProfileLoaded = true;
-}
-
 keyFiguresTab.addEventListener('click', function() {
     activateAboutTab('key-figures');
 });
@@ -511,6 +657,69 @@ stateProfileTab.addEventListener('click', function() {
     activateAboutTab('state-profile');
 });
 
+// ========================================
+// LOAD STATE PROFILE
+// ========================================
+
+async function loadStateProfile() {
+    const status = document.getElementById('state-profile-status');
+    const content = document.getElementById('state-profile-content');
+
+    if (stateProfileLoaded) return;
+
+    status.textContent = t('loadingProfile');
+
+    try {
+        const { data, error } = await db
+            .from('empire_profile')
+            .select('*')
+            .eq('id', 1)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            status.textContent = t('noProfile');
+            return;
+        }
+
+        document.getElementById('profile-country-name').textContent =
+            data.country_name || 'Kiryat Eliezer Empire';
+
+        document.getElementById('profile-capital').textContent =
+            data.capital || 'Haifa';
+
+        document.getElementById('profile-population').textContent =
+            data.population == null
+                ? '—'
+                : Number(data.population).toLocaleString(getDateLocale());
+
+        document.getElementById('profile-area').textContent =
+            data.area_km2 == null
+                ? '—'
+                : Number(data.area_km2).toLocaleString(getDateLocale()) + ' km²';
+
+        const audio = document.getElementById('profile-anthem-audio');
+        const anthemTitle = document.getElementById('profile-anthem-title');
+
+        if (data.anthem_url) {
+            audio.src = data.anthem_url;
+            audio.hidden = false;
+            anthemTitle.textContent = data.anthem_title || t('anthemTitle');
+        } else {
+            audio.hidden = true;
+            anthemTitle.textContent = t('noAnthem');
+        }
+
+        status.hidden = true;
+        content.hidden = false;
+        stateProfileLoaded = true;
+
+    } catch (error) {
+        console.error('Error loading state profile:', error);
+        status.textContent = t('couldNotLoadProfile') + error.message;
+    }
+}
 
 // ========================================
 // DISPLAY KEY FIGURES
@@ -522,34 +731,39 @@ function showKeyFiguresStatus(message) {
     const status = document.createElement('div');
     status.id = 'key-figures-status';
     status.textContent = message;
+
     keyFiguresContainer.appendChild(status);
 }
 
 function displayKeyFigures(figures) {
-
     keyFiguresContainer.replaceChildren();
 
     if (!figures || figures.length === 0) {
-        showKeyFiguresStatus('No key figures have been published yet.');
+        showKeyFiguresStatus(t('noFigures'));
         return;
     }
 
     figures.forEach(figure => {
-
         const card = document.createElement('article');
         card.className = 'key-figure-card';
 
         if (figure.image_url) {
             const image = document.createElement('img');
             image.src = figure.image_url;
-            image.alt = figure.name || 'Key figure portrait';
+            image.alt = figure.name || t('keyFigurePortrait');
             image.loading = 'lazy';
+
             image.addEventListener('click', function() {
-                openImage(figure.image_url, figure.name || 'Key figure portrait');
+                openImage(
+                    figure.image_url,
+                    figure.name || t('keyFigurePortrait')
+                );
             });
+
             image.addEventListener('error', function() {
                 image.remove();
             });
+
             card.appendChild(image);
         }
 
@@ -557,7 +771,7 @@ function displayKeyFigures(figures) {
         content.className = 'key-figure-card-content';
 
         const name = document.createElement('h3');
-        name.textContent = figure.name || 'Unnamed figure';
+        name.textContent = figure.name || t('unnamedFigure');
         content.appendChild(name);
 
         if (figure.position) {
@@ -576,18 +790,15 @@ function displayKeyFigures(figures) {
 
         card.appendChild(content);
         keyFiguresContainer.appendChild(card);
-
     });
 }
-
 
 // ========================================
 // LOAD KEY FIGURES FROM SUPABASE
 // ========================================
 
 async function loadKeyFigures() {
-
-    showKeyFiguresStatus('Loading key figures...');
+    showKeyFiguresStatus(t('loadingFigures'));
 
     try {
         const { data: figures, error } = await db
@@ -598,18 +809,41 @@ async function loadKeyFigures() {
 
         if (error) throw error;
 
-        displayKeyFigures(figures || []);
+        currentKeyFigures = figures || [];
+        displayKeyFigures(currentKeyFigures);
         keyFiguresLoaded = true;
 
     } catch (error) {
         console.error('Error loading key figures:', error);
-        showKeyFiguresStatus('Could not load key figures: ' + error.message);
+        showKeyFiguresStatus(t('couldNotLoadFigures') + error.message);
     }
 }
 
+// ========================================
+// LANGUAGE CHANGE LISTENER
+// ========================================
+
+window.addEventListener('kiryatEmpireSettingsChanged', function() {
+    translateAboutPage();
+
+    if (!stateProfileLoaded) {
+        const status = document.getElementById('state-profile-status');
+
+        if (!status.hidden) {
+            status.textContent = t('loadingProfile');
+        }
+    }
+});
+
+window.addEventListener('storage', function(event) {
+    if (event.key === 'kiryatEmpireSettings') {
+        translateAboutPage();
+    }
+});
 
 // ========================================
 // INITIALIZE
 // ========================================
 
+translateAboutPage();
 loadChapters();

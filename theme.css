@@ -1,0 +1,675 @@
+
+/* ========================================
+   LIGHT THEME — MAIN WEBSITE
+   ======================================== */
+
+html[data-theme="light"] body {
+    background: #eef1f4;
+    color: #202832;
+}
+
+/* HEADER */
+
+html[data-theme="light"] #header {
+    background: #ffffff;
+    color: #202832;
+    border-bottom-color: #d5dce3;
+    box-shadow: 0 2px 8px rgba(25, 40, 55, 0.06);
+}
+
+html[data-theme="light"] #about-link,
+html[data-theme="light"] #settings-link,
+html[data-theme="light"] #admin-link {
+    color: #526171;
+    border-color: #cbd3dc;
+}
+
+html[data-theme="light"] #about-link:hover,
+html[data-theme="light"] #settings-link:hover,
+html[data-theme="light"] #admin-link:hover {
+    background: #e9edf2;
+    color: #17212b;
+}
+
+/* MAP */
+
+html[data-theme="light"] #map,
+html[data-theme="light"] .leaflet-container {
+    background: #e5e9ed;
+}
+
+/* FRONTLINE DATE SELECTOR */
+
+html[data-theme="light"] #map-timeline {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: #d0d8e0;
+    box-shadow: 0 4px 18px rgba(30, 45, 60, 0.16);
+}
+
+html[data-theme="light"] .map-timeline-kicker {
+    color: #788695;
+}
+
+html[data-theme="light"] #map-date-label {
+    color: #202832;
+}
+
+html[data-theme="light"] #map-timeline label {
+    color: #687786;
+}
+
+html[data-theme="light"] #map-date-select {
+    color: #26323e;
+    background: #f5f7f9;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] #map-date-select option {
+    color: #26323e;
+    background: #ffffff;
+}
+
+html[data-theme="light"] #map-archive-status {
+    color: #718294;
+}
+
+/* NEWS PANEL */
+
+html[data-theme="light"] #news-panel {
+    background: #f4f6f8;
+    border-left-color: #d5dce3;
+}
+
+html[data-theme="light"] #news-header {
+    background: #ffffff;
+    border-bottom-color: #dce2e8;
+}
+
+html[data-theme="light"] #news-header h2 {
+    color: #202832;
+}
+
+html[data-theme="light"] #news-subtitle {
+    color: #7b8997;
+}
+
+html[data-theme="light"] #news-live {
+    color: #dc3f3f;
+    border-color: #e7b5b5;
+}
+
+/* NEWS LIST SCROLLBAR */
+
+html[data-theme="light"] #news-list::-webkit-scrollbar-track {
+    background: #f4f6f8;
+}
+
+html[data-theme="light"] #news-list::-webkit-scrollbar-thumb {
+    background: #c4cdd6;
+}
+
+/* NEWS CARDS */
+
+html[data-theme="light"] .news-card {
+    background: #ffffff;
+    border-color: #dce2e8;
+    box-shadow: 0 2px 7px rgba(30, 45, 60, 0.04);
+}
+
+html[data-theme="light"] .news-card:hover {
+    border-color: #aab8c6;
+}
+
+html[data-theme="light"] .news-date {
+    color: #788695;
+}
+
+html[data-theme="light"] .news-title {
+    color: #202832;
+}
+
+html[data-theme="light"] .news-content {
+    color: #465463;
+}
+
+html[data-theme="light"] .news-status {
+    color: #788695;
+}
+
+/* NEWS IMAGES */
+
+html[data-theme="light"] .news-image {
+    background: #eef1f4;
+}
+
+/* LOAD MORE */
+
+html[data-theme="light"] #load-more-news {
+    background: #ffffff;
+    color: #354454;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] #load-more-news:hover:not(:disabled) {
+    background: #e9eef3;
+}
+
+/* MAP LEGEND */
+
+html[data-theme="light"] #map-legend {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: #d0d8e0;
+    box-shadow: 0 4px 18px rgba(30, 45, 60, 0.16);
+}
+
+html[data-theme="light"] .legend-title {
+    color: #718091;
+}
+
+html[data-theme="light"] .legend-item {
+    color: #354454;
+}
+
+/* Keep the original colors of map territory markers. */
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    html[data-theme="light"] #news-panel {
+        border-top-color: #d5dce3;
+    }
+}
+
+/* ========================================
+   LIGHT THEME — ABOUT US
+   ======================================== */
+
+html[data-theme="light"] body {
+    background: #eef1f4;
+    color: #202832;
+}
+
+/* HEADER */
+
+html[data-theme="light"] header {
+    background: #ffffff;
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] header h1 {
+    color: #202832;
+}
+
+html[data-theme="light"] header a {
+    color: #526171;
+    border-color: #cbd3dc;
+}
+
+html[data-theme="light"] header a:hover {
+    background: #e9edf2;
+    color: #17212b;
+}
+
+/* HERO */
+
+html[data-theme="light"] .hero {
+    background: linear-gradient(180deg, #ffffff, #eef1f4);
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] .hero h2 {
+    color: #202832;
+}
+
+html[data-theme="light"] .hero-subtitle {
+    color: #687786;
+}
+
+html[data-theme="light"] .fiction-disclaimer {
+    color: #788695;
+}
+
+/* NAVIGATION */
+
+html[data-theme="light"] #about-navigation {
+    background: #ffffff;
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] .about-tab {
+    color: #526171;
+    border-color: #cbd3dc;
+}
+
+html[data-theme="light"] .about-tab:hover {
+    background: #e9edf2;
+    color: #202832;
+}
+
+html[data-theme="light"] .about-tab.active {
+    color: #ffffff;
+    background: #34495e;
+    border-color: #34495e;
+}
+
+/* SECTION HEADINGS */
+
+html[data-theme="light"] .section-heading {
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] .section-heading h2 {
+    color: #202832;
+}
+
+html[data-theme="light"] .section-heading p {
+    color: #788695;
+}
+
+/* HISTORY CHAPTERS */
+
+html[data-theme="light"] .chapter {
+    background: #ffffff;
+    border-color: #dce2e8;
+    box-shadow: 0 2px 7px rgba(30, 45, 60, 0.04);
+}
+
+html[data-theme="light"] .chapter-number {
+    color: #71869b;
+}
+
+html[data-theme="light"] .chapter h2 {
+    color: #202832;
+}
+
+html[data-theme="light"] .chapter-content {
+    color: #465463;
+}
+
+html[data-theme="light"] .chapter-images img {
+    background: #eef1f4;
+    border-color: #d5dce3;
+}
+
+/* STATUS AND PAGINATION */
+
+html[data-theme="light"] #chapters-status,
+html[data-theme="light"] #key-figures-status,
+html[data-theme="light"] #state-profile-status {
+    color: #687786;
+}
+
+html[data-theme="light"] #chapters-pagination button {
+    color: #354454;
+    background: #ffffff;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] #chapters-pagination button:hover:not(:disabled) {
+    background: #e9eef3;
+}
+
+html[data-theme="light"] #page-indicator {
+    color: #687786;
+}
+
+/* STATE PROFILE */
+
+html[data-theme="light"] .profile-identity,
+html[data-theme="light"] .profile-block {
+    background: #ffffff;
+    border-color: #dce2e8;
+}
+
+html[data-theme="light"] .profile-flag {
+    background: #f4f6f8;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] .profile-identity h3 {
+    color: #202832;
+}
+
+html[data-theme="light"] .profile-block h3 {
+    color: #647b91;
+}
+
+html[data-theme="light"] .profile-fact {
+    border-bottom-color: #dce2e8;
+}
+
+html[data-theme="light"] .profile-fact span {
+    color: #788695;
+}
+
+html[data-theme="light"] .profile-fact strong {
+    color: #202832;
+}
+
+html[data-theme="light"] .profile-languages,
+html[data-theme="light"] .anthem-title {
+    color: #465463;
+}
+
+html[data-theme="light"] .anthem-lyrics {
+    background: linear-gradient(145deg, #ffffff, #f0f3f6);
+    border-color: #d5dce3;
+    border-left-color: #8296aa;
+}
+
+html[data-theme="light"] .anthem-lyrics h4 {
+    color: #647b91;
+}
+
+html[data-theme="light"] .anthem-lyrics-text {
+    color: #354454;
+}
+
+/* KEY FIGURES */
+
+html[data-theme="light"] .key-figure-card {
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] .key-figure-card:first-child {
+    border-top-color: #d5dce3;
+}
+
+html[data-theme="light"] .key-figure-card img {
+    background: #ffffff;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] .key-figure-card h3 {
+    color: #202832;
+}
+
+html[data-theme="light"] .key-figure-position {
+    color: #647b91;
+}
+
+html[data-theme="light"] .key-figure-biography {
+    color: #465463;
+}
+
+/* FOOTER */
+
+html[data-theme="light"] footer {
+    border-top-color: #d5dce3;
+    color: #788695;
+}
+
+/* LIGHTBOX — intentionally remains dark */
+
+/* ========================================
+   LIGHT THEME — ADMIN PANEL
+   ======================================== */
+
+html[data-theme="light"] body {
+    background: #eef1f4;
+    color: #202832;
+}
+
+/* HEADER */
+
+html[data-theme="light"] header {
+    background: #ffffff;
+    border-bottom-color: #d5dce3;
+}
+
+html[data-theme="light"] header h1 {
+    color: #202832;
+}
+
+html[data-theme="light"] header a {
+    color: #526171;
+}
+
+html[data-theme="light"] header a:hover {
+    color: #202832;
+}
+
+/* PANELS */
+
+html[data-theme="light"] .panel {
+    background: #ffffff;
+    border-color: #d5dce3;
+    box-shadow: 0 2px 7px rgba(30, 45, 60, 0.04);
+}
+
+html[data-theme="light"] h2 {
+    color: #202832;
+}
+
+/* LABELS AND INPUTS */
+
+html[data-theme="light"] label {
+    color: #526171;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select,
+html[data-theme="light"] .incident-controls-grid select {
+    background: #f5f7f9;
+    color: #202832;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+    color: #8996a3;
+}
+
+html[data-theme="light"] input:focus,
+html[data-theme="light"] textarea:focus,
+html[data-theme="light"] select:focus {
+    border-color: #8296aa;
+}
+
+html[data-theme="light"] input[type="file"] {
+    color: #354454;
+}
+
+html[data-theme="light"] input[type="file"]::file-selector-button {
+    background: #e5eaf0;
+    color: #354454;
+    border: 1px solid #cbd4dd;
+    border-radius: 3px;
+    padding: 7px 10px;
+    margin-right: 10px;
+}
+
+/* BUTTONS */
+
+html[data-theme="light"] button:not(.danger) {
+    background: #e5ebf1;
+    color: #263747;
+    border-color: #c5d0db;
+}
+
+html[data-theme="light"] button:not(.danger):hover:not(:disabled) {
+    background: #d7e0e9;
+}
+
+html[data-theme="light"] button.secondary,
+html[data-theme="light"] .show-more-button {
+    background: #eef1f4;
+    color: #354454;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] button.secondary:hover,
+html[data-theme="light"] .show-more-button:hover {
+    background: #e0e6ec;
+}
+
+/* Keep destructive actions visibly red */
+
+html[data-theme="light"] button.danger {
+    background: #a8323b;
+    color: #ffffff;
+    border-color: #c34b53;
+}
+
+html[data-theme="light"] button.danger:hover {
+    background: #8f2730;
+}
+
+/* STATUS MESSAGES */
+
+html[data-theme="light"] #status,
+html[data-theme="light"] #login-status,
+html[data-theme="light"] #map-archive-status,
+html[data-theme="light"] .chapter-status,
+html[data-theme="light"] .incident-status {
+    color: #526171;
+}
+
+/* NEWS MANAGEMENT */
+
+html[data-theme="light"] .admin-news-item,
+html[data-theme="light"] .map-archive-item,
+html[data-theme="light"] .chapter-admin-item {
+    border-bottom-color: #dce2e8;
+}
+
+html[data-theme="light"] .admin-news-item p,
+html[data-theme="light"] .map-archive-item p,
+html[data-theme="light"] .chapter-admin-item p {
+    color: #526171;
+}
+
+/* HELP TEXT */
+
+html[data-theme="light"] .map-archive-help,
+html[data-theme="light"] .chapter-help,
+html[data-theme="light"] .incident-help {
+    color: #687786;
+}
+
+/* KEY FIGURES */
+
+html[data-theme="light"] .key-figure-admin-photo {
+    background: #eef1f4;
+    border-color: #cbd4dd;
+}
+
+html[data-theme="light"] .key-figure-admin-item .key-figure-admin-position {
+    color: #647b91;
+}
+
+html[data-theme="light"] .key-figure-admin-item .key-figure-admin-biography {
+    color: #526171;
+}
+
+/* COLLAPSIBLE GROUPS */
+
+html[data-theme="light"] .admin-group {
+    background: #ffffff;
+    border-color: #d5dce3;
+}
+
+html[data-theme="light"] .admin-group > summary {
+    background: #e9eef3;
+    color: #263747;
+}
+
+html[data-theme="light"] .admin-group > summary:hover {
+    background: #dfe6ed;
+}
+
+html[data-theme="light"] .admin-group > summary::before {
+    color: #526171;
+    border-color: #aebbc8;
+}
+
+html[data-theme="light"] .group-summary-hint {
+    color: #718091;
+}
+
+/* INCIDENT MARKERS */
+
+html[data-theme="light"] .incident-draft-row,
+html[data-theme="light"] .incident-group-item {
+    border-bottom-color: #dce2e8;
+}
+
+html[data-theme="light"] .incident-draft-info small,
+html[data-theme="light"] .incident-group-info small {
+    color: #687786;
+}
+
+html[data-theme="light"] #incident-placement-map {
+    border-color: #cbd4dd;
+    background: #e5e9ed;
+}
+
+/* MAP MARKER ICONS — preserve their original appearance */
+/* SETTINGS PAGE — LIGHT THEME */
+
+html[data-theme="light"] #settings-page {
+    color: #20262d;
+}
+
+html[data-theme="light"] .settings-heading {
+    border-bottom-color: #d5dbe1;
+}
+
+html[data-theme="light"] .settings-kicker {
+    color: #647789;
+}
+
+html[data-theme="light"] .settings-heading h1 {
+    color: #20262d;
+}
+
+html[data-theme="light"] .settings-heading p {
+    color: #64717e;
+}
+
+html[data-theme="light"] .settings-section {
+    background: #ffffff;
+    border-color: #d5dbe1;
+}
+
+html[data-theme="light"] .settings-section > h2 {
+    color: #526779;
+    border-bottom-color: #d5dbe1;
+}
+
+html[data-theme="light"] .setting-row {
+    border-bottom-color: #e3e7eb;
+}
+
+html[data-theme="light"] .setting-info h3 {
+    color: #263442;
+}
+
+html[data-theme="light"] .setting-info p {
+    color: #687784;
+}
+
+html[data-theme="light"] .setting-row select {
+    color: #263442;
+    background: #f5f7f9;
+    border-color: #c5cdd5;
+}
+
+html[data-theme="light"] .setting-row select:focus {
+    border-color: #6b91b5;
+}
+
+html[data-theme="light"] .settings-note {
+    color: #758391;
+}
+
+html[data-theme="light"] #reset-settings {
+    color: #526273;
+    border-color: #c5cdd5;
+}
+
+html[data-theme="light"] #reset-settings:hover {
+    color: #20262d;
+    background: #e2e7ec;
+}

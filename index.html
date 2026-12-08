@@ -1,16 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="site-preferences.js"></script>
 
     <title>Kiryat Eliezer Empire</title>
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
 
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- MapLibre CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
 </head>
 
 <body>
@@ -21,84 +27,104 @@
         <span id="site-title">KIRYAT ELIEZER EMPIRE</span>
 
         <a href="about.html" id="about-link" title="About the Empire">
-            <span>ABOUT US</span>
+            <span data-i18n="aboutUs">ABOUT US</span>
+        </a>
+
+        <a href="settings.html" id="settings-link" title="Settings">
+            <span data-i18n="settings">SETTINGS</span>
         </a>
 
         <a href="admin.html" id="admin-link" title="Admin panel">
-            <span>ADMIN</span>
+            <span data-i18n="admin">ADMIN</span>
         </a>
     </div>
 
     <main id="main-layout">
 
         <section id="map-container">
+
             <div id="map-timeline">
                 <div class="map-timeline-heading">
-                    <span class="map-timeline-kicker">FRONTLINE ARCHIVE</span>
-                    <strong id="map-date-label">Loading map date...</strong>
+                    <span class="map-timeline-kicker" data-i18n="frontlineArchive">FRONTLINE ARCHIVE</span>
+                    <strong id="map-date-label" data-i18n="loadingMapDate">Loading map date...</strong>
                 </div>
-                <label for="map-date-select">VIEW MAP AS OF</label>
+
+                <label for="map-date-select" data-i18n="viewMapAsOf">VIEW MAP AS OF</label>
+
                 <select id="map-date-select" disabled>
-                    <option>Loading dates...</option>
+                    <option data-i18n="loadingDates">Loading dates...</option>
                 </select>
-                <span id="map-archive-status" role="status">Loading map archive...</span>
+
+                <span id="map-archive-status" role="status" data-i18n="loadingMapArchive">
+                    Loading map archive...
+                </span>
             </div>
+
             <div id="map"></div>
+
             <div id="map-legend">
-                <div class="legend-title">MAP LEGEND</div>
+                <div class="legend-title" data-i18n="mapLegend">MAP LEGEND</div>
 
                 <div class="legend-item">
                     <span class="legend-color legend-blue"></span>
-                    <span>Empire Territories</span>
+                    <span data-i18n="empireTerritories">Empire Territories</span>
                 </div>
 
                 <div class="legend-item">
                     <span class="legend-color legend-red"></span>
-                    <span>Territories captured in Operation Frozen Thunder</span>
+                    <span data-i18n="frozenThunderTerritories">Territories captured in Operation Frozen Thunder</span>
                 </div>
 
                 <div class="legend-item">
                     <span class="legend-color legend-black"></span>
-                    <span>Bronik Group</span>
+                    <span data-i18n="bronikGroup">Bronik Group</span>
                 </div>
 
                 <div class="legend-item">
                     <span class="legend-color legend-yellow"></span>
-                    <span>Original Kiryat Eliezer</span>
+                    <span data-i18n="originalKiryatEliezer">Original Kiryat Eliezer</span>
                 </div>
 
                 <div class="legend-item">
                     <span class="legend-color legend-pink"></span>
-                    <span>Horev 16 (Wrap Station)</span>
+                    <span data-i18n="horev16">Horev 16 (Wrap Station)</span>
                 </div>
             </div>
+
         </section>
 
         <aside id="news-panel">
 
             <div id="news-header">
                 <div>
-                    <h2>NEWS FEED</h2>
-                    <span id="news-subtitle">LATEST DEVELOPMENTS</span>
+                    <h2 data-i18n="newsFeed">NEWS FEED</h2>
+                    <span id="news-subtitle" data-i18n="latestDevelopments">LATEST DEVELOPMENTS</span>
                 </div>
 
-                <span id="news-live">LIVE</span>
+                <span id="news-live" data-i18n="live">LIVE</span>
             </div>
 
             <div id="news-list">
-                <div class="news-status">
-                    Loading news...
-                </div>
+                <div class="news-status" data-i18n="loadingNews">Loading news...</div>
             </div>
 
         </aside>
 
     </main>
 
+    <!-- Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+    <!-- MapLibre -->
+    <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+
+    <!-- Leaflet + MapLibre adapter -->
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- Website script -->
     <script src="script.js"></script>
 
 </body>

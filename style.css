@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -41,6 +42,7 @@ body {
 }
 
 #about-link,
+#settings-link,
 #admin-link {
     color: #aeb8c3;
     text-decoration: none;
@@ -53,6 +55,7 @@ body {
 }
 
 #about-link:hover,
+#settings-link:hover,
 #admin-link:hover {
     background: #343d47;
     color: white;
@@ -402,6 +405,7 @@ body {
     }
 
     #about-link,
+    #settings-link,
     #admin-link {
         font-size: 9px;
         padding: 7px 9px;
@@ -491,4 +495,69 @@ body {
         left: 10px;
         width: min(275px, calc(100% - 20px));
     }
+}
+
+/* HEBREW RTL SUPPORT */
+
+/* Keep the main layout and map in their original positions */
+html[dir="rtl"] #header,
+html[dir="rtl"] #main-layout,
+html[dir="rtl"] #map-container,
+html[dir="rtl"] #map,
+html[dir="rtl"] .leaflet-container,
+html[dir="rtl"] .leaflet-control {
+    direction: ltr;
+}
+
+/* Header text */
+html[dir="rtl"] #site-title {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] #about-link,
+html[dir="rtl"] #settings-link,
+html[dir="rtl"] #admin-link {
+    direction: rtl;
+}
+
+/* Timeline */
+html[dir="rtl"] #map-timeline {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] #map-date-select {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Map legend stays on the left */
+html[dir="rtl"] #map-legend {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .legend-item {
+    direction: rtl;
+}
+
+/* News panel */
+html[dir="rtl"] #news-panel {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] #news-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .news-card,
+html[dir="rtl"] .news-status {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] #load-more-wrapper {
+    direction: rtl;
 }

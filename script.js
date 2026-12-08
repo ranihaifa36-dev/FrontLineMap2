@@ -1,5 +1,166 @@
 
 // ========================================
+// TRANSLATIONS
+// ========================================
+
+const UI_TEXT = {
+    en: {
+        incidentTypes: {
+            firefight: 'Firefight',
+            bombardment: 'Bombardment / shelling',
+            capture: 'Territory captured',
+            announcement: 'Government announcement',
+            aircraft: 'Aircraft / airstrike',
+            armored: 'Tanks / armored vehicles',
+            arrest: 'Arrests',
+            explosion: 'Explosion',
+            drone: 'Drone activity',
+            missile: 'Missile launch / impact',
+            air_defense: 'Air defense',
+            infrastructure: 'Infrastructure damage',
+            humanitarian: 'Humanitarian / evacuation',
+            other: 'Other'
+        },
+        relatedNewsUnavailable: 'The related news is not available in the loaded feed.',
+        loadingMap: 'Loading map and incident markers...',
+        invalidGeoJSON: 'The archived frontline file is not a valid GeoJSON FeatureCollection.',
+        frontlineLoaded: 'frontline map loaded',
+        noFrontline: 'no frontline map linked to this day',
+        showing: 'Showing',
+        incidentMarkers: 'incident marker(s)',
+        couldNotLoadDay: 'Could not load this archive day: ',
+        noArchiveDays: 'No archive days yet',
+        archiveWaiting: 'The archive is waiting for its first day.',
+        noSavedDates: 'No saved dates',
+        mapUnavailable: 'Map archive unavailable',
+        couldNotLoadDates: 'Could not load archive dates: ',
+        imageViewer: 'Image viewer',
+        closeImageViewer: 'Close image viewer',
+        closeHint: 'Press ESC or click outside the image to close',
+        newsImage: 'News image',
+        loadMore: 'LOAD MORE',
+        loading: 'LOADING...',
+        loadingNews: 'Loading news...',
+        noNews: 'No news published yet.',
+        couldNotLoadNews: 'Could not load news: ',
+        retry: 'RETRY LOADING',
+        untitledNews: 'Untitled news'
+    },
+
+    ru: {
+        incidentTypes: {
+            firefight: 'Перестрелка',
+            bombardment: 'Обстрел',
+            capture: 'Захват территории',
+            announcement: 'Заявление правительства',
+            aircraft: 'Авиация / авиаудар',
+            armored: 'Танки / бронетехника',
+            arrest: 'Аресты',
+            explosion: 'Взрыв',
+            drone: 'Активность беспилотников',
+            missile: 'Пуск / попадание ракеты',
+            air_defense: 'ПВО',
+            infrastructure: 'Повреждение инфраструктуры',
+            humanitarian: 'Гуманитарная ситуация / эвакуация',
+            other: 'Другое'
+        },
+        relatedNewsUnavailable: 'Связанная новость отсутствует в загруженной ленте.',
+        loadingMap: 'Загрузка карты и маркеров событий...',
+        invalidGeoJSON: 'Архивный файл линии фронта не является корректной GeoJSON FeatureCollection.',
+        frontlineLoaded: 'карта линии фронта загружена',
+        noFrontline: 'для этого дня нет связанной карты линии фронта',
+        showing: 'Показано:',
+        incidentMarkers: 'маркеров событий',
+        couldNotLoadDay: 'Не удалось загрузить архив за этот день: ',
+        noArchiveDays: 'Архив пока пуст',
+        archiveWaiting: 'Архив ожидает добавления первого дня.',
+        noSavedDates: 'Нет сохранённых дат',
+        mapUnavailable: 'Архив карт недоступен',
+        couldNotLoadDates: 'Не удалось загрузить даты архива: ',
+        imageViewer: 'Просмотр изображения',
+        closeImageViewer: 'Закрыть просмотр изображения',
+        closeHint: 'Нажмите ESC или щёлкните за пределами изображения, чтобы закрыть',
+        newsImage: 'Изображение новости',
+        loadMore: 'ЗАГРУЗИТЬ ЕЩЁ',
+        loading: 'ЗАГРУЗКА...',
+        loadingNews: 'Загрузка новостей...',
+        noNews: 'Пока нет опубликованных новостей.',
+        couldNotLoadNews: 'Не удалось загрузить новости: ',
+        retry: 'ПОВТОРИТЬ ЗАГРУЗКУ',
+        untitledNews: 'Новость без заголовка'
+    },
+
+    he: {
+        incidentTypes: {
+            firefight: 'חילופי אש',
+            bombardment: 'הפגזה / ירי ארטילרי',
+            capture: 'כיבוש שטח',
+            announcement: 'הודעת ממשלה',
+            aircraft: 'מטוסים / תקיפה אווירית',
+            armored: 'טנקים / כלי רכב משוריינים',
+            arrest: 'מעצרים',
+            explosion: 'פיצוץ',
+            drone: 'פעילות כטב״מים',
+            missile: 'שיגור / פגיעת טיל',
+            air_defense: 'הגנה אווירית',
+            infrastructure: 'נזק לתשתיות',
+            humanitarian: 'מצב הומניטרי / פינוי',
+            other: 'אחר'
+        },
+        relatedNewsUnavailable: 'החדשות הקשורות אינן זמינות בעדכון הטעון.',
+        loadingMap: 'טוען מפה וסמני אירועים...',
+        invalidGeoJSON: 'קובץ קו החזית בארכיון אינו GeoJSON FeatureCollection תקין.',
+        frontlineLoaded: 'מפת קו החזית נטענה',
+        noFrontline: 'אין מפת קו חזית המקושרת ליום זה',
+        showing: 'מוצג:',
+        incidentMarkers: 'סמני אירועים',
+        couldNotLoadDay: 'לא ניתן לטעון את יום הארכיון: ',
+        noArchiveDays: 'אין עדיין ימים בארכיון',
+        archiveWaiting: 'הארכיון ממתין להוספת היום הראשון.',
+        noSavedDates: 'אין תאריכים שמורים',
+        mapUnavailable: 'ארכיון המפות אינו זמין',
+        couldNotLoadDates: 'לא ניתן לטעון את תאריכי הארכיון: ',
+        imageViewer: 'מציג תמונות',
+        closeImageViewer: 'סגירת מציג התמונות',
+        closeHint: 'לחצו על ESC או מחוץ לתמונה כדי לסגור',
+        newsImage: 'תמונת חדשות',
+        loadMore: 'טען עוד',
+        loading: 'טוען...',
+        loadingNews: 'טוען חדשות...',
+        noNews: 'עדיין לא פורסמו חדשות.',
+        couldNotLoadNews: 'לא ניתן לטעון חדשות: ',
+        retry: 'נסה לטעון שוב',
+        untitledNews: 'חדשות ללא כותרת'
+    }
+};
+
+function getCurrentLanguage() {
+    const settings = window.getKiryatEmpireSettings
+        ? window.getKiryatEmpireSettings()
+        : { language: 'en' };
+
+    return ['en', 'ru', 'he'].includes(settings.language)
+        ? settings.language
+        : 'en';
+}
+
+function t(key) {
+    const language = getCurrentLanguage();
+    return UI_TEXT[language][key] ?? UI_TEXT.en[key] ?? key;
+}
+
+function getIncidentType(type) {
+    const language = getCurrentLanguage();
+    const labels = UI_TEXT[language].incidentTypes;
+
+    return {
+        label: labels[type] || labels.other,
+        icon: INCIDENT_TYPES[type]?.icon || INCIDENT_TYPES.other.icon
+    };
+}
+
+
+// ========================================
 // SUPABASE CONFIGURATION
 // ========================================
 
@@ -19,7 +180,25 @@ const db = window.supabase.createClient(
 // CREATE MAP
 // ========================================
 
-// Minimum zoom prevents excessive zooming out.
+// ========================================
+// RIGHT-TO-LEFT MAP LABEL SUPPORT (HEBREW / ARABIC)
+// ========================================
+
+// Load MapLibre's RTL text plugin before creating any MapLibre layers.
+// Lazy loading keeps the plugin from downloading unless RTL text is needed.
+if (
+    window.maplibregl &&
+    typeof window.maplibregl.setRTLTextPlugin === 'function'
+) {
+    window.maplibregl.setRTLTextPlugin(
+        'https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js',
+        true
+    ).catch(error => {
+        console.error('Could not load MapLibre RTL text plugin:', error);
+    });
+}
+
+
 const map = L.map('map', {
     minZoom: 3,
     maxZoom: 19,
@@ -31,12 +210,643 @@ const map = L.map('map', {
 }).setView([33.8, 35.8], 8);
 
 
-// noWrap prevents repeated copies of the world.
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    noWrap: true,
-    attribution: '&copy; OpenStreetMap contributors'
-}).addTo(map);
+
+// ========================================
+// MAP BASE LAYERS - MAPLIBRE + LEAFLET
+// ========================================
+
+const OPENFREEMAP_STYLES = {
+    standard: 'https://tiles.openfreemap.org/styles/liberty',
+    dark: 'https://tiles.openfreemap.org/styles/dark'
+};
+
+const MAP_ATTRIBUTION =
+    '© <a href="https://openfreemap.org/">OpenFreeMap</a> · © OpenStreetMap contributors';
+
+const satelliteBaseLayer = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+        maxZoom: 19,
+        noWrap: true,
+        attribution: 'Tiles &copy; Esri'
+    }
+);
+
+let activeBaseLayer = null;
+let activeBaseKey = null;
+let activeReferenceLayer = null;
+
+let satelliteOverlayStylePromise = null;
+let mapLayerApplyToken = 0;
+
+
+// ========================================
+// IDENTIFY MAP LAYERS
+// ========================================
+
+function isCountryBorderLayer(layer) {
+
+    const id = String(layer.id || '').toLowerCase();
+
+    const sourceLayer = String(
+        layer['source-layer'] || ''
+    ).toLowerCase();
+
+    const filter = JSON.stringify(
+        layer.filter || []
+    ).toLowerCase();
+
+    if (layer.type !== 'line') return false;
+
+    if (sourceLayer !== 'boundary') return false;
+
+    const hasAdminLevel2 =
+        filter.includes('admin_level') &&
+        (
+            /admin_level.{0,40}\b2\b/.test(filter) ||
+            /"admin_level"\s*,\s*2/.test(filter)
+        );
+
+    return id.includes('country') || hasAdminLevel2;
+}
+
+
+function isCountryLabelLayer(layer) {
+
+    const id = String(layer.id || '').toLowerCase();
+
+    const sourceLayer = String(
+        layer['source-layer'] || ''
+    ).toLowerCase();
+
+    const filter = JSON.stringify(
+        layer.filter || []
+    ).toLowerCase();
+
+    return (
+        layer.type === 'symbol' &&
+        sourceLayer === 'place' &&
+        (
+            id.includes('country') ||
+            filter.includes('country')
+        )
+    );
+}
+
+
+// ========================================
+// APPLY VISIBILITY TO MAPLIBRE LAYERS
+// ========================================
+
+function updateMapLibreVisibility(
+    layer,
+    countryBordersVisible,
+    mapLabelsVisible
+) {
+
+    if (!layer) return;
+
+    const glMap = layer.getMaplibreMap();
+
+    if (!glMap) return;
+
+    function applyVisibility() {
+
+        if (!glMap.getStyle()) return;
+
+        const styleLayers = glMap.getStyle().layers || [];
+
+        styleLayers.forEach(styleLayer => {
+
+            const isCountryBorder =
+                isCountryBorderLayer(styleLayer);
+
+            const isCountryLabel =
+                isCountryLabelLayer(styleLayer);
+
+            const isAnyLabel =
+                styleLayer.type === 'symbol';
+
+            let visible = true;
+
+            if (isCountryBorder) {
+                visible = countryBordersVisible;
+            } else if (isCountryLabel) {
+                visible =
+                    countryBordersVisible &&
+                    mapLabelsVisible;
+            } else if (isAnyLabel) {
+                visible = mapLabelsVisible;
+            }
+
+            glMap.setLayoutProperty(
+                styleLayer.id,
+                'visibility',
+                visible ? 'visible' : 'none'
+            );
+        });
+    }
+
+    if (glMap.isStyleLoaded()) {
+        applyVisibility();
+    } else {
+        glMap.once('load', applyVisibility);
+    }
+}
+
+
+// ========================================
+// BUILD SATELLITE OVERLAY STYLE
+// ========================================
+
+// Keep all text/icon layers and country borders.
+// Remove backgrounds, roads, land and other map fills.
+// This makes the overlay transparent over satellite imagery.
+
+async function getSatelliteOverlayStyle() {
+
+    if (!satelliteOverlayStylePromise) {
+
+        satelliteOverlayStylePromise = fetch(
+            OPENFREEMAP_STYLES.standard
+        )
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error(
+                    'Could not download OpenFreeMap style.'
+                );
+            }
+
+            return response.json();
+        })
+        .then(style => {
+
+            // OpenFreeMap contains numeric filters that can encounter null
+            // vector-tile properties. MapLibre expects a number in these
+            // comparisons, so convert numeric properties safely before use.
+            const NUMERIC_FIELDS = new Set([
+                'rank',
+                'ref_length',
+                'admin_level',
+                'min_zoom',
+                'max_zoom',
+                'minzoom',
+                'maxzoom',
+                'sort_key',
+                'layer',
+                'height',
+                'ele',
+                'population'
+            ]);
+
+            const NUMERIC_COMPARATORS = new Set([
+                '==', '!=', '>', '>=', '<', '<='
+            ]);
+
+            function isGetExpression(value) {
+                return (
+                    Array.isArray(value) &&
+                    value[0] === 'get' &&
+                    typeof value[1] === 'string'
+                );
+            }
+
+            function safeNumber(value) {
+                return [
+                    'to-number',
+                    value,
+                    -999999
+                ];
+            }
+
+            function sanitizeExpression(expression) {
+                if (Array.isArray(expression)) {
+                    // Continue below with a MapLibre expression.
+                } else if (
+                    expression &&
+                    typeof expression === 'object'
+                ) {
+                    const safeObject = {};
+                    Object.entries(expression).forEach(([key, value]) => {
+                        safeObject[key] = sanitizeExpression(value);
+                    });
+                    return safeObject;
+                } else {
+                    return expression;
+                }
+
+                const result = expression.map(sanitizeExpression);
+                const operator = result[0];
+
+                // Older style filters use a property name directly:
+                // ['>=', 'rank', 3]. Convert them to safe expressions.
+                if (
+                    NUMERIC_COMPARATORS.has(operator) &&
+                    typeof result[1] === 'string' &&
+                    typeof result[2] === 'number' &&
+                    NUMERIC_FIELDS.has(result[1])
+                ) {
+                    return [
+                        operator,
+                        safeNumber(['get', result[1]]),
+                        result[2]
+                    ];
+                }
+
+                // Expression-style comparisons:
+                // ['>=', ['get', 'rank'], 3].
+                if (NUMERIC_COMPARATORS.has(operator)) {
+                    if (
+                        isGetExpression(result[1]) &&
+                        typeof result[2] === 'number'
+                    ) {
+                        result[1] = safeNumber(result[1]);
+                    } else if (
+                        isGetExpression(result[2]) &&
+                        typeof result[1] === 'number'
+                    ) {
+                        result[2] = safeNumber(result[2]);
+                    }
+                }
+
+                // Numeric vector properties can also be used as the input
+                // to zoom/range expressions. Protect those from null values.
+                if (
+                    result[0] === 'get' &&
+                    NUMERIC_FIELDS.has(result[1])
+                ) {
+                    return safeNumber(result);
+                }
+
+                if (
+                    (operator === 'step' || operator === 'interpolate') &&
+                    isGetExpression(result[1]) &&
+                    NUMERIC_FIELDS.has(result[1][1])
+                ) {
+                    result[1] = safeNumber(result[1]);
+                }
+
+                return result;
+            }
+
+            function sanitizeLayer(layer) {
+                const safeLayer = { ...layer };
+
+                if (safeLayer.filter) {
+                    safeLayer.filter = sanitizeExpression(safeLayer.filter);
+                }
+
+                if (safeLayer.layout) {
+                    safeLayer.layout = sanitizeExpression(safeLayer.layout);
+                }
+
+                if (safeLayer.paint) {
+                    safeLayer.paint = sanitizeExpression(safeLayer.paint);
+                }
+
+                return safeLayer;
+            }
+
+            // Keep only layers that actually draw text, plus country borders.
+            // Icon-only layers require sprite images and are unnecessary here.
+            const overlayLayers = (style.layers || [])
+                .filter(layer => {
+                    if (isCountryBorderLayer(layer)) return true;
+                    if (layer.type !== 'symbol') return false;
+
+                    const layout = layer.layout || {};
+                    return Object.prototype.hasOwnProperty.call(
+                        layout,
+                        'text-field'
+                    );
+                })
+                .map(layer => {
+                    const safeLayer = sanitizeLayer(layer);
+
+                    if (safeLayer.type === 'symbol') {
+                        safeLayer.layout = {
+                            ...(safeLayer.layout || {})
+                        };
+
+                        delete safeLayer.layout['icon-image'];
+                        delete safeLayer.layout['icon-size'];
+                        delete safeLayer.layout['icon-offset'];
+                        delete safeLayer.layout['icon-rotate'];
+                        delete safeLayer.layout['icon-allow-overlap'];
+                        delete safeLayer.layout['icon-ignore-placement'];
+
+                        safeLayer.paint = {
+                            ...(safeLayer.paint || {}),
+                            'text-color': '#ffffff',
+                            'text-opacity': 1,
+                            'text-halo-color': 'rgba(0, 0, 0, 0.9)',
+                            'text-halo-width': 1.5,
+                            'text-halo-blur': 0.4
+                        };
+                    } else if (isCountryBorderLayer(safeLayer)) {
+                        safeLayer.paint = {
+                            ...(safeLayer.paint || {}),
+                            'line-color': '#f4f4f4',
+                            'line-opacity': 0.85,
+                            'line-width': 1.2
+                        };
+                    }
+
+                    return safeLayer;
+                });
+
+            if (overlayLayers.length === 0) {
+                throw new Error(
+                    'No text label or country border layers found.'
+                );
+            }
+
+            return {
+                version: style.version,
+                name: 'Satellite Text Labels and Country Borders',
+                glyphs: style.glyphs,
+                // Sprite icons are intentionally omitted from this text-only overlay.
+                sources: style.sources,
+                layers: overlayLayers
+            };
+        })
+        .catch(error => {
+
+            satelliteOverlayStylePromise = null;
+
+            throw error;
+        });
+    }
+
+    return satelliteOverlayStylePromise;
+}
+
+
+// ========================================
+// SATELLITE OVERLAY
+// ========================================
+
+function removeReferenceLayer() {
+
+    if (!activeReferenceLayer) return;
+
+    map.removeLayer(activeReferenceLayer);
+
+    activeReferenceLayer = null;
+}
+
+
+async function addSatelliteCountryOverlay(token) {
+
+    if (activeReferenceLayer) return;
+
+    try {
+
+        const style = await getSatelliteOverlayStyle();
+
+        if (token !== mapLayerApplyToken) return;
+
+        const settings = window.getKiryatEmpireSettings
+            ? window.getKiryatEmpireSettings()
+            : {
+                countryBorders: true,
+                mapLabels: true
+            };
+
+        if (
+            !settings.countryBorders &&
+            !settings.mapLabels
+        ) {
+            return;
+        }
+
+        // Put the transparent label canvas above satellite tiles but below
+        // frontline polygons and incident markers.
+        let labelsPane = map.getPane('satelliteLabelsPane');
+
+        if (!labelsPane) {
+            labelsPane = map.createPane('satelliteLabelsPane');
+            labelsPane.style.zIndex = '350';
+            labelsPane.style.pointerEvents = 'none';
+        }
+
+        const overlay = L.maplibreGL({
+            style: style,
+            pane: 'satelliteLabelsPane',
+            interactive: false,
+            attribution: MAP_ATTRIBUTION
+        });
+
+        activeReferenceLayer = overlay;
+
+        overlay.addTo(map);
+
+        const glMap = overlay.getMaplibreMap();
+
+        if (glMap) {
+            // Keep the MapLibre canvas dimensions in sync with Leaflet.
+            const resizeOverlay = () => {
+                if (
+                    activeReferenceLayer === overlay &&
+                    glMap &&
+                    typeof glMap.resize === 'function'
+                ) {
+                    glMap.resize();
+                }
+            };
+
+            overlay.once('load', resizeOverlay);
+            map.on('resize', resizeOverlay);
+            map.on('zoomend moveend', resizeOverlay);
+
+            overlay.once('remove', () => {
+                map.off('resize', resizeOverlay);
+                map.off('zoomend moveend', resizeOverlay);
+            });
+        }
+
+        updateMapLibreVisibility(
+            overlay,
+            settings.countryBorders !== false,
+            settings.mapLabels !== false
+        );
+
+    } catch (error) {
+
+        console.error(
+            'Could not load satellite vector overlay:',
+            error
+        );
+    }
+}
+
+
+// ========================================
+// APPLY MAP SETTINGS
+// ========================================
+
+async function applyMapLayer() {
+
+    const token = ++mapLayerApplyToken;
+
+    const settings = window.getKiryatEmpireSettings
+        ? window.getKiryatEmpireSettings()
+        : {
+            mapLayer: 'standard',
+            countryBorders: true,
+            mapLabels: true
+        };
+
+    const selectedLayer = [
+        'standard',
+        'dark',
+        'satellite'
+    ].includes(settings.mapLayer)
+        ? settings.mapLayer
+        : 'standard';
+
+    const showCountries =
+        settings.countryBorders !== false;
+
+    const showLabels =
+        settings.mapLabels !== false;
+
+
+    // SAME BASE LAYER: update visibility only.
+    if (activeBaseKey === selectedLayer) {
+
+        if (
+            selectedLayer === 'standard' ||
+            selectedLayer === 'dark'
+        ) {
+
+            updateMapLibreVisibility(
+                activeBaseLayer,
+                showCountries,
+                showLabels
+            );
+
+            return;
+        }
+
+        if (selectedLayer === 'satellite') {
+
+            const needsOverlay =
+                showCountries || showLabels;
+
+            if (!needsOverlay) {
+                removeReferenceLayer();
+                return;
+            }
+
+            if (!activeReferenceLayer) {
+                await addSatelliteCountryOverlay(token);
+            } else {
+                updateMapLibreVisibility(
+                    activeReferenceLayer,
+                    showCountries,
+                    showLabels
+                );
+            }
+
+            return;
+        }
+    }
+
+
+    // REMOVE PREVIOUS LAYERS.
+    removeReferenceLayer();
+
+    if (activeBaseLayer) {
+        map.removeLayer(activeBaseLayer);
+    }
+
+    activeBaseLayer = null;
+    activeBaseKey = selectedLayer;
+
+
+    // STANDARD MAP.
+    if (selectedLayer === 'standard') {
+
+        activeBaseLayer = L.maplibreGL({
+            style: OPENFREEMAP_STYLES.standard,
+            interactive: false,
+            attribution: MAP_ATTRIBUTION
+        });
+
+        activeBaseLayer.addTo(map);
+
+        updateMapLibreVisibility(
+            activeBaseLayer,
+            showCountries,
+            showLabels
+        );
+
+        return;
+    }
+
+
+    // DARK MAP.
+    if (selectedLayer === 'dark') {
+
+        activeBaseLayer = L.maplibreGL({
+            style: OPENFREEMAP_STYLES.dark,
+            interactive: false,
+            attribution: MAP_ATTRIBUTION
+        });
+
+        activeBaseLayer.addTo(map);
+
+        updateMapLibreVisibility(
+            activeBaseLayer,
+            showCountries,
+            showLabels
+        );
+
+        return;
+    }
+
+
+    // SATELLITE MAP.
+    if (selectedLayer === 'satellite') {
+
+        activeBaseLayer = satelliteBaseLayer;
+
+        satelliteBaseLayer.addTo(map);
+
+        if (showCountries || showLabels) {
+            await addSatelliteCountryOverlay(token);
+        }
+    }
+}
+
+
+// ========================================
+// INITIALIZE MAP SETTINGS
+// ========================================
+
+applyMapLayer();
+
+
+// Listen for Settings changes.
+window.addEventListener(
+    'kiryatEmpireSettingsChanged',
+    applyMapLayer
+);
+
+
+// Listen for changes from another browser tab.
+window.addEventListener('storage', function(event) {
+
+    if (
+        event.key === 'kiryatEmpireSettings' ||
+        event.key === null
+    ) {
+        applyMapLayer();
+    }
+});
+
 
 
 // ========================================
@@ -49,6 +859,48 @@ const mapArchiveStatus = document.getElementById('map-archive-status');
 
 let frontlineLayer = null;
 let incidentSnapshotLayer = L.layerGroup().addTo(map);
+
+// Apply the Incident Markers preference to the map layer.
+function updateIncidentMarkersVisibility() {
+    const settings = window.getKiryatEmpireSettings
+        ? window.getKiryatEmpireSettings()
+        : (() => {
+            try {
+                return JSON.parse(
+                    localStorage.getItem('kiryatEmpireSettings') || '{}'
+                );
+            } catch (error) {
+                return {};
+            }
+        })();
+
+    const shouldShowMarkers = settings.incidentMarkers !== false;
+    const isLayerVisible = map.hasLayer(incidentSnapshotLayer);
+
+    if (shouldShowMarkers && !isLayerVisible) {
+        incidentSnapshotLayer.addTo(map);
+    } else if (!shouldShowMarkers && isLayerVisible) {
+        map.removeLayer(incidentSnapshotLayer);
+    }
+}
+
+// Apply the saved preference immediately and whenever Settings change.
+updateIncidentMarkersVisibility();
+
+window.addEventListener(
+    'kiryatEmpireSettingsChanged',
+    updateIncidentMarkersVisibility
+);
+
+window.addEventListener('storage', function(event) {
+    if (
+        event.key === 'kiryatEmpireSettings' ||
+        event.key === null
+    ) {
+        updateIncidentMarkersVisibility();
+    }
+});
+
 let savedArchiveDays = [];
 let frontlineMapsById = new Map();
 let incidentMarkersByNewsId = new Map();
@@ -73,20 +925,27 @@ const INCIDENT_TYPES = {
     other: { label: 'Other', icon: '📍' }
 };
 
-function getIncidentType(type) {
-    return INCIDENT_TYPES[type] || INCIDENT_TYPES.other;
-}
 
 function formatMapDate(dateString) {
     const date = new Date(`${dateString}T00:00:00`);
-    if (Number.isNaN(date.getTime())) return dateString;
 
-    return date.toLocaleDateString('en-US', {
+    if (Number.isNaN(date.getTime())) {
+        return dateString;
+    }
+
+    const locales = {
+        en: 'en-US',
+        ru: 'ru-RU',
+        he: 'he-IL'
+    };
+
+    return date.toLocaleDateString(locales[getCurrentLanguage()], {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
     });
 }
+
 
 function showMapArchiveStatus(message) {
     if (mapArchiveStatus) {
@@ -94,7 +953,9 @@ function showMapArchiveStatus(message) {
     }
 }
 
+
 function renderFrontline(data) {
+
     if (frontlineLayer) {
         map.removeLayer(frontlineLayer);
     }
@@ -122,7 +983,9 @@ function renderFrontline(data) {
     }).addTo(map);
 }
 
+
 function makePublicIncidentIcon(type) {
+
     const meta = getIncidentType(type);
 
     return L.divIcon({
@@ -146,31 +1009,40 @@ function makePublicIncidentIcon(type) {
     });
 }
 
+
 async function scrollToNewsItem(newsId) {
+
     const targetId = String(newsId);
+
     let card = newsList.querySelector(
         `.news-card[data-news-id="${CSS.escape(targetId)}"]`
     );
 
-    // Keep loading older pages until the matching news card is found.
     while (!card && hasMoreNews) {
+
         const previousOffset = currentNewsOffset;
+
         await loadMoreNews();
 
         card = newsList.querySelector(
             `.news-card[data-news-id="${CSS.escape(targetId)}"]`
         );
 
-        // Avoid a loop if a page request is already in progress or fails.
-        if (!card && currentNewsOffset === previousOffset) break;
+        if (!card && currentNewsOffset === previousOffset) {
+            break;
+        }
     }
 
     if (!card) {
-        showMapArchiveStatus('The related news is not available in the loaded feed.');
+        showMapArchiveStatus(t('relatedNewsUnavailable'));
         return;
     }
 
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
     card.style.outline = '2px solid #d5a642';
     card.style.outlineOffset = '3px';
 
@@ -180,27 +1052,35 @@ async function scrollToNewsItem(newsId) {
     }, 3000);
 }
 
+
 function selectIncidentNewsGroup(newsId) {
+
     const key = String(newsId);
     const markers = incidentMarkersByNewsId.get(key) || [];
+
     if (!markers.length) return;
 
     selectedIncidentNewsId = key;
 
-    // Highlight every marker belonging to this news item.
     incidentMarkersByNewsId.forEach((group, groupNewsId) => {
+
         group.forEach(item => {
+
             const element = item.marker.getElement();
             const shell = element?.querySelector('.incident-marker-shell');
+
             if (!shell) return;
 
             if (groupNewsId === key) {
+
                 shell.style.outline = '3px solid #f4c542';
                 shell.style.outlineOffset = '2px';
                 shell.style.boxShadow = '0 0 0 5px rgba(244,197,66,0.22)';
                 shell.style.transform = 'scale(1.12)';
                 shell.style.zIndex = '1000';
+
             } else {
+
                 shell.style.outline = '';
                 shell.style.outlineOffset = '';
                 shell.style.boxShadow = '0 1px 5px #000a';
@@ -215,22 +1095,39 @@ function selectIncidentNewsGroup(newsId) {
     );
 
     if (markers.length === 1) {
-        map.setView(markers[0].marker.getLatLng(), Math.max(map.getZoom(), 11));
+
+        map.setView(
+            markers[0].marker.getLatLng(),
+            Math.max(map.getZoom(), 11)
+        );
+
     } else {
-        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 12 });
+
+        map.fitBounds(bounds, {
+            padding: [55, 55],
+            maxZoom: 12
+        });
     }
 
     scrollToNewsItem(key);
 }
 
+
 function renderIncidentSnapshots(records) {
+
     incidentSnapshotLayer.clearLayers();
     incidentMarkersByNewsId.clear();
 
     (records || []).forEach(record => {
+
         const marker = L.marker(
-            [Number(record.latitude), Number(record.longitude)],
-            { icon: makePublicIncidentIcon(record.incident_type) }
+            [
+                Number(record.latitude),
+                Number(record.longitude)
+            ],
+            {
+                icon: makePublicIncidentIcon(record.incident_type)
+            }
         );
 
         marker.on('click', () => {
@@ -240,17 +1137,28 @@ function renderIncidentSnapshots(records) {
         marker.addTo(incidentSnapshotLayer);
 
         const key = String(record.news_id);
+
         if (!incidentMarkersByNewsId.has(key)) {
             incidentMarkersByNewsId.set(key, []);
         }
-        incidentMarkersByNewsId.get(key).push({ marker, record });
+
+        incidentMarkersByNewsId.get(key).push({
+            marker,
+            record
+        });
     });
 
-    // Reapply the selected outline when the marker layer is redrawn.
     if (selectedIncidentNewsId) {
-        const selected = incidentMarkersByNewsId.get(selectedIncidentNewsId) || [];
+
+        const selected =
+            incidentMarkersByNewsId.get(selectedIncidentNewsId) || [];
+
         selected.forEach(item => {
-            const shell = item.marker.getElement()?.querySelector('.incident-marker-shell');
+
+            const shell = item.marker
+                .getElement()
+                ?.querySelector('.incident-marker-shell');
+
             if (shell) {
                 shell.style.outline = '3px solid #f4c542';
                 shell.style.outlineOffset = '2px';
@@ -261,7 +1169,9 @@ function renderIncidentSnapshots(records) {
     }
 }
 
+
 async function showSelectedArchiveDay() {
+
     const selected = savedArchiveDays.find(
         item => item.archive_date === mapDateSelect.value
     );
@@ -269,18 +1179,24 @@ async function showSelectedArchiveDay() {
     if (!selected) return;
 
     const requestToken = ++archiveLoadToken;
+
     mapDateSelect.disabled = true;
-    showMapArchiveStatus('Loading map and incident markers...');
+
+    showMapArchiveStatus(t('loadingMap'));
 
     const currentCenter = map.getCenter();
     const currentZoom = map.getZoom();
 
     try {
-        const mapVersion = (selected.frontline_map_id
-            ? frontlineMapsById.get(selected.frontline_map_id)
-            : null) || frontlineMapsByDate.get(selected.archive_date) || null;
+
+        const mapVersion = (
+            selected.frontline_map_id
+                ? frontlineMapsById.get(selected.frontline_map_id)
+                : null
+        ) || frontlineMapsByDate.get(selected.archive_date) || null;
 
         if (mapVersion) {
+
             const { data, error } = await db.storage
                 .from('frontline-maps')
                 .download(mapVersion.storage_path);
@@ -294,67 +1210,83 @@ async function showSelectedArchiveDay() {
                 geojson.type !== 'FeatureCollection' ||
                 !Array.isArray(geojson.features)
             ) {
-                throw new Error(
-                    'The archived frontline file is not a valid GeoJSON FeatureCollection.'
-                );
+                throw new Error(t('invalidGeoJSON'));
             }
 
             if (requestToken !== archiveLoadToken) return;
+
             renderFrontline(geojson);
+
         } else {
+
             if (frontlineLayer) {
                 map.removeLayer(frontlineLayer);
                 frontlineLayer = null;
             }
         }
 
-        // Restore the exact same map position and zoom after changing the frontline.
-        map.setView(currentCenter, currentZoom, { animate: false });
+        map.setView(currentCenter, currentZoom, {
+            animate: false
+        });
 
-        const { data: snapshots, error: snapshotError } = await db
+        const {
+            data: snapshots,
+            error: snapshotError
+        } = await db
             .from('incident_snapshots')
             .select('id, news_id, snapshot_date, incident_type, latitude, longitude, news_title, news_content, news_image_url')
             .eq('snapshot_date', selected.archive_date)
             .order('news_title', { ascending: true });
 
         if (snapshotError) throw snapshotError;
+
         if (requestToken !== archiveLoadToken) return;
 
         renderIncidentSnapshots(snapshots || []);
 
-        mapDateLabel.textContent = formatMapDate(selected.archive_date);
+        mapDateLabel.textContent =
+            formatMapDate(selected.archive_date);
 
         const markerCount = (snapshots || []).length;
+
         const mapStatus = mapVersion
-            ? 'frontline map loaded'
-            : 'no frontline map linked to this day';
+            ? t('frontlineLoaded')
+            : t('noFrontline');
 
         showMapArchiveStatus(
-            `Showing ${formatMapDate(selected.archive_date)} · ${mapStatus} · ${markerCount} incident marker(s)`
+            `${t('showing')} ${formatMapDate(selected.archive_date)} · ${mapStatus} · ${markerCount} ${t('incidentMarkers')}`
         );
 
     } catch (error) {
+
         if (requestToken !== archiveLoadToken) return;
 
         console.error('Could not load archived map day:', error);
+
         showMapArchiveStatus(
-            'Could not load this archive day: ' + error.message
+            t('couldNotLoadDay') + error.message
         );
+
     } finally {
+
         if (requestToken === archiveLoadToken) {
-            mapDateSelect.disabled = savedArchiveDays.length === 0;
+            mapDateSelect.disabled =
+                savedArchiveDays.length === 0;
         }
     }
 }
 
+
 async function loadFrontlineArchive() {
+
     try {
-        // Load the full day timeline and every uploaded GeoJSON version.
-        // Older uploads may not have a matching archive_days row.
+
         const [daysResult, mapsResult] = await Promise.all([
+
             db.from('archive_days')
                 .select('archive_date, frontline_map_id')
                 .order('archive_date', { ascending: false }),
+
             db.from('frontline_maps')
                 .select('id, map_date, title, storage_path')
                 .order('map_date', { ascending: false })
@@ -370,8 +1302,9 @@ async function loadFrontlineArchive() {
         frontlineMapsByDate.clear();
 
         maps.forEach(item => {
+
             frontlineMapsById.set(item.id, item);
-            // Results are newest-first; retain the newest upload for a date.
+
             if (!frontlineMapsByDate.has(item.map_date)) {
                 frontlineMapsByDate.set(item.map_date, item);
             }
@@ -380,67 +1313,91 @@ async function loadFrontlineArchive() {
         const mergedDays = new Map();
 
         days.forEach(day => {
+
             mergedDays.set(day.archive_date, {
                 archive_date: day.archive_date,
                 frontline_map_id: day.frontline_map_id || null
             });
         });
 
-        // Add uploaded map dates even if no archive_days row exists for them.
         maps.forEach(item => {
+
             if (!mergedDays.has(item.map_date)) {
+
                 mergedDays.set(item.map_date, {
                     archive_date: item.map_date,
                     frontline_map_id: item.id
                 });
+
             } else if (!mergedDays.get(item.map_date).frontline_map_id) {
+
                 mergedDays.get(item.map_date).frontline_map_id = item.id;
             }
         });
 
         savedArchiveDays = Array.from(mergedDays.values())
-            .sort((a, b) => b.archive_date.localeCompare(a.archive_date));
+            .sort((a, b) =>
+                b.archive_date.localeCompare(a.archive_date)
+            );
 
         mapDateSelect.replaceChildren();
 
         if (savedArchiveDays.length === 0) {
-            mapDateLabel.textContent = 'No archive days yet';
-            showMapArchiveStatus('The archive is waiting for its first day.');
+
+            mapDateLabel.textContent = t('noArchiveDays');
+
+            showMapArchiveStatus(t('archiveWaiting'));
+
             mapDateSelect.disabled = true;
 
             const option = document.createElement('option');
-            option.textContent = 'No saved dates';
+
+            option.textContent = t('noSavedDates');
+
             mapDateSelect.appendChild(option);
 
             incidentSnapshotLayer.clearLayers();
             incidentMarkersByNewsId.clear();
+
             return;
         }
 
         savedArchiveDays.forEach(day => {
+
             const option = document.createElement('option');
+
             option.value = day.archive_date;
             option.textContent = formatMapDate(day.archive_date);
+
             mapDateSelect.appendChild(option);
         });
 
-        // The newest available date is first because the list is descending.
-        mapDateSelect.value = savedArchiveDays[0].archive_date;
+        mapDateSelect.value =
+            savedArchiveDays[0].archive_date;
+
         mapDateSelect.disabled = false;
 
         await showSelectedArchiveDay();
 
     } catch (error) {
+
         console.error('Error loading frontline archive:', error);
-        mapDateLabel.textContent = 'Map archive unavailable';
+
+        mapDateLabel.textContent = t('mapUnavailable');
+
         showMapArchiveStatus(
-            'Could not load archive dates: ' + error.message
+            t('couldNotLoadDates') + error.message
         );
+
         mapDateSelect.disabled = true;
     }
 }
 
-mapDateSelect.addEventListener('change', showSelectedArchiveDay);
+
+mapDateSelect.addEventListener(
+    'change',
+    showSelectedArchiveDay
+);
 
 loadFrontlineArchive();
 
@@ -454,7 +1411,7 @@ const lightbox = document.createElement('div');
 lightbox.id = 'image-lightbox';
 lightbox.setAttribute('role', 'dialog');
 lightbox.setAttribute('aria-modal', 'true');
-lightbox.setAttribute('aria-label', 'Image viewer');
+lightbox.setAttribute('aria-label', t('imageViewer'));
 
 const lightboxImage = document.createElement('img');
 
@@ -466,13 +1423,16 @@ const closeButton = document.createElement('button');
 closeButton.id = 'lightbox-close';
 closeButton.type = 'button';
 closeButton.textContent = '×';
-closeButton.setAttribute('aria-label', 'Close image viewer');
+
+closeButton.setAttribute(
+    'aria-label',
+    t('closeImageViewer')
+);
 
 const lightboxHint = document.createElement('div');
 
 lightboxHint.id = 'lightbox-hint';
-lightboxHint.textContent =
-    'Press ESC or click outside the image to close';
+lightboxHint.textContent = t('closeHint');
 
 lightbox.appendChild(lightboxImage);
 lightbox.appendChild(closeButton);
@@ -482,8 +1442,9 @@ document.body.appendChild(lightbox);
 
 
 function openImageViewer(src, alt) {
+
     lightboxImage.src = src;
-    lightboxImage.alt = alt || 'News image';
+    lightboxImage.alt = alt || t('newsImage');
 
     lightbox.classList.add('active');
 
@@ -492,7 +1453,9 @@ function openImageViewer(src, alt) {
     closeButton.focus();
 }
 
+
 function closeImageViewer() {
+
     lightbox.classList.remove('active');
 
     lightboxImage.removeAttribute('src');
@@ -500,9 +1463,15 @@ function closeImageViewer() {
     document.body.style.overflow = '';
 }
 
-closeButton.addEventListener('click', closeImageViewer);
+
+closeButton.addEventListener(
+    'click',
+    closeImageViewer
+);
+
 
 lightbox.addEventListener('click', function(event) {
+
     if (
         event.target === lightbox ||
         event.target === lightboxHint
@@ -511,7 +1480,9 @@ lightbox.addEventListener('click', function(event) {
     }
 });
 
+
 document.addEventListener('keydown', function(event) {
+
     if (
         event.key === 'Escape' &&
         lightbox.classList.contains('active')
@@ -527,6 +1498,93 @@ document.addEventListener('keydown', function(event) {
 
 const newsList = document.getElementById('news-list');
 
+// ========================================
+// NEWS DISPLAY PREFERENCES
+// ========================================
+
+function getNewsDisplaySettings() {
+    if (window.getKiryatEmpireSettings) {
+        return window.getKiryatEmpireSettings();
+    }
+
+    try {
+        return JSON.parse(
+            localStorage.getItem('kiryatEmpireSettings') || '{}'
+        );
+    } catch (error) {
+        return {};
+    }
+}
+
+function applyNewsDisplaySettings() {
+    if (!newsList) return;
+
+    const settings = getNewsDisplaySettings();
+
+    newsList.classList.toggle(
+        'news-list-compact',
+        settings.compactNews === true
+    );
+
+    newsList.classList.toggle(
+        'news-images-hidden',
+        settings.newsImages === false
+    );
+}
+
+// Apply saved preferences and react immediately to Settings changes.
+applyNewsDisplaySettings();
+
+window.addEventListener(
+    'kiryatEmpireSettingsChanged',
+    applyNewsDisplaySettings
+);
+
+window.addEventListener('storage', function(event) {
+    if (
+        event.key === 'kiryatEmpireSettings' ||
+        event.key === null
+    ) {
+        applyNewsDisplaySettings();
+    }
+});
+
+// Keep the compact mode scoped to the news feed only.
+const newsDisplayStyle = document.createElement('style');
+newsDisplayStyle.textContent = `
+    #news-list.news-list-compact .news-card {
+        padding: 9px 11px !important;
+        margin-bottom: 7px !important;
+    }
+
+    #news-list.news-list-compact .news-date {
+        margin-bottom: 3px !important;
+        font-size: 9px !important;
+    }
+
+    #news-list.news-list-compact .news-title {
+        margin-top: 3px !important;
+        margin-bottom: 5px !important;
+        line-height: 1.25 !important;
+    }
+
+    #news-list.news-list-compact .news-content {
+        line-height: 1.35 !important;
+    }
+
+    #news-list.news-list-compact .news-image {
+        max-height: 145px !important;
+        object-fit: cover !important;
+        margin-top: 5px !important;
+        margin-bottom: 5px !important;
+    }
+
+    #news-list.news-images-hidden .news-image {
+        display: none !important;
+    }
+`;
+document.head.appendChild(newsDisplayStyle);
+
 const NEWS_PAGE_SIZE = 10;
 
 let isLoadingNews = false;
@@ -540,6 +1598,7 @@ let newsRefreshInProgress = false;
 // ========================================
 
 function showNewsStatus(message) {
+
     newsList.replaceChildren();
 
     const status = document.createElement('div');
@@ -556,6 +1615,7 @@ function showNewsStatus(message) {
 // ========================================
 
 function formatNewsDate(dateString) {
+
     if (!dateString) {
         return '';
     }
@@ -566,13 +1626,22 @@ function formatNewsDate(dateString) {
         return '';
     }
 
-    return date.toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+    const locales = {
+        en: 'en-US',
+        ru: 'ru-RU',
+        he: 'he-IL'
+    };
+
+    return date.toLocaleString(
+        locales[getCurrentLanguage()],
+        {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        }
+    );
 }
 
 
@@ -581,6 +1650,7 @@ function formatNewsDate(dateString) {
 // ========================================
 
 function createNewsCard(news) {
+
     const card = document.createElement('article');
 
     card.className = 'news-card';
@@ -600,7 +1670,7 @@ function createNewsCard(news) {
     const title = document.createElement('h3');
 
     title.className = 'news-title';
-    title.textContent = news.title || 'Untitled news';
+    title.textContent = news.title || t('untitledNews');
 
 
     card.appendChild(date);
@@ -610,14 +1680,16 @@ function createNewsCard(news) {
     // IMAGE
 
     if (news.image_url) {
+
         const image = document.createElement('img');
 
         image.className = 'news-image';
         image.src = news.image_url;
-        image.alt = news.title || 'News image';
+        image.alt = news.title || t('newsImage');
         image.loading = 'lazy';
 
         image.addEventListener('click', function() {
+
             openImageViewer(
                 news.image_url,
                 news.title
@@ -641,7 +1713,6 @@ function createNewsCard(news) {
 
     card.appendChild(content);
 
-
     return card;
 }
 
@@ -651,6 +1722,7 @@ function createNewsCard(news) {
 // ========================================
 
 function createLoadMoreButton() {
+
     const wrapper = document.createElement('div');
 
     wrapper.id = 'load-more-wrapper';
@@ -661,7 +1733,7 @@ function createLoadMoreButton() {
 
     button.id = 'load-more-news';
     button.type = 'button';
-    button.textContent = 'LOAD MORE';
+    button.textContent = t('loadMore');
 
     button.style.padding = '11px 22px';
     button.style.background = '#252d36';
@@ -672,7 +1744,10 @@ function createLoadMoreButton() {
     button.style.letterSpacing = '1px';
     button.style.cursor = 'pointer';
 
-    button.addEventListener('click', loadMoreNews);
+    button.addEventListener(
+        'click',
+        loadMoreNews
+    );
 
     wrapper.appendChild(button);
 
@@ -685,6 +1760,7 @@ function createLoadMoreButton() {
 // ========================================
 
 async function loadMoreNews() {
+
     if (isLoadingNews || !hasMoreNews) {
         return;
     }
@@ -700,14 +1776,15 @@ async function loadMoreNews() {
 
     if (button) {
         button.disabled = true;
-        button.textContent = 'LOADING...';
+        button.textContent = t('loading');
     }
 
     if (currentNewsOffset === 0) {
-        showNewsStatus('Loading news...');
+        showNewsStatus(t('loadingNews'));
     }
 
     try {
+
         const start = currentNewsOffset;
         const end = start + NEWS_PAGE_SIZE - 1;
 
@@ -731,8 +1808,11 @@ async function loadMoreNews() {
             oldStatus.remove();
         }
 
-        if (currentNewsOffset === 0 && newsItems.length === 0) {
-            showNewsStatus('No news published yet.');
+        if (
+            currentNewsOffset === 0 &&
+            newsItems.length === 0
+        ) {
+            showNewsStatus(t('noNews'));
             hasMoreNews = false;
             return;
         }
@@ -758,16 +1838,20 @@ async function loadMoreNews() {
         }
 
     } catch (error) {
+
         console.error(
             'Error loading news from Supabase:',
             error
         );
 
         if (currentNewsOffset === 0) {
+
             showNewsStatus(
-                'Could not load news: ' + error.message
+                t('couldNotLoadNews') + error.message
             );
+
         } else {
+
             const oldWrapper =
                 document.getElementById('load-more-wrapper');
 
@@ -775,17 +1859,19 @@ async function loadMoreNews() {
                 oldWrapper.remove();
             }
 
-            const retryWrapper = createLoadMoreButton();
+            const retryWrapper =
+                createLoadMoreButton();
 
             const retryButton =
                 retryWrapper.querySelector('button');
 
-            retryButton.textContent = 'RETRY LOADING';
+            retryButton.textContent = t('retry');
 
             newsList.appendChild(retryWrapper);
         }
 
     } finally {
+
         isLoadingNews = false;
     }
 }
@@ -796,13 +1882,18 @@ async function loadMoreNews() {
 // ========================================
 
 async function refreshNews() {
-    if (newsRefreshInProgress || isLoadingNews) {
+
+    if (
+        newsRefreshInProgress ||
+        isLoadingNews
+    ) {
         return;
     }
 
     newsRefreshInProgress = true;
 
     try {
+
         const { data, error } = await db
             .from('news')
             .select('id, title, content, image_url, created_at')
@@ -815,10 +1906,11 @@ async function refreshNews() {
         const newestItems = data || [];
 
         if (currentNewsOffset === 0) {
+
             newsList.replaceChildren();
 
             if (newestItems.length === 0) {
-                showNewsStatus('No news published yet.');
+                showNewsStatus(t('noNews'));
                 hasMoreNews = false;
                 return;
             }
@@ -828,6 +1920,7 @@ async function refreshNews() {
             });
 
             currentNewsOffset = newestItems.length;
+
             hasMoreNews =
                 newestItems.length === NEWS_PAGE_SIZE;
 
@@ -849,10 +1942,12 @@ async function refreshNews() {
         );
 
         if (newItems.length > 0) {
+
             const firstCard =
                 newsList.querySelector('.news-card');
 
             newItems.reverse().forEach(news => {
+
                 const card = createNewsCard(news);
 
                 if (firstCard) {
@@ -866,12 +1961,59 @@ async function refreshNews() {
         }
 
     } catch (error) {
-        console.error('Could not refresh news:', error);
+
+        console.error(
+            'Could not refresh news:',
+            error
+        );
 
     } finally {
+
         newsRefreshInProgress = false;
     }
 }
+
+
+// ========================================
+// UPDATE DYNAMIC TEXT AFTER LANGUAGE CHANGE
+// ========================================
+
+window.addEventListener(
+    'kiryatEmpireSettingsChanged',
+    function() {
+
+        const button =
+            document.getElementById('load-more-news');
+
+        if (button) {
+
+            if (button.disabled) {
+                button.textContent = t('loading');
+            } else {
+                button.textContent = t('loadMore');
+            }
+        }
+
+        const lightboxIsOpen =
+            lightbox.classList.contains('active');
+
+        lightbox.setAttribute(
+            'aria-label',
+            t('imageViewer')
+        );
+
+        closeButton.setAttribute(
+            'aria-label',
+            t('closeImageViewer')
+        );
+
+        lightboxHint.textContent = t('closeHint');
+
+        if (lightboxIsOpen && !lightboxImage.alt) {
+            lightboxImage.alt = t('newsImage');
+        }
+    }
+);
 
 
 // ========================================

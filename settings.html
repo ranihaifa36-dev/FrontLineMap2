@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="site-preferences.js"></script>
+
+    <title>Settings | Kiryat Eliezer Empire</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+    <div id="header">
+        <img src="emblem.png" id="emblem" alt="Empire Emblem">
+        <span id="site-title">KIRYAT ELIEZER EMPIRE</span>
+
+        <a href="index.html" id="about-link">
+            <span data-i18n="backToMap">BACK TO MAP</span>
+        </a>
+
+        <a href="about.html" id="about-link">
+            <span data-i18n="aboutUs">ABOUT US</span>
+        </a>
+
+        <a href="admin.html" id="admin-link">
+            <span data-i18n="admin">ADMIN</span>
+        </a>
+    </div>
+
+    <main id="settings-page">
+
+        <div class="settings-heading">
+            <div>
+                <span class="settings-kicker" data-i18n="preferences">PREFERENCES</span>
+                <h1 data-i18n="settings">SETTINGS</h1>
+                <p data-i18n="settingsDescription">Customize your Kiryat Eliezer Empire experience.</p>
+            </div>
+        </div>
+
+        <section class="settings-section">
+            <h2 data-i18n="appearance">APPEARANCE</h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="websiteTheme">Website Theme</h3>
+                    <p data-i18n="websiteThemeDescription">Choose the appearance of the website.</p>
+                </div>
+
+                <select id="theme-setting">
+                    <option value="dark" data-i18n="dark">Dark</option>
+                    <option value="light" data-i18n="light">Light</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2 data-i18n="mapSettings">MAP SETTINGS</h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="mapLayer">Map Layer</h3>
+                    <p data-i18n="mapLayerDescription">Choose the map's visual style.</p>
+                </div>
+
+                <select id="map-layer-setting">
+                    <option value="standard" data-i18n="standard">Standard</option>
+                    <option value="dark" data-i18n="dark">Dark</option>
+                    <option value="satellite" data-i18n="satellite">Satellite</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="countryBorders">Country Borders &amp; Names</h3>
+                    <p data-i18n="countryBordersDescription">Show or hide country borders and country names on the map.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="country-borders-setting" checked>
+                    <span class="settings-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="mapLabels">Map Labels</h3>
+                    <p data-i18n="mapLabelsDescription">Show or hide all map labels, including cities, roads and place names.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="map-labels-setting" checked>
+                    <span class="settings-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="incidentMarkers">Incident Markers</h3>
+                    <p data-i18n="incidentMarkersDescription">Show or hide incident icons on the map.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="incident-markers-setting" checked>
+                    <span class="settings-slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2 data-i18n="newsFeed">NEWS FEED</h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="compactNewsFeed">Compact News Feed</h3>
+                    <p data-i18n="compactNewsFeedDescription">Use a more compact layout for news cards.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="compact-news-setting">
+                    <span class="settings-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="newsImages">News Images</h3>
+                    <p data-i18n="newsImagesDescription">Show or hide images in news articles.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="news-images-setting" checked>
+                    <span class="settings-slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2 data-i18n="language">LANGUAGE</h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h3 data-i18n="interfaceLanguage">Interface Language</h3>
+                    <p data-i18n="interfaceLanguageDescription">Choose the language used for website interface elements.</p>
+                </div>
+
+                <select id="language-setting">
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="he">עברית</option>
+                </select>
+            </div>
+
+            <p class="settings-note" data-i18n="languageNote">
+                This changes the interface language only.
+                News articles and other user-created content will remain unchanged.
+            </p>
+        </section>
+
+        <div class="settings-footer">
+            <button id="reset-settings" type="button" data-i18n="resetSettings">
+                RESET TO DEFAULT
+            </button>
+        </div>
+
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>
