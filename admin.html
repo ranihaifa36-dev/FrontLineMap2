@@ -976,9 +976,9 @@
 
             <summary>
 
-                <span>NEWS</span>
+                <span>NEWS & INCIDENT MARKERS</span>
 
-                <span class="group-summary-hint">Create, edit and manage published news</span>
+                <span class="group-summary-hint">Save drafts, add map markers, then publish</span>
 
             </summary>
 
@@ -990,7 +990,7 @@
 
                 <div class="panel">
 
-                    <h2 id="form-heading">CREATE NEWS</h2>
+                    <h2 id="form-heading">CREATE NEWS DRAFT</h2>
 
 
 
@@ -1052,7 +1052,7 @@
 
                             <button type="submit" id="publish-button">
 
-                                PUBLISH NEWS
+                                SAVE DRAFT
 
                             </button>
 
@@ -1088,27 +1088,17 @@
 
                 <div class="panel">
 
-                    <h2>PUBLISHED NEWS</h2>
+                    <h2>NEWS ITEMS — DRAFTS AND PUBLISHED</h2>
 
                     <div id="admin-news-list">Loading...</div>
 
                 </div>
 
-
-
-            </div>
-
-        </details>
-
-
-
-
-
-        <!-- INCIDENT MARKER MANAGEMENT -->
+                <!-- INCIDENT MARKERS: part of the unified NEWS workflow -->
         <details class="admin-group" id="incidents-group" open>
             <summary>
                 <span>INCIDENT MARKERS</span>
-                <span class="group-summary-hint">Link map icons to news and manage marker groups</span>
+                <span class="group-summary-hint">Add markers to a saved draft before publishing</span>
             </summary>
             <div class="admin-group-content">
                 <div class="panel">
@@ -1146,7 +1136,7 @@
                             </select>
                         </div>
                     </div>
-                    <p class="incident-help">Choose a news item and incident type, then click the map to place as many icons as needed. You can change the incident type between clicks. Click a draft icon or use REMOVE to undo it. Nothing is saved until you press SAVE MARKERS. The public archive displays icons for the 10 most recent news items that have markers; older groups remain stored for historical dates.</p>
+                    <p class="incident-help">First save a news item as a draft above. Select that draft and an incident type, then click the map to place as many icons as needed. You can change the incident type between clicks. Click a draft icon or use REMOVE to undo it. Nothing is saved until you press SAVE MARKERS. Publish the news item from its row only after its markers are saved. The public archive displays icons for the 10 most recent news items that have markers; older groups remain stored for historical dates.</p>
                     <div id="incident-placement-map" aria-label="Click the map to place incident markers"></div>
                     <div id="incident-draft-list" class="incident-draft-list">No markers added yet.</div>
                     <div class="form-buttons">
@@ -1162,6 +1152,12 @@
                 </div>
             </div>
         </details>
+
+            </div>
+        </details>
+
+
+
 
 
         <!-- FRONTLINE DATE ARCHIVE -->
@@ -2617,7 +2613,7 @@ newsForm.addEventListener('submit', async function(event) {
 
     publishButton.disabled = true;
 
-    status.textContent = 'Publishing...';
+    status.textContent = editingId === null ? 'Saving draft...' : 'Saving changes...';
 
 
 
@@ -2687,7 +2683,9 @@ newsForm.addEventListener('submit', async function(event) {
 
                     content: content,
 
-                    image_url: imageUrl
+                    image_url: imageUrl,
+
+                    is_published: false
 
                 });
 
@@ -2757,7 +2755,7 @@ newsForm.addEventListener('submit', async function(event) {
 
                 ? 'News updated successfully!'
 
-                : 'News published successfully!') +
+                : 'Draft saved successfully! Add its map markers, then publish it from the news list.') +
 
             cleanupWarning;
 
@@ -2836,7 +2834,7 @@ function resetForm() {
 
 
 
-    publishButton.textContent = 'PUBLISH NEWS';
+    publishButton.textContent = 'SAVE DRAFT';
 
     cancelEdit.style.display = 'none';
 
@@ -2904,7 +2902,7 @@ async function loadAdminNews() {
 
     if (!data || data.length === 0) {
 
-        adminNewsList.textContent = 'No published news yet.';
+        adminNewsList.textContent = 'No news items yet.';
 
         return;
 
@@ -2929,7 +2927,8 @@ async function loadAdminNews() {
 
         date.textContent =
 
-            new Date(news.created_at).toLocaleString();
+            new Date(news.created_at).toLocaleString() +
+            (news.is_published === false ? ' · DRAFT — not public' : ' · PUBLISHED');
 
 
 
@@ -3158,6 +3157,42 @@ async function loadAdminNews() {
 
 
         actions.appendChild(editButton);
+
+        if (news.is_published === false) {
+            const publishDraftButton = document.createElement('button');
+            publishDraftButton.textContent = 'PUBLISH';
+            publishDraftButton.addEventListener('click', async () => {
+                if (!confirm(`Publish "${news.title}"? It will become visible on the public website.`)) return;
+                publishDraftButton.disabled = true;
+                try {
+                    const { count, error: countError } = await db
+                        .from('incidents')
+                        .select('id', { count: 'exact', head: true })
+                        .eq('news_id', news.id);
+                    if (countError) throw countError;
+                    if (!count) {
+                        alert('Add and save at least one incident marker for this draft before publishing.');
+                        publishDraftButton.disabled = false;
+                        return;
+                    }
+                    const { error: publishError } = await db
+                        .from('news')
+                        .update({ is_published: true })
+                        .eq('id', news.id);
+                    if (publishError) throw publishError;
+                    await loadAdminNews();
+                    if (incidentModuleReady) {
+                        await loadIncidentNewsOptions();
+                        await loadIncidentGroups();
+                    }
+                    alert('News published successfully. Its linked markers are now public.');
+                } catch (publishError) {
+                    alert('Could not publish news: ' + publishError.message);
+                    publishDraftButton.disabled = false;
+                }
+            });
+            actions.appendChild(publishDraftButton);
+        }
 
         actions.appendChild(deleteButton);
 
@@ -3399,7 +3434,7 @@ async function loadIncidentNewsOptions() {
     const previousValue = incidentNewsSelect.value;
     const { data, error } = await db
         .from('news')
-        .select('id, title, created_at')
+        .select('id, title, created_at, is_published')
         .order('created_at', { ascending: false })
         .limit(200);
 
@@ -3415,14 +3450,14 @@ async function loadIncidentNewsOptions() {
     const placeholder = document.createElement('option');
     placeholder.value = '';
     placeholder.textContent = incidentNewsCache.length
-        ? 'Choose a news item...'
-        : 'No published news yet';
+        ? 'Choose a draft or published news item...'
+        : 'No news items yet';
     incidentNewsSelect.appendChild(placeholder);
 
     incidentNewsCache.forEach(news => {
         const option = document.createElement('option');
         option.value = news.id;
-        option.textContent = news.title || '(Untitled news)';
+        option.textContent = (news.title || '(Untitled news)') + (news.is_published === false ? ' [DRAFT]' : '');
         incidentNewsSelect.appendChild(option);
     });
 
@@ -3518,6 +3553,7 @@ async function loadIncidentFrontlineMap(mapDate, fitInitially = false) {
 incidentMapDateSelect.addEventListener('change', async () => {
     if (incidentDrafts.length) return;
     await loadIncidentFrontlineMap(incidentMapDateSelect.value, false);
+    await loadIncidentGroups();
 });
 
 async function loadIncidentGroups() {
@@ -3544,7 +3580,7 @@ async function loadIncidentGroups() {
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(record);
 
-        if (incidentSavedLayer && incidentMap) {
+        if (incidentSavedLayer && incidentMap && record.map_date === incidentMapDateSelect.value) {
             const meta = getIncidentType(record.incident_type);
             const marker = L.marker([record.latitude, record.longitude], {
                 icon: makeIncidentIcon(record.incident_type)

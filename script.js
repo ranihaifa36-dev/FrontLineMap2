@@ -44,7 +44,10 @@ const UI_TEXT = {
         noNews: 'No news published yet.',
         couldNotLoadNews: 'Could not load news: ',
         retry: 'RETRY LOADING',
-        untitledNews: 'Untitled news'
+        untitledNews: 'Untitled news',
+        viewOnMap: 'VIEW ON MAP',
+        noLinkedMarkers: 'No map markers are linked to this news item.',
+        archiveDateUnavailable: 'The archive date for this news item is unavailable.'
     },
 
     ru: {
@@ -87,7 +90,10 @@ const UI_TEXT = {
         noNews: 'Пока нет опубликованных новостей.',
         couldNotLoadNews: 'Не удалось загрузить новости: ',
         retry: 'ПОВТОРИТЬ ЗАГРУЗКУ',
-        untitledNews: 'Новость без заголовка'
+        untitledNews: 'Новость без заголовка',
+        viewOnMap: 'ПОКАЗАТЬ НА КАРТЕ',
+        noLinkedMarkers: 'С этой новостью не связаны маркеры на карте.',
+        archiveDateUnavailable: 'Дата события отсутствует в архиве.'
     },
 
     he: {
@@ -130,7 +136,10 @@ const UI_TEXT = {
         noNews: 'עדיין לא פורסמו חדשות.',
         couldNotLoadNews: 'לא ניתן לטעון חדשות: ',
         retry: 'נסה לטעון שוב',
-        untitledNews: 'חדשות ללא כותרת'
+        untitledNews: 'חדשות ללא כותרת',
+        viewOnMap: 'הצג במפה',
+        noLinkedMarkers: 'לא מקושרים סמני מפה לידיעה זו.',
+        archiveDateUnavailable: 'תאריך הארכיון של ידיעה זו אינו זמין.'
     }
 };
 
@@ -1113,6 +1122,63 @@ function selectIncidentNewsGroup(newsId) {
 }
 
 
+// ========================================
+// OPEN A NEWS ITEM'S INCIDENTS ON THE MAP
+// ========================================
+
+async function showNewsOnMap(newsId) {
+
+    showMapArchiveStatus(t('loadingMap'));
+
+    try {
+        // Each snapshot is a dated copy of the linked incident marker.
+        // The newest available snapshot lets this work for older news too.
+        const { data, error } = await db
+            .from('incident_snapshots')
+            .select('snapshot_date')
+            .eq('news_id', newsId)
+            .order('snapshot_date', { ascending: false })
+            .limit(1);
+
+        if (error) throw error;
+
+        const snapshot = data && data.length ? data[0] : null;
+
+        if (!snapshot || !snapshot.snapshot_date) {
+            showMapArchiveStatus(t('noLinkedMarkers'));
+            return;
+        }
+
+        const archiveDay = savedArchiveDays.find(
+            day => day.archive_date === snapshot.snapshot_date
+        );
+
+        if (!archiveDay) {
+            showMapArchiveStatus(t('archiveDateUnavailable'));
+            return;
+        }
+
+        selectedIncidentNewsId = String(newsId);
+        mapDateSelect.value = archiveDay.archive_date;
+
+        await showSelectedArchiveDay();
+
+        // A failed/stale archive load will leave no matching markers.
+        const markers = incidentMarkersByNewsId.get(String(newsId)) || [];
+
+        if (!markers.length) {
+            showMapArchiveStatus(t('noLinkedMarkers'));
+            return;
+        }
+
+        selectIncidentNewsGroup(newsId);
+    } catch (error) {
+        console.error('Could not open news incidents on map:', error);
+        showMapArchiveStatus(t('couldNotLoadDay') + error.message);
+    }
+}
+
+
 function renderIncidentSnapshots(records) {
 
     incidentSnapshotLayer.clearLayers();
@@ -1712,6 +1778,28 @@ function createNewsCard(news) {
     content.textContent = news.content || '';
 
     card.appendChild(content);
+
+    // VIEW ON MAP
+    const mapButton = document.createElement('button');
+    mapButton.type = 'button';
+    mapButton.className = 'news-view-on-map';
+    mapButton.textContent = t('viewOnMap');
+    mapButton.style.cssText = `
+        display:inline-block;
+        margin-top:12px;
+        padding:8px 12px;
+        background:#252d36;
+        color:#e8edf2;
+        border:1px solid #596675;
+        border-radius:3px;
+        font-size:10px;
+        letter-spacing:.6px;
+        cursor:pointer;
+    `;
+    mapButton.addEventListener('click', function() {
+        showNewsOnMap(news.id);
+    });
+    card.appendChild(mapButton);
 
     return card;
 }
