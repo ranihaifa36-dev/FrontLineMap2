@@ -1492,6 +1492,40 @@
 
 
 
+        <!-- VIDEO MANAGEMENT -->
+        <details class="admin-group" id="videos-group">
+            <summary>
+                <span>VIDEOS</span>
+                <span class="group-summary-hint">Publish and manage YouTube video articles</span>
+            </summary>
+            <div class="admin-group-content">
+                <div class="panel">
+                    <h2 id="video-form-heading">ADD VIDEO</h2>
+                    <form id="admin-video-form">
+                        <label for="admin-video-title">Video title</label>
+                        <input type="text" id="admin-video-title" maxlength="250" required placeholder="Enter video title...">
+
+                        <label for="admin-video-description">Description</label>
+                        <textarea id="admin-video-description" maxlength="10000" placeholder="Write a description..."></textarea>
+
+                        <label for="admin-video-url">YouTube URL</label>
+                        <input type="url" id="admin-video-url" maxlength="500" required placeholder="https://www.youtube.com/watch?v=...">
+                        <div class="chapter-help">Paste a YouTube video link. Videos are embedded directly from YouTube; no video files are uploaded to this website.</div>
+
+                        <div class="form-buttons">
+                            <button type="submit" id="save-admin-video-button">PUBLISH VIDEO</button>
+                            <button type="button" class="secondary" id="cancel-admin-video-edit" style="display:none">CANCEL EDIT</button>
+                        </div>
+                    </form>
+                    <div id="admin-video-status" class="chapter-status" role="status"></div>
+                </div>
+                <div class="panel">
+                    <h2>PUBLISHED VIDEOS</h2>
+                    <div id="admin-videos-list">Loading videos...</div>
+                </div>
+            </div>
+        </details>
+
         <button class="danger" id="logout-button">LOG OUT</button>
 
 
@@ -1952,6 +1986,7 @@ async function checkAdmin() {
 
     loadAdminMapArchive();
     loadIncidentAdmin();
+    loadAdminVideos();
 
 }
 
@@ -5514,12 +5549,154 @@ async function moveKeyFigure(figures, index, direction, button) {
 
 
 // ========================================
-
-// INITIALIZE
-
+// VIDEO MANAGEMENT
 // ========================================
 
+const adminVideoForm = document.getElementById('admin-video-form');
+const adminVideoTitle = document.getElementById('admin-video-title');
+const adminVideoDescription = document.getElementById('admin-video-description');
+const adminVideoUrl = document.getElementById('admin-video-url');
+const adminVideoStatus = document.getElementById('admin-video-status');
+const adminVideosList = document.getElementById('admin-videos-list');
+const saveAdminVideoButton = document.getElementById('save-admin-video-button');
+const cancelAdminVideoEdit = document.getElementById('cancel-admin-video-edit');
+const adminVideoFormHeading = document.getElementById('video-form-heading');
+let editingAdminVideoId = null;
 
+function getYouTubeVideoId(value) {
+    try {
+        const url = new URL(value.trim());
+        const host = url.hostname.toLowerCase().replace(/^www\./, '');
+        let id = '';
+        if (host === 'youtu.be') {
+            id = url.pathname.split('/').filter(Boolean)[0] || '';
+        } else if (['youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(host)) {
+            if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+            else if (/^\/(embed|shorts|live)\//.test(url.pathname)) id = url.pathname.split('/')[2] || '';
+        }
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    } catch (_) {
+        return null;
+    }
+}
+
+function resetAdminVideoForm() {
+    editingAdminVideoId = null;
+    adminVideoForm.reset();
+    adminVideoFormHeading.textContent = 'ADD VIDEO';
+    saveAdminVideoButton.textContent = 'PUBLISH VIDEO';
+    cancelAdminVideoEdit.style.display = 'none';
+    adminVideoStatus.textContent = '';
+}
+
+async function loadAdminVideos() {
+    adminVideosList.textContent = 'Loading videos...';
+    const { data, error } = await db
+        .from('videos')
+        .select('id,title,description,youtube_url,created_at')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        adminVideosList.textContent = 'Could not load videos: ' + error.message;
+        return;
+    }
+    if (!data || data.length === 0) {
+        adminVideosList.textContent = 'No videos published yet.';
+        return;
+    }
+
+    adminVideosList.replaceChildren();
+    data.forEach(video => {
+        const item = document.createElement('div');
+        item.className = 'admin-news-item';
+        const title = document.createElement('h3');
+        title.textContent = video.title;
+        const description = document.createElement('p');
+        description.textContent = video.description || 'No description';
+        const link = document.createElement('p');
+        link.textContent = video.youtube_url;
+        const actions = document.createElement('div');
+        actions.className = 'admin-news-actions';
+
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'secondary';
+        editButton.textContent = 'EDIT';
+        editButton.addEventListener('click', () => {
+            editingAdminVideoId = video.id;
+            adminVideoTitle.value = video.title || '';
+            adminVideoDescription.value = video.description || '';
+            adminVideoUrl.value = video.youtube_url || '';
+            adminVideoFormHeading.textContent = 'EDIT VIDEO';
+            saveAdminVideoButton.textContent = 'SAVE CHANGES';
+            cancelAdminVideoEdit.style.display = 'inline-block';
+            adminVideoStatus.textContent = 'Editing: ' + video.title;
+            adminVideoForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'danger';
+        deleteButton.textContent = 'DELETE';
+        deleteButton.addEventListener('click', async () => {
+            if (!confirm('Delete this video?')) return;
+            deleteButton.disabled = true;
+            const { error: deleteError } = await db.from('videos').delete().eq('id', video.id);
+            if (deleteError) {
+                alert('Could not delete video: ' + deleteError.message);
+                deleteButton.disabled = false;
+                return;
+            }
+            if (editingAdminVideoId === video.id) resetAdminVideoForm();
+            await loadAdminVideos();
+        });
+
+        actions.append(editButton, deleteButton);
+        item.append(title, description, link, actions);
+        adminVideosList.appendChild(item);
+    });
+}
+
+adminVideoForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const title = adminVideoTitle.value.trim();
+    const description = adminVideoDescription.value.trim();
+    const youtubeUrl = adminVideoUrl.value.trim();
+    if (!title) {
+        adminVideoStatus.textContent = 'Please enter a video title.';
+        return;
+    }
+    if (!getYouTubeVideoId(youtubeUrl)) {
+        adminVideoStatus.textContent = 'Please enter a valid YouTube video URL.';
+        return;
+    }
+
+    saveAdminVideoButton.disabled = true;
+    adminVideoStatus.textContent = editingAdminVideoId ? 'Saving changes...' : 'Publishing video...';
+    const payload = { title, description, youtube_url: youtubeUrl, updated_at: new Date().toISOString() };
+    let result;
+    if (editingAdminVideoId) {
+        result = await db.from('videos').update(payload).eq('id', editingAdminVideoId);
+    } else {
+        result = await db.from('videos').insert(payload);
+    }
+    saveAdminVideoButton.disabled = false;
+
+    if (result.error) {
+        adminVideoStatus.textContent = 'Could not save video: ' + result.error.message;
+        return;
+    }
+    resetAdminVideoForm();
+    adminVideoStatus.textContent = 'Video saved successfully.';
+    await loadAdminVideos();
+});
+
+cancelAdminVideoEdit.addEventListener('click', resetAdminVideoForm);
+
+
+// ========================================
+// INITIALIZE
+// ========================================
 
 checkAdmin();
 

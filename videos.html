@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="site-preferences.js"></script>
+    <title>Videos | Kiryat Eliezer Empire</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="videos.css">
+</head>
+<body>
+    <header>
+        <img src="emblem.png" alt="Empire Emblem">
+        <h1>KIRYAT ELIEZER EMPIRE</h1>
+        <a href="index.html" id="back-link">BACK TO MAP</a>
+    </header>
+
+    <section class="hero">
+        <h2 id="page-title">VIDEOS</h2>
+        <p class="hero-subtitle" id="page-subtitle">VIDEO REPORTS AND BROADCASTS</p>
+        <p class="fiction-disclaimer" id="page-disclaimer">All content on this website is fictional and created for entertainment purposes only.</p>
+    </section>
+
+    <main>
+        <div class="section-heading">
+            <h2 id="section-title">LATEST VIDEOS</h2>
+            <p id="section-subtitle">WATCH THE LATEST VIDEO REPORTS</p>
+        </div>
+        <div id="videos-status" role="status" aria-live="polite">Loading videos...</div>
+        <div id="videos-list"></div>
+    </main>
+
+    <footer>KIRYAT ELIEZER EMPIRE</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="videos.js"></script>
+</body>
+</html>

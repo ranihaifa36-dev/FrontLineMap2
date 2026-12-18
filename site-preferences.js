@@ -1,4 +1,3 @@
-
 (function () {
     const STORAGE_KEY = "kiryatEmpireSettings";
 
@@ -16,6 +15,7 @@
             backToMap: "BACK TO MAP",
             aboutUs: "ABOUT US",
             settings: "SETTINGS",
+            videos: "VIDEOS",
             admin: "ADMIN",
             frontlineArchive: "FRONTLINE ARCHIVE",
             loadingMapDate: "Loading map date...",
@@ -38,6 +38,7 @@
             backToMap: "НАЗАД К КАРТЕ",
             aboutUs: "ОБ ИМПЕРИИ",
             settings: "НАСТРОЙКИ",
+            videos: "ВИДЕО",
             admin: "АДМИН",
             frontlineArchive: "АРХИВ ЛИНИИ ФРОНТА",
             loadingMapDate: "Загрузка даты карты...",
@@ -60,6 +61,7 @@
             backToMap: "חזרה למפה",
             aboutUs: "על האימפריה",
             settings: "הגדרות",
+            videos: "סרטונים",
             admin: "מנהל",
             frontlineArchive: "ארכיון קו החזית",
             loadingMapDate: "טוען תאריך מפה...",

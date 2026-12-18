@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -43,6 +42,7 @@ body {
 
 #about-link,
 #settings-link,
+#videos-link,
 #admin-link {
     color: #aeb8c3;
     text-decoration: none;
@@ -56,6 +56,7 @@ body {
 
 #about-link:hover,
 #settings-link:hover,
+#videos-link:hover,
 #admin-link:hover {
     background: #343d47;
     color: white;
@@ -406,6 +407,7 @@ body {
 
     #about-link,
     #settings-link,
+    #videos-link,
     #admin-link {
         font-size: 9px;
         padding: 7px 9px;
@@ -517,6 +519,7 @@ html[dir="rtl"] #site-title {
 
 html[dir="rtl"] #about-link,
 html[dir="rtl"] #settings-link,
+html[dir="rtl"] #videos-link,
 html[dir="rtl"] #admin-link {
     direction: rtl;
 }
