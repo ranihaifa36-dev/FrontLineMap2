@@ -62,6 +62,10 @@ const ABOUT_TEXT = {
         loadingFigures: 'Loading key figures...',
         figuresSubtitle: 'IMPORTANT PEOPLE OF THE KIRYAT ELIEZER EMPIRE',
         noFigures: 'No key figures have been published yet.',
+        politicalFriend: 'Friend of the Empire',
+        politicalEnemy: 'Enemy of the Empire',
+        politicalNeutral: 'Neutral status',
+        deceased: 'Deceased',
         unnamedFigure: 'Unnamed figure',
         keyFigurePortrait: 'Key figure portrait',
         chapterImage: 'Chapter image',
@@ -69,6 +73,17 @@ const ABOUT_TEXT = {
         couldNotLoadHistory: 'Could not load history: ',
         couldNotLoadProfile: 'Could not load state profile: ',
         couldNotLoadFigures: 'Could not load key figures: '
+    ,
+        profileCardsLoading: 'Loading...',
+        profileCardsEmpty: 'No additional state profile information has been added yet.',
+        profileCardsError: 'Could not load additional state profile information.',
+        categoryGovernment: 'Government & Institutions',
+        categoryCurrency: 'National Currency',
+        categoryDocuments: 'State Documents',
+        categoryAwards: 'National Awards & Decorations',
+        categoryAdministration: 'Administrative Divisions',
+        categoryInfrastructure: 'National Infrastructure',
+        categoryEconomy: 'Economy & Finance',
     },
 
     ru: {
@@ -105,6 +120,10 @@ const ABOUT_TEXT = {
         loadingFigures: 'Загрузка ключевых фигур...',
         figuresSubtitle: 'ВАЖНЫЕ ЛИЧНОСТИ ИМПЕРИИ КИРЬЯТ-ЭЛИЕЗЕР',
         noFigures: 'Ключевые фигуры пока не опубликованы.',
+        politicalFriend: 'Друг империи',
+        politicalEnemy: 'Враг империи',
+        politicalNeutral: 'Нейтральный статус',
+        deceased: 'Мёртв/а',
         unnamedFigure: 'Безымянная фигура',
         keyFigurePortrait: 'Портрет ключевой фигуры',
         chapterImage: 'Изображение главы',
@@ -112,6 +131,17 @@ const ABOUT_TEXT = {
         couldNotLoadHistory: 'Не удалось загрузить историю: ',
         couldNotLoadProfile: 'Не удалось загрузить профиль государства: ',
         couldNotLoadFigures: 'Не удалось загрузить ключевые фигуры: '
+    ,
+        profileCardsLoading: 'Загрузка...',
+        profileCardsEmpty: 'Дополнительная информация пока не добавлена.',
+        profileCardsError: 'Не удалось загрузить дополнительную информацию о государстве.',
+        categoryGovernment: 'Государство и учреждения',
+        categoryCurrency: 'Национальная валюта',
+        categoryDocuments: 'Государственные документы',
+        categoryAwards: 'Национальные награды и знаки отличия',
+        categoryAdministration: 'Административное деление',
+        categoryInfrastructure: 'Государственная инфраструктура',
+        categoryEconomy: 'Экономика и финансы',
     },
 
     he: {
@@ -148,6 +178,10 @@ const ABOUT_TEXT = {
         loadingFigures: 'טוען דמויות מפתח...',
         figuresSubtitle: 'אישים חשובים באימפריית קריית אליעזר',
         noFigures: 'דמויות מפתח עדיין לא פורסמו.',
+        politicalFriend: 'ידיד האימפריה',
+        politicalEnemy: 'אויב האימפריה',
+        politicalNeutral: 'מעמד ניטרלי',
+        deceased: 'נפטר/ה',
         unnamedFigure: 'דמות ללא שם',
         keyFigurePortrait: 'דיוקן של דמות מפתח',
         chapterImage: 'תמונת פרק',
@@ -155,6 +189,17 @@ const ABOUT_TEXT = {
         couldNotLoadHistory: 'לא ניתן לטעון את ההיסטוריה: ',
         couldNotLoadProfile: 'לא ניתן לטעון את פרופיל המדינה: ',
         couldNotLoadFigures: 'לא ניתן לטעון את דמויות המפתח: '
+    ,
+        profileCardsLoading: 'טוען...',
+        profileCardsEmpty: 'עדיין לא נוסף מידע נוסף על המדינה.',
+        profileCardsError: 'לא ניתן לטעון מידע נוסף על המדינה.',
+        categoryGovernment: 'ממשל ומוסדות',
+        categoryCurrency: 'המטבע הלאומי',
+        categoryDocuments: 'מסמכי מדינה',
+        categoryAwards: 'עיטורים ופרסים לאומיים',
+        categoryAdministration: 'חלוקה מנהלית',
+        categoryInfrastructure: 'תשתיות לאומיות',
+        categoryEconomy: 'כלכלה ופיננסים',
     }
 };
 
@@ -627,6 +672,156 @@ nextButton.addEventListener('click', function() {
 // ABOUT US SECTION TABS
 // ========================================
 
+
+// ========================================
+// STATE PROFILE CATEGORY CARDS
+// ========================================
+
+const STATE_PROFILE_ITEMS_CACHE_KEY = 'kiryatEmpireStateProfileItemsV1';
+const STATE_PROFILE_ITEMS_CACHE_TTL = 5 * 60 * 1000;
+
+const STATE_PROFILE_CATEGORIES = [
+    ['government', 'categoryGovernment'],
+    ['currency', 'categoryCurrency'],
+    ['documents', 'categoryDocuments'],
+    ['awards', 'categoryAwards'],
+    ['administration', 'categoryAdministration'],
+    ['infrastructure', 'categoryInfrastructure'],
+    ['economy', 'categoryEconomy']
+];
+
+let stateProfileItemsLoading = false;
+let currentStateProfileItems = [];
+
+function renderStateProfileItems(items) {
+    const container = document.getElementById('state-profile-categories');
+    if (!container) return;
+
+    currentStateProfileItems = Array.isArray(items) ? items : [];
+    container.replaceChildren();
+
+    if (!currentStateProfileItems.length) {
+        const empty = document.createElement('div');
+        empty.id = 'state-profile-cards-status';
+        empty.textContent = t('profileCardsEmpty');
+        container.appendChild(empty);
+        return;
+    }
+
+    STATE_PROFILE_CATEGORIES.forEach(([category, translationKey]) => {
+        const categoryItems = currentStateProfileItems.filter(item => item.category === category);
+        if (!categoryItems.length) return;
+
+        const section = document.createElement('section');
+        section.className = 'state-profile-category';
+
+        const heading = document.createElement('h3');
+        heading.className = 'state-profile-category-title';
+        heading.textContent = t(translationKey);
+        section.appendChild(heading);
+
+        const grid = document.createElement('div');
+        grid.className = 'state-profile-card-grid';
+
+        categoryItems.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'state-profile-card';
+
+            if (item.image_url) {
+                const image = document.createElement('img');
+                image.className = 'state-profile-card-image';
+                image.src = item.image_url;
+                image.alt = item.title || '';
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.addEventListener('click', () => openImage(item.image_url, item.title || ''));
+                card.appendChild(image);
+            }
+
+            const content = document.createElement('div');
+            content.className = 'state-profile-card-content';
+
+            const title = document.createElement('h4');
+            title.className = 'state-profile-card-title';
+            title.textContent = item.title || '';
+            content.appendChild(title);
+
+            if (item.description) {
+                const description = document.createElement('p');
+                description.className = 'state-profile-card-description';
+                description.textContent = item.description;
+                content.appendChild(description);
+            }
+
+            card.appendChild(content);
+            grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+    });
+}
+
+function readStateProfileItemsCache() {
+    try {
+        const raw = localStorage.getItem(STATE_PROFILE_ITEMS_CACHE_KEY);
+        if (!raw) return null;
+        const cached = JSON.parse(raw);
+        if (!cached || !Array.isArray(cached.items) || typeof cached.savedAt !== 'number') return null;
+        return cached;
+    } catch (error) {
+        return null;
+    }
+}
+
+async function loadStateProfileItems() {
+    if (stateProfileItemsLoading) return;
+
+    const container = document.getElementById('state-profile-categories');
+    if (!container) return;
+
+    const cached = readStateProfileItemsCache();
+    if (cached) {
+        renderStateProfileItems(cached.items);
+        if (Date.now() - cached.savedAt < STATE_PROFILE_ITEMS_CACHE_TTL) return;
+    } else {
+        const status = document.getElementById('state-profile-cards-status');
+        if (status) status.textContent = t('profileCardsLoading');
+    }
+
+    stateProfileItemsLoading = true;
+    try {
+        const { data, error } = await db
+            .from('state_profile_items')
+            .select('id,category,title,description,image_url,sort_order')
+            .order('category', { ascending: true })
+            .order('sort_order', { ascending: true })
+            .order('id', { ascending: true });
+
+        if (error) throw error;
+
+        const items = Array.isArray(data) ? data : [];
+        renderStateProfileItems(items);
+
+        try {
+            localStorage.setItem(STATE_PROFILE_ITEMS_CACHE_KEY, JSON.stringify({
+                savedAt: Date.now(),
+                items
+            }));
+        } catch (cacheError) {
+            // Cache is optional; the page remains usable if storage is unavailable.
+        }
+    } catch (error) {
+        console.error('Could not load state profile cards:', error);
+        if (!cached) {
+            const status = document.getElementById('state-profile-cards-status');
+            if (status) status.textContent = t('profileCardsError');
+        }
+    } finally {
+        stateProfileItemsLoading = false;
+    }
+}
+
 function activateAboutTab(tabName) {
     const showHistory = tabName === 'history';
     const showKeyFigures = tabName === 'key-figures';
@@ -643,6 +838,7 @@ function activateAboutTab(tabName) {
 
     if (showKeyFigures && !keyFiguresLoaded) loadKeyFigures();
     if (tabName === 'state-profile' && !stateProfileLoaded) loadStateProfile();
+    if (tabName === 'state-profile') loadStateProfileItems();
 }
 
 historyTab.addEventListener('click', function() {
@@ -738,6 +934,51 @@ function showKeyFiguresStatus(message) {
 function displayKeyFigures(figures) {
     keyFiguresContainer.replaceChildren();
 
+    // Add the status badge styles once, without requiring changes to about.html.
+    if (!document.getElementById('key-figure-status-styles')) {
+        const style = document.createElement('style');
+        style.id = 'key-figure-status-styles';
+        style.textContent = `
+            .key-figure-status-badges {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+                margin: 10px 0 12px;
+            }
+            .key-figure-status-badge {
+                display: inline-flex;
+                align-items: center;
+                padding: 5px 10px;
+                border-radius: 999px;
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 1.3;
+                letter-spacing: 0.02em;
+            }
+            .key-figure-status-friend {
+                color: #d9eaff;
+                background: rgba(42, 119, 219, 0.22);
+                border: 1px solid rgba(75, 151, 255, 0.55);
+            }
+            .key-figure-status-enemy {
+                color: #ffe0e0;
+                background: rgba(205, 55, 55, 0.22);
+                border: 1px solid rgba(239, 85, 85, 0.55);
+            }
+            .key-figure-status-neutral {
+                color: #e0e5eb;
+                background: rgba(125, 137, 150, 0.2);
+                border: 1px solid rgba(155, 166, 178, 0.45);
+            }
+            .key-figure-status-deceased {
+                color: #f0d9ff;
+                background: rgba(139, 77, 166, 0.2);
+                border: 1px solid rgba(180, 112, 207, 0.5);
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
     if (!figures || figures.length === 0) {
         showKeyFiguresStatus(t('noFigures'));
         return;
@@ -773,6 +1014,32 @@ function displayKeyFigures(figures) {
         const name = document.createElement('h3');
         name.textContent = figure.name || t('unnamedFigure');
         content.appendChild(name);
+
+        const statusBadges = document.createElement('div');
+        statusBadges.className = 'key-figure-status-badges';
+
+        const politicalStatus = ['friend', 'enemy', 'neutral'].includes(figure.political_status)
+            ? figure.political_status
+            : 'neutral';
+        const politicalBadge = document.createElement('span');
+        politicalBadge.className = `key-figure-status-badge key-figure-status-${politicalStatus}`;
+        politicalBadge.textContent = t(
+            politicalStatus === 'friend'
+                ? 'politicalFriend'
+                : politicalStatus === 'enemy'
+                    ? 'politicalEnemy'
+                    : 'politicalNeutral'
+        );
+        statusBadges.appendChild(politicalBadge);
+
+        if (figure.is_deceased === true) {
+            const deceasedBadge = document.createElement('span');
+            deceasedBadge.className = 'key-figure-status-badge key-figure-status-deceased';
+            deceasedBadge.textContent = t('deceased');
+            statusBadges.appendChild(deceasedBadge);
+        }
+
+        content.appendChild(statusBadges);
 
         if (figure.position) {
             const position = document.createElement('div');
@@ -847,3 +1114,14 @@ window.addEventListener('storage', function(event) {
 
 translateAboutPage();
 loadChapters();
+
+
+// STATE_PROFILE_ITEMS_LANGUAGE_REFRESH
+window.addEventListener('kiryatEmpireSettingsChanged', () => {
+    if (currentStateProfileItems.length) renderStateProfileItems(currentStateProfileItems);
+});
+window.addEventListener('storage', event => {
+    if (event.key === 'kiryatEmpireSettings' && currentStateProfileItems.length) {
+        renderStateProfileItems(currentStateProfileItems);
+    }
+});

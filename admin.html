@@ -150,7 +150,7 @@
 
 
 
-        input, textarea {
+        input, textarea, select {
 
             width: 100%;
 
@@ -186,7 +186,7 @@
 
 
 
-        input:focus, textarea:focus {
+        input:focus, textarea:focus, select:focus {
 
             outline: none;
 
@@ -1434,6 +1434,39 @@
                     </form>
                     <div id="state-profile-admin-status" class="chapter-status" role="status"></div>
                 </div>
+
+                <div class="panel" id="state-profile-items-panel">
+                    <h2 id="state-profile-item-form-heading">STATE PROFILE CATEGORIES & CARDS</h2>
+                    <p class="chapter-help">Add any number of cards to each category. Images are automatically optimized before upload.</p>
+                    <form id="state-profile-item-form">
+                        <label for="state-profile-item-category">Category</label>
+                        <select id="state-profile-item-category" required>
+                            <option value="government">Government &amp; Institutions</option>
+                            <option value="currency">National Currency</option>
+                            <option value="documents">State Documents</option>
+                            <option value="awards">National Awards &amp; Decorations</option>
+                            <option value="administration">Administrative Divisions</option>
+                            <option value="infrastructure">National Infrastructure</option>
+                            <option value="economy">Economy &amp; Finance</option>
+                        </select>
+                        <label for="state-profile-item-title">Card title / name</label>
+                        <input type="text" id="state-profile-item-title" maxlength="200" required placeholder="Enter title or name">
+                        <label for="state-profile-item-description">Description (optional)</label>
+                        <textarea id="state-profile-item-description" maxlength="10000" rows="4" placeholder="Enter a description..."></textarea>
+                        <label for="state-profile-item-image">Image (optional)</label>
+                        <input type="file" id="state-profile-item-image" accept="image/jpeg,image/png,image/webp,image/avif">
+                        <div class="chapter-help">JPEG, PNG, WebP or AVIF. Maximum original file size: 12 MB. Leave empty while editing to keep the current image.</div>
+                        <div class="form-buttons">
+                            <button type="submit" id="save-state-profile-item-button">ADD CARD</button>
+                            <button type="button" class="secondary" id="cancel-state-profile-item-edit" style="display:none">CANCEL EDIT</button>
+                        </div>
+                    </form>
+                    <div id="state-profile-items-status" class="chapter-status" role="status"></div>
+                </div>
+                <div class="panel">
+                    <h2>PUBLISHED STATE PROFILE CARDS</h2>
+                    <div id="admin-state-profile-items-list">Loading cards...</div>
+                </div>
             </div>
         </details>
 
@@ -1461,6 +1494,19 @@
 
                         <label for="key-figure-biography">Biography</label>
                         <textarea id="key-figure-biography" maxlength="30000" placeholder="Write the person's biography..."></textarea>
+
+                        <label for="key-figure-political-status">Political status</label>
+                        <select id="key-figure-political-status">
+                            <option value="neutral">Neutral status</option>
+                            <option value="friend">Friend of the Empire</option>
+                            <option value="enemy">Enemy of the Empire</option>
+                        </select>
+
+                        <label for="key-figure-is-deceased">Life status</label>
+                        <div style="display:flex;align-items:center;gap:10px;margin:0 0 18px;">
+                            <input type="checkbox" id="key-figure-is-deceased" style="width:auto;margin:0;">
+                            <label for="key-figure-is-deceased" style="display:inline;margin:0;">Deceased (show “Dead” on the public page)</label>
+                        </div>
 
                         <label for="key-figure-image">Portrait photo</label>
                         <input type="file" id="key-figure-image" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -1694,6 +1740,8 @@ const keyFigureForm = document.getElementById('key-figure-form');
 const keyFigureName = document.getElementById('key-figure-name');
 const keyFigurePosition = document.getElementById('key-figure-position');
 const keyFigureBiography = document.getElementById('key-figure-biography');
+const keyFigurePoliticalStatus = document.getElementById('key-figure-political-status');
+const keyFigureIsDeceased = document.getElementById('key-figure-is-deceased');
 const keyFigureImageInput = document.getElementById('key-figure-image');
 const keyFigureStatus = document.getElementById('key-figure-status');
 const adminKeyFiguresList = document.getElementById('admin-key-figures-list');
@@ -1979,6 +2027,7 @@ async function checkAdmin() {
     loadAdminKeyFigures();
 
     loadAdminStateProfile();
+    loadAdminStateProfileItems();
 
     loadAdminMapArchive();
     loadIncidentAdmin();
@@ -5232,12 +5281,302 @@ stateProfileForm.addEventListener('submit', async function(event) {
 });
 
 
+
+
+// ========================================
+// STATE PROFILE CATEGORY CARDS
+// ========================================
+
+const STATE_PROFILE_CATEGORIES = {
+    government: 'Government & Institutions',
+    currency: 'National Currency',
+    documents: 'State Documents',
+    awards: 'National Awards & Decorations',
+    administration: 'Administrative Divisions',
+    infrastructure: 'National Infrastructure',
+    economy: 'Economy & Finance'
+};
+
+const stateProfileItemForm = document.getElementById('state-profile-item-form');
+const stateProfileItemCategory = document.getElementById('state-profile-item-category');
+const stateProfileItemTitle = document.getElementById('state-profile-item-title');
+const stateProfileItemDescription = document.getElementById('state-profile-item-description');
+const stateProfileItemImage = document.getElementById('state-profile-item-image');
+const stateProfileItemsStatus = document.getElementById('state-profile-items-status');
+const adminStateProfileItemsList = document.getElementById('admin-state-profile-items-list');
+const saveStateProfileItemButton = document.getElementById('save-state-profile-item-button');
+const cancelStateProfileItemEdit = document.getElementById('cancel-state-profile-item-edit');
+
+let editingStateProfileItemId = null;
+let editingStateProfileItemImage = null;
+let adminStateProfileItems = [];
+
+function invalidateStateProfileItemsCache() {
+    try {
+        localStorage.removeItem('kiryatEmpireStateProfileItemsV1');
+    } catch (error) {
+        console.warn('Could not clear state profile cards cache:', error);
+    }
+}
+
+function resetStateProfileItemForm() {
+    stateProfileItemForm.reset();
+    editingStateProfileItemId = null;
+    editingStateProfileItemImage = null;
+    document.getElementById('state-profile-item-form-heading').textContent = 'STATE PROFILE CATEGORIES & CARDS';
+    saveStateProfileItemButton.textContent = 'ADD CARD';
+    cancelStateProfileItemEdit.style.display = 'none';
+    stateProfileItemsStatus.textContent = '';
+}
+
+cancelStateProfileItemEdit.addEventListener('click', resetStateProfileItemForm);
+
+async function uploadStateProfileItemImage(file) {
+    if (!file || !file.type.startsWith('image/')) {
+        throw new Error('Please select a valid image.');
+    }
+    if (file.size > 12 * 1024 * 1024) {
+        throw new Error('The original image must be 12 MB or smaller.');
+    }
+
+    const optimizedFile = await optimizeImage(file);
+    if (optimizedFile.size > 5 * 1024 * 1024) {
+        throw new Error('The optimized image is still larger than 5 MB. Please choose a smaller image.');
+    }
+
+    const extension = optimizedFile.type === 'image/png' ? 'png'
+        : optimizedFile.type === 'image/avif' ? 'avif'
+        : optimizedFile.type === 'image/jpeg' ? 'jpg' : 'webp';
+    const storagePath = `${crypto.randomUUID()}.${extension}`;
+
+    const { error: uploadError } = await db.storage
+        .from('state-profile-images')
+        .upload(storagePath, optimizedFile, {
+            cacheControl: '2592000',
+            upsert: false,
+            contentType: optimizedFile.type
+        });
+    if (uploadError) throw uploadError;
+
+    const { data } = db.storage.from('state-profile-images').getPublicUrl(storagePath);
+    return { image_url: data.publicUrl, storage_path: storagePath };
+}
+
+async function loadAdminStateProfileItems() {
+    adminStateProfileItemsList.textContent = 'Loading cards...';
+    const { data, error } = await db
+        .from('state_profile_items')
+        .select('id,category,title,description,image_url,storage_path,sort_order,created_at,updated_at')
+        .order('category', { ascending: true })
+        .order('sort_order', { ascending: true })
+        .order('id', { ascending: true });
+
+    if (error) {
+        adminStateProfileItemsList.textContent = 'Error loading cards: ' + error.message;
+        return;
+    }
+
+    adminStateProfileItems = data || [];
+    renderAdminStateProfileItems();
+}
+
+function renderAdminStateProfileItems() {
+    adminStateProfileItemsList.replaceChildren();
+
+    if (!adminStateProfileItems.length) {
+        adminStateProfileItemsList.textContent = 'No cards have been published yet.';
+        return;
+    }
+
+    Object.keys(STATE_PROFILE_CATEGORIES).forEach(category => {
+        const items = adminStateProfileItems.filter(item => item.category === category);
+        if (!items.length) return;
+
+        const heading = document.createElement('h3');
+        heading.textContent = STATE_PROFILE_CATEGORIES[category];
+        heading.style.margin = '22px 0 10px';
+        adminStateProfileItemsList.appendChild(heading);
+
+        items.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;margin:8px 0;background:#20262d;border:1px solid #343b44;border-radius:4px;';
+
+            if (item.image_url) {
+                const image = document.createElement('img');
+                image.src = item.image_url;
+                image.alt = '';
+                image.loading = 'lazy';
+                image.style.cssText = 'width:72px;height:58px;object-fit:cover;border-radius:3px;';
+                row.appendChild(image);
+            }
+
+            const details = document.createElement('div');
+            details.style.cssText = 'flex:1;min-width:180px;';
+            const title = document.createElement('strong');
+            title.textContent = item.title;
+            details.appendChild(title);
+            if (item.description) {
+                const description = document.createElement('div');
+                description.textContent = item.description;
+                description.style.cssText = 'margin-top:5px;color:#aeb8c3;white-space:pre-wrap;font-size:13px;';
+                details.appendChild(description);
+            }
+            row.appendChild(details);
+
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+            const makeButton = (label, className, handler, disabled = false) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = label;
+                if (className) button.className = className;
+                button.disabled = disabled;
+                button.addEventListener('click', handler);
+                actions.appendChild(button);
+            };
+
+            makeButton('↑', 'secondary', () => moveStateProfileItem(item, -1), index === 0);
+            makeButton('↓', 'secondary', () => moveStateProfileItem(item, 1), index === items.length - 1);
+            makeButton('EDIT', 'secondary', () => editStateProfileItem(item));
+            makeButton('DELETE', 'danger', () => deleteStateProfileItem(item));
+            row.appendChild(actions);
+            adminStateProfileItemsList.appendChild(row);
+        });
+    });
+}
+
+function editStateProfileItem(item) {
+    editingStateProfileItemId = item.id;
+    editingStateProfileItemImage = item;
+    stateProfileItemCategory.value = item.category;
+    stateProfileItemTitle.value = item.title || '';
+    stateProfileItemDescription.value = item.description || '';
+    stateProfileItemImage.value = '';
+    document.getElementById('state-profile-item-form-heading').textContent = 'EDIT STATE PROFILE CARD';
+    saveStateProfileItemButton.textContent = 'SAVE CHANGES';
+    cancelStateProfileItemEdit.style.display = 'inline-block';
+    stateProfileItemsStatus.textContent = item.image_url ? 'Current image will be kept unless you select a replacement.' : 'This card has no image.';
+    stateProfileItemForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function deleteStateProfileItem(item) {
+    if (!confirm(`Delete "${item.title}"? This cannot be undone.`)) return;
+    stateProfileItemsStatus.textContent = 'Deleting card...';
+    const { error } = await db.from('state_profile_items').delete().eq('id', item.id);
+    if (error) {
+        stateProfileItemsStatus.textContent = 'Error: ' + error.message;
+        return;
+    }
+    if (item.storage_path) {
+        const { error: storageError } = await db.storage.from('state-profile-images').remove([item.storage_path]);
+        if (storageError) console.warn('Card deleted, but image cleanup failed:', storageError);
+    }
+    invalidateStateProfileItemsCache();
+    stateProfileItemsStatus.textContent = 'Card deleted.';
+    await loadAdminStateProfileItems();
+}
+
+async function moveStateProfileItem(item, direction) {
+    const sameCategory = adminStateProfileItems
+        .filter(entry => entry.category === item.category)
+        .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id);
+    const index = sameCategory.findIndex(entry => entry.id === item.id);
+    const other = sameCategory[index + direction];
+    if (!other) return;
+
+    const firstOrder = item.sort_order ?? index;
+    const secondOrder = other.sort_order ?? (index + direction);
+    stateProfileItemsStatus.textContent = 'Changing card order...';
+
+    const { error: firstError } = await db.from('state_profile_items')
+        .update({ sort_order: secondOrder, updated_at: new Date().toISOString() }).eq('id', item.id);
+    if (firstError) {
+        stateProfileItemsStatus.textContent = 'Error: ' + firstError.message;
+        return;
+    }
+    const { error: secondError } = await db.from('state_profile_items')
+        .update({ sort_order: firstOrder, updated_at: new Date().toISOString() }).eq('id', other.id);
+    if (secondError) {
+        stateProfileItemsStatus.textContent = 'Order partly changed. Reloading: ' + secondError.message;
+    }
+    invalidateStateProfileItemsCache();
+    await loadAdminStateProfileItems();
+    stateProfileItemsStatus.textContent = secondError ? 'Order refreshed. Please check the result.' : 'Card order updated.';
+}
+
+stateProfileItemForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const category = stateProfileItemCategory.value;
+    const title = stateProfileItemTitle.value.trim();
+    const description = stateProfileItemDescription.value.trim();
+    const file = stateProfileItemImage.files && stateProfileItemImage.files[0];
+
+    if (!Object.prototype.hasOwnProperty.call(STATE_PROFILE_CATEGORIES, category) || !title) {
+        stateProfileItemsStatus.textContent = 'Select a category and enter a title.';
+        return;
+    }
+
+    saveStateProfileItemButton.disabled = true;
+    stateProfileItemsStatus.textContent = 'Saving card...';
+    let uploaded = null;
+
+    try {
+        if (file) uploaded = await uploadStateProfileItemImage(file);
+
+        const existing = editingStateProfileItemImage;
+        const payload = {
+            category,
+            title,
+            description: description || null,
+            image_url: uploaded?.image_url || existing?.image_url || null,
+            storage_path: uploaded?.storage_path || existing?.storage_path || null,
+            updated_at: new Date().toISOString()
+        };
+
+        let saveError;
+        if (editingStateProfileItemId) {
+            const result = await db.from('state_profile_items').update(payload).eq('id', editingStateProfileItemId);
+            saveError = result.error;
+        } else {
+            const { data: categoryRows, error: orderError } = await db
+                .from('state_profile_items').select('sort_order').eq('category', category)
+                .order('sort_order', { ascending: false }).limit(1);
+            if (orderError) throw orderError;
+            payload.sort_order = categoryRows?.length ? (categoryRows[0].sort_order ?? 0) + 1 : 0;
+            const result = await db.from('state_profile_items').insert(payload);
+            saveError = result.error;
+        }
+        if (saveError) throw saveError;
+
+        if (uploaded && existing?.storage_path) {
+            const { error: cleanupError } = await db.storage.from('state-profile-images').remove([existing.storage_path]);
+            if (cleanupError) console.warn('Card saved, but previous image cleanup failed:', cleanupError);
+        }
+
+        invalidateStateProfileItemsCache();
+        resetStateProfileItemForm();
+        stateProfileItemsStatus.textContent = 'Card saved successfully.';
+        await loadAdminStateProfileItems();
+    } catch (error) {
+        if (uploaded?.storage_path) {
+            await db.storage.from('state-profile-images').remove([uploaded.storage_path]);
+        }
+        stateProfileItemsStatus.textContent = 'Error: ' + error.message;
+    } finally {
+        saveStateProfileItemButton.disabled = false;
+    }
+});
+
+
 // ABOUT US: KEY FIGURES MANAGEMENT
 // ========================================
 
 function resetKeyFigureForm() {
     restoreEditorPanel(keyFigureEditorPanel, keyFigureEditorHome);
     keyFigureForm.reset();
+    keyFigurePoliticalStatus.value = 'neutral';
+    keyFigureIsDeceased.checked = false;
     editingKeyFigureId = null;
     editingKeyFigureExistingImage = null;
 
@@ -5286,6 +5625,8 @@ keyFigureForm.addEventListener('submit', async function(event) {
     const name = keyFigureName.value.trim();
     const position = keyFigurePosition.value.trim();
     const biography = keyFigureBiography.value.trim();
+    const political_status = keyFigurePoliticalStatus.value;
+    const is_deceased = keyFigureIsDeceased.checked;
     const file = keyFigureImageInput.files && keyFigureImageInput.files[0];
 
     if (!name) {
@@ -5314,7 +5655,7 @@ keyFigureForm.addEventListener('submit', async function(event) {
         }
 
         if (editingKeyFigureId) {
-            const updateData = { name, position, biography };
+            const updateData = { name, position, biography, political_status, is_deceased };
             if (uploadedImage) {
                 updateData.image_url = uploadedImage.image_url;
                 updateData.storage_path = uploadedImage.storage_path;
@@ -5356,6 +5697,8 @@ keyFigureForm.addEventListener('submit', async function(event) {
                     name,
                     position,
                     biography,
+                    political_status,
+                    is_deceased,
                     image_url: uploadedImage.image_url,
                     storage_path: uploadedImage.storage_path,
                     sort_order: nextOrder
@@ -5440,6 +5783,17 @@ function renderAdminKeyFigures(figures) {
             item.appendChild(position);
         }
 
+        const politicalStatus = document.createElement('div');
+        politicalStatus.className = 'key-figure-admin-position';
+        const politicalLabels = {
+            friend: 'Friend of the Empire',
+            enemy: 'Enemy of the Empire',
+            neutral: 'Neutral status'
+        };
+        politicalStatus.textContent = politicalLabels[figure.political_status] || 'Neutral status';
+        if (figure.is_deceased === true) politicalStatus.textContent += ' · Dead';
+        item.appendChild(politicalStatus);
+
         if (figure.image_url) {
             const image = document.createElement('img');
             image.className = 'key-figure-admin-photo';
@@ -5474,6 +5828,8 @@ function renderAdminKeyFigures(figures) {
             keyFigureName.value = figure.name || '';
             keyFigurePosition.value = figure.position || '';
             keyFigureBiography.value = figure.biography || '';
+            keyFigurePoliticalStatus.value = ['friend', 'enemy', 'neutral'].includes(figure.political_status) ? figure.political_status : 'neutral';
+            keyFigureIsDeceased.checked = figure.is_deceased === true;
             keyFigureImageInput.value = '';
 
             document.getElementById('key-figure-form-heading').textContent = 'EDIT KEY FIGURE';
