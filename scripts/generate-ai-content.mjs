@@ -154,7 +154,7 @@ const [
   snapshots
 ] = await Promise.all([
   fetchRows("news", "id,title,content,image_url,created_at,updated_at,is_published", "is_published=eq.true&order=created_at.desc"),
-  fetchRows("chapters", "id,title,content,sort_order,created_at,updated_at", "order=sort_order.asc,created_at.asc"),
+  fetchRows("chapters", "id,title,content,sort_order,created_at", "order=sort_order.asc,created_at.asc"),
   fetchRows("chapter_images", "id,chapter_id,image_url,sort_order,created_at", "order=sort_order.asc,created_at.asc"),
   fetchRows("key_figures", "id,name,position,biography,political_status,is_deceased,image_url,sort_order,created_at", "order=sort_order.asc,created_at.asc"),
   fetchRows("empire_profile", "id,country_name,capital,population,area_km2,anthem_title,anthem_url,updated_at", "id=eq.1"),
