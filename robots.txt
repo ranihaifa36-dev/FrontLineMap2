@@ -1,12 +1,40 @@
+
 # Kiryat Eliezer Empire — crawler access
 
+# General access
 User-agent: *
 Allow: /
 
+# Google Search and Gemini
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI — ChatGPT
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: GPTBot
 Allow: /
 
+# Anthropic — Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Sitemap
 Sitemap: https://kiryateliezerempire.com/sitemap.xml
