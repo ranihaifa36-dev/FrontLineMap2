@@ -102,6 +102,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Шон Саманйец (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/7f18346b-63f9-43aa-9d42-ddec4a3c4f28-item.html
 - Даниель Берлин (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/4168912d-8e35-4948-b7da-c6627c4144f5-item.html
 - Анастасия Грунковская (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/b03c4643-5993-4d53-851f-6b6c3ad897ce-item.html
+- Максим Эльгарт (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/fe0a1869-5a43-4b71-b3bd-5bc8396db81f-item.html
 - Семён Давидов (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/f8206222-31a0-42bf-bbd6-85a1dae66ec0-item.html
 - Итай Турбинский (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/1e34b4af-63bc-493b-bad2-209d1c6d1748-item.html
 - Леонид Абу Хорошкин (Key figures): https://kiryateliezerempire.com/ai-content/key-figures/2ba627f3-395e-4dc9-bf32-fea4dd0285ef-item.html
@@ -133,6 +134,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Frontline — December 4, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/fa0c0dc0-96dd-4351-99b2-2af501075a27-frontline-december-4-2026.html
 - Frontline — November 22, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/57fef3e2-f650-46cf-995c-d93557b37d83-frontline-november-22-2026.html
 - Frontline — August 8, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/b470afb1-9973-4a16-9718-1952eee036b7-frontline-august-8-2026.html
+- Map archive — 2026-12-22 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-22.html
 - Map archive — 2026-12-21 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-21.html
 - Map archive — 2026-12-20 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-20.html
 - Map archive — 2026-12-19 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-19.html
