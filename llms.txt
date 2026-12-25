@@ -8,6 +8,10 @@ Website: https://kiryateliezerempire.com/
 AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 
 ## Content pages
+- ⚡️⚡️ТЯЖЁЛЫЙ ДЕНЬ ДЛЯ ЧВК БРОНИСЛАВ⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/210090d3-8bb9-42eb-9844-d0e9116cca95-item.html
+- ⚡️⚡️ФРАНЦУЗЫ ПЕРЕСТАЛИ МОЛЧАТЬ???⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/2b7b0dc1-06b4-4aaa-bbd6-493c6c6b48b2-item.html
+- ⚡️УДАРЫ ПО ГОРОДАМ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/8eaf28f6-1342-4bd1-a77a-e252e6cc7049-item.html
+- ⚡️ФРОНТ ПРОДВИГАЕТСЯ - БОЙЦЫ НА ГРАНИЦЕ ПОСЛЕДНЕГО КРУПНОГО ГОРОДА⚡️ (News): https://kiryateliezerempire.com/ai-content/news/e82e96a3-34cf-4e1b-8449-8ea9bac536ec-item.html
 - ⚡️ЧВК БРОНИСЛАВ УКРЕПЛЯЮТ ЖЁЛТУЮ ЛИНИЮ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/85971af4-13d1-4136-946f-24247fc5c112-item.html
 - ⚡️ШОН САМАНЙЕЦ:⚡️ (News): https://kiryateliezerempire.com/ai-content/news/0a3ad0ea-26c6-403d-ad71-021b1d9ec5ce-item.html
 - ⚡️РАБОТА АРТЕЛЕРИИ В ПРЕДЕЛАХ ЖЁЛТОЙ ЛИНИИ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/28b16585-dd15-46a9-8c3c-cceba91c945f-item.html
@@ -135,6 +139,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Парламент Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/5-item.html
 - Центральный Банк Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/17-item.html
 - ЛЕОНИД АБУ ХОРОШКИН - ЖИВ? (Videos): https://kiryateliezerempire.com/ai-content/videos/25f7ec09-7c01-4093-8cdb-c16b51f9f95a-item.html
+- Frontline — December 25, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/a1696b71-3f4c-43e6-8b94-f2399f40d285-frontline-december-25-2026.html
 - Frontline — December 24, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/91c619ba-8566-446b-9380-f6471117ebb4-frontline-december-24-2026.html
 - Frontline — December 23, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/a97ba8d9-3009-4477-aa07-2bbb3a986382-frontline-december-23-2026.html
 - Frontline — December 22, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/fe54deb4-2ffa-40ef-b4b9-b1303be3bccc-frontline-december-22-2026.html
@@ -146,6 +151,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Frontline — December 4, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/fa0c0dc0-96dd-4351-99b2-2af501075a27-frontline-december-4-2026.html
 - Frontline — November 22, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/57fef3e2-f650-46cf-995c-d93557b37d83-frontline-november-22-2026.html
 - Frontline — August 8, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/b470afb1-9973-4a16-9718-1952eee036b7-frontline-august-8-2026.html
+- Map archive — 2026-12-26 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-26.html
 - Map archive — 2026-12-25 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-25.html
 - Map archive — 2026-12-24 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-24.html
 - Map archive — 2026-12-23 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-23.html
