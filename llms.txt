@@ -8,6 +8,11 @@ Website: https://kiryateliezerempire.com/
 AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 
 ## Content pages
+- ⚡️ШОН САМАНЙЕЦ:⚡️ (News): https://kiryateliezerempire.com/ai-content/news/48185550-7db7-43f5-8a38-1959a744b30e-item.html
+- ⚡️⚡️МАКРОН:⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/3f55da1d-dbd7-4aae-a7d9-1ab2439609cb-item.html
+- ⚡️⚡️ФРАНЦУЗЫ ВЗЯЛИ В ПЛЕН ГРУППУ БОЙЦОВ ЧВК БРОНИЛАВ⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/436ad463-eb84-4359-b858-6a7811180760-item.html
+- ⚡️УДАРЫ ПО ФРАНЦУЗСКИМ ГОРОДАМ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/dffe5cac-00e8-4bcc-b702-a84fac4d565f-item.html
+- ⚡️ШТУРМ MONT-DE-MARSAN⚡️ (News): https://kiryateliezerempire.com/ai-content/news/c48c64f1-0a44-48b0-bbb3-a1491ba4c894-mont-de-marsan.html
 - ⚡️⚡️ТЯЖЁЛЫЙ ДЕНЬ ДЛЯ ЧВК БРОНИСЛАВ⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/210090d3-8bb9-42eb-9844-d0e9116cca95-item.html
 - ⚡️⚡️ФРАНЦУЗЫ ПЕРЕСТАЛИ МОЛЧАТЬ???⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/2b7b0dc1-06b4-4aaa-bbd6-493c6c6b48b2-item.html
 - ⚡️УДАРЫ ПО ГОРОДАМ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/8eaf28f6-1342-4bd1-a77a-e252e6cc7049-item.html
@@ -139,6 +144,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Парламент Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/5-item.html
 - Центральный Банк Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/17-item.html
 - ЛЕОНИД АБУ ХОРОШКИН - ЖИВ? (Videos): https://kiryateliezerempire.com/ai-content/videos/25f7ec09-7c01-4093-8cdb-c16b51f9f95a-item.html
+- Frontline — December 26, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/ae4a53ea-b778-4497-a3f6-bf0040f690f2-frontline-december-26-2026.html
 - Frontline — December 25, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/a1696b71-3f4c-43e6-8b94-f2399f40d285-frontline-december-25-2026.html
 - Frontline — December 24, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/91c619ba-8566-446b-9380-f6471117ebb4-frontline-december-24-2026.html
 - Frontline — December 23, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/a97ba8d9-3009-4477-aa07-2bbb3a986382-frontline-december-23-2026.html
