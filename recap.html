@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2026 Kiryat Eliezer Empire Recap</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="recap.css">
+</head>
+<body class="recap-body">
+  <main id="recap-app" class="recap-app" aria-label="2026 year recap">
+    <header class="recap-topbar">
+      <a class="recap-brand" href="index.html" aria-label="Back to the Empire website">
+        <img src="emblem.png" alt="" onerror="this.style.display='none'">
+        <span>KIRYAT ELIEZER EMPIRE</span>
+      </a>
+      <div class="recap-top-right">
+        <span class="recap-edition" data-i18n="edition">YEAR IN REVIEW <b>2026</b></span>
+        <button class="recap-exit" id="recap-exit" type="button"><span data-i18n="exit">EXIT</span> <span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+
+    <div class="recap-progress" id="recap-progress" aria-label="Presentation progress"></div>
+    <section class="recap-stage" id="recap-stage" aria-live="polite">
+      <div class="recap-loading" data-i18n="loading">PREPARING THE YEAR IN REVIEW…</div>
+    </section>
+
+    <footer class="recap-controls">
+      <div class="recap-counter" id="recap-counter">01 <span>/</span> 01</div>
+      <div class="recap-hint" data-i18n="hint">USE ← → TO EXPLORE</div>
+      <div class="recap-buttons">
+        <button id="recap-prev" class="recap-nav recap-prev" type="button" aria-label="Previous slide">←</button>
+        <button id="recap-next" class="recap-nav recap-next" type="button" aria-label="Next slide">→</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="site-preferences.js"></script>
+  <script src="recap-data.js"></script>
+  <script src="recap.js"></script>
+</body>
+</html>
