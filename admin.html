@@ -875,7 +875,42 @@
 
         }
 
-    </style>
+    
+        .news-admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0 16px;
+            border-bottom: 1px solid #343b44;
+            padding-bottom: 10px;
+        }
+        .news-admin-tabs .news-admin-tab {
+            background: #252d36;
+            color: #aeb9c5;
+            border: 1px solid #3a4652;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-weight: 700;
+        }
+        .news-admin-tabs .news-admin-tab.active {
+            background: #35485a;
+            color: #fff;
+            border-color: #71869a;
+        }
+        .news-admin-tab span {
+            display: inline-block;
+            margin-left: 5px;
+            min-width: 20px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: #15191e;
+            font-size: 11px;
+        }
+        .news-admin-pane[hidden] { display: none !important; }
+        .news-admin-pane { display: block; }
+        #publish-now-button { background: #28784d; }
+        #publish-now-button:hover { background: #32935f; }
+
+</style>
     <link rel="stylesheet" href="theme.css">
 
 </head>
@@ -1051,9 +1086,10 @@
                         <div class="form-buttons">
 
                             <button type="submit" id="publish-button">
-
                                 SAVE DRAFT
-
+                            </button>
+                            <button type="button" id="publish-now-button">
+                                PUBLISH NOW
                             </button>
 
 
@@ -1088,9 +1124,19 @@
 
                 <div class="panel">
 
-                    <h2>NEWS ITEMS — DRAFTS AND PUBLISHED</h2>
-
-                    <div id="admin-news-list">Loading...</div>
+                    <h2>MANAGE NEWS</h2>
+                    <div class="news-admin-tabs" role="tablist" aria-label="News status">
+                        <button type="button" class="news-admin-tab active" data-news-tab="drafts">DRAFTS <span id="draft-news-count">0</span></button>
+                        <button type="button" class="news-admin-tab" data-news-tab="published">PUBLISHED <span id="published-news-count">0</span></button>
+                    </div>
+                    <div id="admin-news-list">
+                        <section class="news-admin-pane active" id="admin-news-drafts-pane">
+                            <div id="admin-news-drafts-list">Loading drafts...</div>
+                        </section>
+                        <section class="news-admin-pane" id="admin-news-published-pane" hidden>
+                            <div id="admin-news-published-list">Loading published news...</div>
+                        </section>
+                    </div>
 
                 </div>
 
@@ -1136,7 +1182,7 @@
                             </select>
                         </div>
                     </div>
-                    <p class="incident-help">First save a news item as a draft above. Select that draft and an incident type, then click the map to place as many icons as needed. You can change the incident type between clicks. Click a draft icon or use REMOVE to undo it. Nothing is saved until you press SAVE MARKERS. Publish the news item from its row only after its markers are saved. The public archive displays icons for the 10 most recent news items that have markers; older groups remain stored for historical dates.</p>
+                    <p class="incident-help">Select a news item (draft or published) and an incident type, then click the map to place as many icons as needed. You can change the incident type between clicks. Click a draft icon or use REMOVE to undo it. Nothing is saved until you press SAVE MARKERS. Save markers, then publish the draft whenever you are ready. Publishing without markers is also allowed. The public archive displays icons for the 10 most recent news items that have markers; older groups remain stored for historical dates.</p>
                     <div id="incident-placement-map" aria-label="Click the map to place incident markers"></div>
                     <div id="incident-draft-list" class="incident-draft-list">No markers added yet.</div>
                     <div class="form-buttons">
@@ -1666,9 +1712,14 @@ const status = document.getElementById('status');
 
 
 
-const adminNewsList =
-
-    document.getElementById('admin-news-list');
+const adminNewsList = document.getElementById('admin-news-list');
+const adminNewsDraftList = document.getElementById('admin-news-drafts-list');
+const adminNewsPublishedList = document.getElementById('admin-news-published-list');
+const draftNewsCount = document.getElementById('draft-news-count');
+const publishedNewsCount = document.getElementById('published-news-count');
+const publishNowButton = document.getElementById('publish-now-button');
+let editingNewsWasPublished = false;
+let activeNewsAdminTab = 'drafts';
 
 
 
@@ -1768,6 +1819,18 @@ const mapArchiveStatus = document.getElementById('map-archive-status');
 const adminMapArchiveList = document.getElementById('admin-map-archive-list');
 
 const saveMapVersionButton = document.getElementById('save-map-version-button');
+
+// NEWS ADMIN TABS
+document.querySelectorAll('[data-news-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+        activeNewsAdminTab = tab.dataset.newsTab;
+        document.querySelectorAll('[data-news-tab]').forEach(button =>
+            button.classList.toggle('active', button === tab)
+        );
+        document.getElementById('admin-news-drafts-pane').hidden = activeNewsAdminTab !== 'drafts';
+        document.getElementById('admin-news-published-pane').hidden = activeNewsAdminTab !== 'published';
+    });
+});
 
 // INCIDENT MARKER ADMIN ELEMENTS
 const incidentNewsSelect = document.getElementById('incident-news-select');
@@ -2631,8 +2694,8 @@ newsForm.addEventListener('submit', async function(event) {
     const content = newsContent.value.trim();
 
     const imageFile = newsImage.files[0];
-
-
+    const publishImmediately = newsForm.dataset.publishImmediately === 'true';
+    delete newsForm.dataset.publishImmediately;
 
     if (!title || !content) {
 
@@ -2662,7 +2725,9 @@ newsForm.addEventListener('submit', async function(event) {
 
     publishButton.disabled = true;
 
-    status.textContent = editingId === null ? 'Saving draft...' : 'Saving changes...';
+    status.textContent = publishImmediately
+        ? 'Publishing news...'
+        : (editingId === null ? 'Saving draft...' : 'Saving changes...');
 
 
 
@@ -2712,8 +2777,10 @@ newsForm.addEventListener('submit', async function(event) {
 
                     content: content,
 
-                    image_url: imageUrl
-
+                    image_url: imageUrl,
+                    ...(publishImmediately && !editingNewsWasPublished
+                        ? { is_published: true, created_at: new Date().toISOString() }
+                        : {})
                 })
 
                 .eq('id', currentEditingId);
@@ -2733,9 +2800,7 @@ newsForm.addEventListener('submit', async function(event) {
                     content: content,
 
                     image_url: imageUrl,
-
-                    is_published: false
-
+                    is_published: publishImmediately
                 });
 
         }
@@ -2800,11 +2865,11 @@ newsForm.addEventListener('submit', async function(event) {
 
         status.textContent =
 
-            (isEditing
-
-                ? 'News updated successfully!'
-
-                : 'Draft saved successfully! Add its map markers, then publish it from the news list.') +
+            (publishImmediately
+                ? 'News published successfully!'
+                : (isEditing
+                    ? 'News updated successfully!'
+                    : 'Draft saved successfully! You can add map markers and publish it later.')) +
 
             cleanupWarning;
 
@@ -2850,6 +2915,13 @@ newsForm.addEventListener('submit', async function(event) {
 
 
 
+publishNowButton.addEventListener('click', function() {
+    if (!confirm('Publish this news immediately? It will become visible on the public website.')) return;
+    newsForm.dataset.publishImmediately = 'true';
+    newsForm.requestSubmit();
+});
+
+
 // ========================================
 
 // RESET FORM
@@ -2866,8 +2938,9 @@ function resetForm() {
 
 
     editingId = null;
-
+    editingNewsWasPublished = false;
     existingImageUrl = null;
+    delete newsForm.dataset.publishImmediately;
 
 
 
@@ -2884,7 +2957,7 @@ function resetForm() {
 
 
     publishButton.textContent = 'SAVE DRAFT';
-
+    publishNowButton.style.display = 'inline-block';
     cancelEdit.style.display = 'none';
 
 }
@@ -2921,7 +2994,8 @@ async function loadAdminNews() {
 
     const previousScrollY = window.scrollY;
     restoreEditorPanel(newsEditorPanel, newsEditorHome);
-    if (!adminNewsList.hasChildNodes()) adminNewsList.textContent = 'Loading...';
+    if (!adminNewsDraftList.hasChildNodes()) adminNewsDraftList.textContent = 'Loading drafts...';
+    if (!adminNewsPublishedList.hasChildNodes()) adminNewsPublishedList.textContent = 'Loading published news...';
 
 
 
@@ -2947,19 +3021,22 @@ async function loadAdminNews() {
 
 
 
-    adminNewsList.replaceChildren();
+    adminNewsDraftList.replaceChildren();
+    adminNewsPublishedList.replaceChildren();
 
-    if (!data || data.length === 0) {
+    const allNews = data || [];
+    const drafts = allNews.filter(news => news.is_published === false);
+    const published = allNews.filter(news => news.is_published !== false);
+    draftNewsCount.textContent = drafts.length;
+    publishedNewsCount.textContent = published.length;
 
-        adminNewsList.textContent = 'No news items yet.';
-
+    if (!allNews.length) {
+        adminNewsDraftList.textContent = 'No drafts yet.';
+        adminNewsPublishedList.textContent = 'No published news yet.';
         return;
-
     }
 
-
-
-    data.forEach(news => {
+    allNews.forEach(news => {
 
         const item = document.createElement('div');
 
@@ -2998,7 +3075,7 @@ async function loadAdminNews() {
         editButton.addEventListener('click', function() {
 
             editingId = news.id;
-
+            editingNewsWasPublished = news.is_published !== false;
             existingImageUrl = news.image_url;
 
 
@@ -3034,7 +3111,7 @@ async function loadAdminNews() {
 
 
             publishButton.textContent = 'SAVE CHANGES';
-
+            publishNowButton.style.display = news.is_published === false ? 'inline-block' : 'none';
             cancelEdit.style.display = 'inline-block';
 
             status.textContent = '';
@@ -3214,19 +3291,9 @@ async function loadAdminNews() {
                 if (!confirm(`Publish "${news.title}"? It will become visible on the public website.`)) return;
                 publishDraftButton.disabled = true;
                 try {
-                    const { count, error: countError } = await db
-                        .from('incidents')
-                        .select('id', { count: 'exact', head: true })
-                        .eq('news_id', news.id);
-                    if (countError) throw countError;
-                    if (!count) {
-                        alert('Add and save at least one incident marker for this draft before publishing.');
-                        publishDraftButton.disabled = false;
-                        return;
-                    }
                     const { error: publishError } = await db
                         .from('news')
-                        .update({ is_published: true })
+                        .update({ is_published: true, created_at: new Date().toISOString() })
                         .eq('id', news.id);
                     if (publishError) throw publishError;
                     await loadAdminNews();
@@ -3266,7 +3333,7 @@ async function loadAdminNews() {
 
         item.appendChild(actions);
 
-        adminNewsList.appendChild(item);
+        (news.is_published === false ? adminNewsDraftList : adminNewsPublishedList).appendChild(item);
 
     });
 
@@ -3329,7 +3396,8 @@ async function loadAdminNews() {
 
     adminNewsList.insertBefore(selectedPhotosButton, adminNewsList.firstChild);
 
-    applyShowMore(adminNewsList, '.admin-news-item', 5);
+    applyShowMore(adminNewsDraftList, '.admin-news-item', 5);
+    applyShowMore(adminNewsPublishedList, '.admin-news-item', 5);
     if (incidentModuleReady) loadIncidentNewsOptions().then(loadIncidentGroups);
     window.scrollTo(0, previousScrollY);
 
@@ -3470,6 +3538,8 @@ function renderIncidentDrafts() {
             incidentDraftList.appendChild(row);
         });
     }
+
+    applyShowMore(incidentDraftList, '.incident-draft-row', 10);
 
     saveIncidentMarkersButton.disabled = incidentDrafts.length === 0;
     saveIncidentMarkersButton.textContent = `SAVE MARKERS (${incidentDrafts.length})`;
@@ -3692,6 +3762,8 @@ async function loadIncidentGroups() {
         item.append(info, removeButton);
         incidentGroupsList.appendChild(item);
     });
+
+    applyShowMore(incidentGroupsList, '.incident-group-item', 10);
 }
 
 async function loadIncidentAdmin() {
@@ -5397,6 +5469,10 @@ function renderAdminStateProfileItems() {
         heading.style.margin = '22px 0 10px';
         adminStateProfileItemsList.appendChild(heading);
 
+        const categoryList = document.createElement('div');
+        categoryList.className = 'state-profile-category-list';
+        adminStateProfileItemsList.appendChild(categoryList);
+
         items.forEach((item, index) => {
             const row = document.createElement('div');
             row.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;margin:8px 0;background:#20262d;border:1px solid #343b44;border-radius:4px;';
@@ -5440,8 +5516,10 @@ function renderAdminStateProfileItems() {
             makeButton('EDIT', 'secondary', () => editStateProfileItem(item));
             makeButton('DELETE', 'danger', () => deleteStateProfileItem(item));
             row.appendChild(actions);
-            adminStateProfileItemsList.appendChild(row);
+            categoryList.appendChild(row);
         });
+
+        applyShowMore(categoryList, ':scope > div', 5);
     });
 }
 
@@ -6047,6 +6125,8 @@ async function loadAdminVideos() {
         item.append(title, description, link, actions);
         adminVideosList.appendChild(item);
     });
+
+    applyShowMore(adminVideosList, '.admin-news-item', 5);
 }
 
 adminVideoForm.addEventListener('submit', async event => {
