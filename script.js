@@ -1712,6 +1712,461 @@ function formatNewsDate(dateString) {
 
 
 // ========================================
+// NEWS REACTIONS
+// ========================================
+
+const NEWS_REACTION_EMOJIS = [
+    { name: 'Smileys', emojis: '😀 😃 😄 😁 😆 😅 😂 🙂 🙃 🫠 😉 😊 😇 🥰 😍 🤩 😘 😗 ☺️ 😚 😙 🥲 😋 😛 😜 🤪 😝 🤑 🤗 🫣 🤭 🫢 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 🫥 😏 😒 🙄 😬 🤥 🫨 🙂‍↔️ 🙂‍↕️ 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 😵‍💫 🤯 🤠 🥳 🥸 😎 🤓 🧐' },
+    { name: 'Emotions', emojis: '😕 🫤 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👹 👺 👻 👽 👾 🤖 🎃' },
+    { name: 'Hands', emojis: '👋 🤚 🖐️ ✋ 🖖 🫱 🫲 🫳 🫴 🫷 🫸 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅' },
+    { name: 'People', emojis: '👶 🧒 👦 👧 🧑 👨 👩 🧔‍♂️ 🧔‍♀️ 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🤴 👸 👳 🧕 🤵 👰 🤰 🫃 🫄 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟' },
+    { name: 'Animals', emojis: '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐈 🐓 🦃 🦚 🦜 🦢 🦩 🕊️ 🐇 🦝 🦨 🦡 🦦 🦥 🐁 🐀 🐿️ 🦔' },
+    { name: 'Food', emojis: '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🫒 🥑 🍆 🥔 🥕 🌽 🌶️ 🫑 🥒 🥬 🥦 🧄 🧅 🍄 🥜 🫘 🌰 🍞 🥐 🥖 🫓 🥨 🥯 🥞 🧇 🧀 🍖 🍗 🥩 🥓 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🫔 🥙 🧆 🥚 🍳 🥘 🍲 🫕 🥣 🥗 🍿 🧈 🧂 🥫 🍱 🍘 🍙 🍚 🍛 🍜 🍝 🍠 🍢 🍣 🍤 🍥 🥮 🍡 🥟 🥠 🥡 🦪 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🍫 🍬 🍭 🍮 🍯 🍼 🥛 ☕ 🫖 🍵 🍶 🍾 🍷 🍸 🍹 🍺 🍻 🥂 🥃 🫗 🧋 🧃 🧉' },
+    { name: 'Activities', emojis: '⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🏋️ 🤼 🤸 ⛹️ 🤺 🏇 🧘 🏄 🏊 🤽 🚣 🧗 🚵 🚴 🏆 🥇 🥈 🥉 🏅 🎖️ 🏵️ 🎗️ 🎫 🎟️ 🎪 🤹 🎭 🩰 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🪘 🎷 🎺 🎸 🪕 🎻 🪇 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩' },
+    { name: 'Travel', emojis: '🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🛵 🏍️ 🛺 🚲 🛴 🛹 🛼 🚏 🛣️ 🛤️ ⛽ 🛞 🚨 🚥 🚦 🛑 🚧 ⚓ 🛟 ⛵ 🚤 🛳️ ⛴️ 🛥️ 🚢 ✈️ 🛩️ 🛫 🛬 🪂 💺 🚁 🚟 🚠 🚡 🚀 🛸 🌍 🌎 🌏 🗺️ 🧭 🏔️ ⛰️ 🌋 🗻 🏕️ 🏖️ 🏜️ 🏝️ 🏞️ 🏟️ 🏛️ 🏗️ 🧱 🏘️ 🏚️ 🏠 🏡 🏢 🏣 🏤 🏥 🏦 🏨 🏩 🏪 🏫 🏬 🏭 🏯 🏰 💒 🗼 🗽 ⛪ 🕌 🛕 🕍 ⛩️' },
+    { name: 'Nature', emojis: '🌱 🪴 🌲 🌳 🌴 🌵 🌾 🌿 ☘️ 🍀 🍁 🍂 🍃 🪹 🪺 🍄 🌷 🌸 💐 🌹 🥀 🌺 🌻 🌼 🌞 🌝 🌛 🌜 🌚 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌎 💫 ⭐ 🌟 ✨ ⚡ ☄️ 💥 🔥 🌪️ 🌈 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 💧 💦 ☔ ☂️ 🌊' },
+    { name: 'Objects', emojis: '⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 💽 💾 💿 📀 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 💰 💳 🪙 💎 ⚖️ 🪜 🧰 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🧱 ⛓️ 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚿 🛁 🧼 🪥 🪒 🧽 🪣 🧴 🛎️ 🔑 🗝️ 🚪 🪑 🛋️ 🛏️ 🛌 🧸 🪆 🖼️ 🛍️ 🎁 🎈 🎏 🎀 🪄 🪅 🪩 🎊 🎉 🎎 🏮' },
+    { name: 'Symbols', emojis: '❤️ 🧡 💛 💚 💙 💜 🖤 🩶 🤍 🤎 💔 ❤️‍🔥 ❤️‍🩹 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🚫 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 ✔️ ☑️ ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲' }
+];
+
+const REACTION_VISITOR_KEY = 'kiryatEmpireReactionVisitorId';
+const reactionCountsByNews = new Map();
+let reactionChannel = null;
+
+function getReactionVisitorId() {
+    let visitorId = localStorage.getItem(REACTION_VISITOR_KEY);
+    if (!visitorId) {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            visitorId = window.crypto.randomUUID();
+        } else {
+            visitorId = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, char => {
+                const random = Math.random() * 16 | 0;
+                return (char === 'x' ? random : (random & 0x3 | 0x8)).toString(16);
+            });
+        }
+        localStorage.setItem(REACTION_VISITOR_KEY, visitorId);
+    }
+    return visitorId;
+}
+
+function getSavedNewsReaction(newsId) {
+    try {
+        const saved = JSON.parse(localStorage.getItem('kiryatEmpireNewsReactions') || '{}');
+        return saved[String(newsId)] || null;
+    } catch (_) { return null; }
+}
+
+function saveNewsReaction(newsId, emoji) {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('kiryatEmpireNewsReactions') || '{}'); } catch (_) {}
+    if (emoji) saved[String(newsId)] = emoji;
+    else delete saved[String(newsId)];
+    localStorage.setItem('kiryatEmpireNewsReactions', JSON.stringify(saved));
+}
+
+const CUSTOM_NEWS_REACTIONS = {
+    ':empire_flag:': { label: 'Kiryat Eliezer Empire', src: '/reaction-emojis/empire-flag.webp' },
+    ':bronik_group:': { label: 'Bronik Group', src: '/reaction-emojis/bronik-group.webp' },
+    ':wrap_station:': { label: 'Wrap Station / Horev 16', src: '/reaction-emojis/wrap-station.webp' }
+};
+
+
+// Render country flags as Twemoji images so they appear correctly on Windows,
+// where flag glyphs are often shown as two-letter regional-indicator characters.
+function getTwemojiAssetUrl(emoji) {
+    const codepoints = Array.from(emoji)
+        .map(char => char.codePointAt(0).toString(16))
+        .filter(code => code !== 'fe0f')
+        .join('-');
+    return `https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/${codepoints}.png`;
+}
+
+function isFlagEmoji(value) {
+    const points = Array.from(value).map(char => char.codePointAt(0));
+    return (
+        (points.length >= 2 && points[0] >= 0x1F1E6 && points[0] <= 0x1F1FF &&
+            points[1] >= 0x1F1E6 && points[1] <= 0x1F1FF) ||
+        points[0] === 0x1F3F4
+    );
+}
+
+function loadTwemojiLibrary() {
+    if (window.twemoji) return Promise.resolve();
+    if (window.__kiryatTwemojiPromise) return window.__kiryatTwemojiPromise;
+
+    window.__kiryatTwemojiPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-kiryat-twemoji]');
+        if (existing) {
+            existing.addEventListener('load', resolve, { once: true });
+            existing.addEventListener('error', reject, { once: true });
+            return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js';
+        script.dataset.kiryatTwemoji = 'true';
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Could not load Twemoji flag images.'));
+        document.head.appendChild(script);
+    });
+    return window.__kiryatTwemojiPromise;
+}
+
+function applyTwemojiToPicker(picker) {
+    // Keep the picker's original emoji artwork. Only replace country-flag
+    // glyphs with Twemoji images because Windows may render them as letters.
+    // Explicitly remove the Palestine flag from the picker.
+    const palestineFlag = '🇵🇸';
+    const flagPattern = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+
+    const renderFlags = () => {
+        const root = picker.shadowRoot;
+        if (!root) return;
+
+        root.querySelectorAll('button').forEach(button => {
+            const description = [
+                button.getAttribute('aria-label') || '',
+                button.getAttribute('title') || '',
+                button.getAttribute('data-emoji-name') || '',
+                button.textContent || ''
+            ].join(' ').toLowerCase();
+
+            if (description.includes('palestine') || description.includes(palestineFlag)) {
+                button.remove();
+                return;
+            }
+
+            const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            textNodes.forEach(node => {
+                const value = node.nodeValue || '';
+                if (!flagPattern.test(value)) {
+                    flagPattern.lastIndex = 0;
+                    return;
+                }
+                flagPattern.lastIndex = 0;
+                const fragment = document.createDocumentFragment();
+                let lastIndex = 0;
+                for (const match of value.matchAll(flagPattern)) {
+                    const flag = match[0];
+                    const index = match.index || 0;
+                    fragment.appendChild(document.createTextNode(value.slice(lastIndex, index)));
+                    if (flag === palestineFlag) {
+                        // Do not offer the Palestine flag as a reaction.
+                    } else {
+                        const image = document.createElement('img');
+                        image.className = 'emoji';
+                        image.alt = flag;
+                        image.draggable = false;
+                        image.src = getTwemojiAssetUrl(flag);
+                        image.style.width = '1.25em';
+                        image.style.height = '1.25em';
+                        image.style.objectFit = 'contain';
+                        image.style.verticalAlign = '-0.2em';
+                        fragment.appendChild(image);
+                    }
+                    lastIndex = index + flag.length;
+                }
+                fragment.appendChild(document.createTextNode(value.slice(lastIndex)));
+                node.parentNode.replaceChild(fragment, node);
+            });
+        });
+    };
+
+    const attach = () => {
+        if (!picker.shadowRoot) {
+            requestAnimationFrame(attach);
+            return;
+        }
+        renderFlags();
+        const observer = new MutationObserver(renderFlags);
+        observer.observe(picker.shadowRoot, { childList: true, subtree: true });
+        picker.__kiryatTwemojiObserver = observer;
+    };
+    attach();
+}
+
+function createReactionVisual(value) {
+    const custom = CUSTOM_NEWS_REACTIONS[value];
+    if (custom) {
+        const image = document.createElement('img');
+        image.className = 'news-reaction-custom-image';
+        image.src = custom.src;
+        image.alt = custom.label;
+        image.title = custom.label;
+        return image;
+    }
+
+    if (isFlagEmoji(value)) {
+        const image = document.createElement('img');
+        image.className = 'news-reaction-flag-image';
+        image.src = getTwemojiAssetUrl(value);
+        image.alt = value;
+        image.title = value;
+        return image;
+    }
+
+    const span = document.createElement('span');
+    span.className = 'news-reaction-emoji';
+    span.textContent = value;
+    return span;
+}
+
+function renderNewsReactions(card, newsId) {
+    const container = card.querySelector('.news-reactions');
+    if (!container) return;
+    const counts = reactionCountsByNews.get(String(newsId)) || {};
+    const selected = getSavedNewsReaction(newsId);
+    container.replaceChildren();
+
+    Object.entries(counts).forEach(([emoji, count]) => {
+        if (!count && selected !== emoji) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'news-reaction' + (selected === emoji ? ' is-selected' : '');
+        button.setAttribute('aria-label', `${emoji}: ${count}`);
+        button.setAttribute('aria-pressed', selected === emoji ? 'true' : 'false');
+        button.appendChild(createReactionVisual(emoji));
+        const countElement = document.createElement('span');
+        countElement.className = 'news-reaction-count';
+        countElement.textContent = count;
+        button.appendChild(countElement);
+        button.addEventListener('click', () => changeNewsReaction(newsId, emoji, button));
+        container.appendChild(button);
+    });
+
+    const addButton = document.createElement('button');
+    addButton.type = 'button';
+    addButton.className = 'news-reaction-add';
+    addButton.textContent = '+';
+    addButton.setAttribute('aria-label', 'Add reaction');
+    addButton.title = 'Add reaction';
+    addButton.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        openReactionPicker(container, newsId);
+    });
+    container.appendChild(addButton);
+}
+
+let emojiPickerLibraryPromise = null;
+
+function loadEmojiPickerLibrary() {
+    if (customElements.get('emoji-picker')) return Promise.resolve();
+
+    if (!emojiPickerLibraryPromise) {
+        emojiPickerLibraryPromise = new Promise((resolve, reject) => {
+            const existing = document.querySelector('script[data-emoji-picker-library]');
+            if (existing) {
+                existing.addEventListener('load', () => customElements.whenDefined('emoji-picker').then(resolve), { once: true });
+                existing.addEventListener('error', reject, { once: true });
+                return;
+            }
+
+            const libraryScript = document.createElement('script');
+            libraryScript.type = 'module';
+            libraryScript.src = 'https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js';
+            libraryScript.dataset.emojiPickerLibrary = 'true';
+            libraryScript.onload = () => customElements.whenDefined('emoji-picker').then(resolve);
+            libraryScript.onerror = () => reject(new Error('Could not load the full emoji library.'));
+            document.head.appendChild(libraryScript);
+        });
+    }
+
+    return emojiPickerLibraryPromise;
+}
+
+function openReactionPicker(container, newsId) {
+    const existing = document.querySelector('.news-emoji-picker');
+    if (existing) {
+        existing.remove();
+        return;
+    }
+
+    const addButton = container.querySelector('.news-reaction-add');
+    if (!addButton) return;
+
+    const pickerPanel = document.createElement('div');
+    pickerPanel.className = 'news-emoji-picker';
+    pickerPanel.addEventListener('click', event => event.stopPropagation());
+
+    const loading = document.createElement('div');
+    loading.className = 'news-emoji-loading';
+    loading.textContent = 'Loading all emojis…';
+    pickerPanel.appendChild(loading);
+
+    // Mount directly under <body> so news-card/news-list overflow cannot crop it.
+    document.body.appendChild(pickerPanel);
+
+    const buttonRect = addButton.getBoundingClientRect();
+    const panelWidth = Math.min(360, window.innerWidth - 24);
+    const panelHeight = Math.min(390, window.innerHeight - 24);
+    const left = Math.max(12, Math.min(buttonRect.left, window.innerWidth - panelWidth - 12));
+    const spaceAbove = buttonRect.top - 12;
+    const top = spaceAbove >= Math.min(panelHeight, 300)
+        ? Math.max(12, buttonRect.top - panelHeight - 8)
+        : Math.max(12, Math.min(buttonRect.bottom + 8, window.innerHeight - panelHeight - 12));
+
+    pickerPanel.style.position = 'fixed';
+    pickerPanel.style.left = `${left}px`;
+    pickerPanel.style.top = `${top}px`;
+    pickerPanel.style.width = `${panelWidth}px`;
+    pickerPanel.style.height = `${panelHeight}px`;
+    pickerPanel.style.bottom = 'auto';
+    pickerPanel.style.zIndex = '2147483000';
+
+    const closePicker = event => {
+        if (!pickerPanel.contains(event.target) && event.target !== addButton) {
+            pickerPanel.remove();
+            document.removeEventListener('pointerdown', closePicker, true);
+            document.removeEventListener('keydown', onEscape, true);
+        }
+    };
+    const onEscape = event => {
+        if (event.key === 'Escape') {
+            pickerPanel.remove();
+            document.removeEventListener('pointerdown', closePicker, true);
+            document.removeEventListener('keydown', onEscape, true);
+        }
+    };
+    setTimeout(() => {
+        document.addEventListener('pointerdown', closePicker, true);
+        document.addEventListener('keydown', onEscape, true);
+    }, 0);
+
+    Promise.all([loadEmojiPickerLibrary(), loadTwemojiLibrary()]).then(() => {
+        if (!pickerPanel.isConnected) return;
+
+        pickerPanel.replaceChildren();
+
+        const customRow = document.createElement('div');
+        customRow.className = 'news-custom-emoji-row';
+        const customHeading = document.createElement('div');
+        customHeading.className = 'news-custom-emoji-heading';
+        customHeading.textContent = 'Kiryat Eliezer Empire — Custom';
+        customRow.appendChild(customHeading);
+
+        Object.entries(CUSTOM_NEWS_REACTIONS).forEach(([token, item]) => {
+            const customButton = document.createElement('button');
+            customButton.type = 'button';
+            customButton.className = 'news-custom-emoji-option';
+            customButton.title = item.label;
+            customButton.setAttribute('aria-label', item.label);
+            const image = document.createElement('img');
+            image.src = item.src;
+            image.alt = item.label;
+            customButton.appendChild(image);
+            customButton.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                pickerPanel.remove();
+                document.removeEventListener('pointerdown', closePicker, true);
+                document.removeEventListener('keydown', onEscape, true);
+                changeNewsReaction(newsId, token, addButton);
+            });
+            customRow.appendChild(customButton);
+        });
+
+        const picker = document.createElement('emoji-picker');
+        picker.className = 'news-full-emoji-picker';
+        picker.setAttribute('locale', 'en');
+        picker.addEventListener('emoji-click', event => {
+            // Do not rewrite/remove flag buttons inside the picker's shadow DOM:
+            // doing so can interfere with its internal selection event handling.
+            const emoji = event.detail && event.detail.unicode;
+            if (!emoji) return;
+
+            pickerPanel.remove();
+            document.removeEventListener('pointerdown', closePicker, true);
+            document.removeEventListener('keydown', onEscape, true);
+            changeNewsReaction(newsId, emoji, addButton);
+        });
+
+        pickerPanel.appendChild(customRow);
+        pickerPanel.appendChild(picker);
+        applyTwemojiToPicker(picker);
+
+    }).catch(error => {
+        console.error('Could not load emoji picker:', error);
+        loading.textContent = 'Could not load the emoji library. Check your internet connection and reload.';
+    });
+}
+async function loadNewsReactions(newsIds) {
+    const ids = [...new Set((newsIds || []).map(String))];
+    if (!ids.length) return;
+
+    const { data, error } = await db
+        .from('news_reactions')
+        .select('news_id, emoji')
+        .in('news_id', ids);
+
+    if (error) {
+        console.error('Could not load news reactions:', error);
+        return;
+    }
+
+    ids.forEach(id => reactionCountsByNews.set(id, {}));
+    (data || []).forEach(row => {
+        const key = String(row.news_id);
+        const counts = reactionCountsByNews.get(key) || {};
+        counts[row.emoji] = (counts[row.emoji] || 0) + 1;
+        reactionCountsByNews.set(key, counts);
+    });
+
+    ids.forEach(id => {
+        const card = newsList.querySelector(`.news-card[data-news-id="${CSS.escape(id)}"]`);
+        if (card) renderNewsReactions(card, id);
+    });
+}
+
+async function changeNewsReaction(newsId, emoji, button) {
+    if (!button || button.dataset.busy === 'true') return;
+    button.dataset.busy = 'true';
+    button.disabled = true;
+
+    const previous = getSavedNewsReaction(newsId);
+    const next = previous === emoji ? null : emoji;
+
+    try {
+        const { error } = await db.rpc('set_news_reaction', {
+            // PostgREST expects text here; news.id may be numeric in Supabase.
+            p_news_id: String(newsId),
+            p_visitor_id: getReactionVisitorId(),
+            p_emoji: next
+        });
+        if (error) throw error;
+
+        saveNewsReaction(newsId, next);
+        await loadNewsReactions([newsId]);
+    } catch (error) {
+        console.error('Could not save news reaction:', error);
+        button.title = `Could not save reaction: ${error.message || 'Unknown error'}`;
+        alert(`Could not save reaction.\n${error.message || error.details || 'Check the browser console and Supabase SQL setup.'}`);
+    } finally {
+        button.disabled = false;
+        delete button.dataset.busy;
+    }
+}
+
+function subscribeToNewsReactions() {
+    if (reactionChannel) return;
+
+    reactionChannel = db
+        .channel('public-news-reactions')
+        .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'news_reactions'
+        }, payload => {
+            const newsId = payload.new?.news_id || payload.old?.news_id;
+            if (newsId == null) return;
+            loadNewsReactions([newsId]);
+        })
+        .subscribe();
+}
+
+// ========================================
 // CREATE NEWS CARD
 // ========================================
 
@@ -1800,6 +2255,13 @@ function createNewsCard(news) {
         showNewsOnMap(news.id);
     });
     card.appendChild(mapButton);
+
+    // REACTIONS
+    const reactions = document.createElement('div');
+    reactions.className = 'news-reactions';
+    reactions.setAttribute('aria-label', 'Reactions');
+    card.appendChild(reactions);
+    renderNewsReactions(card, news.id);
 
     return card;
 }
@@ -1909,6 +2371,8 @@ async function loadMoreNews() {
             newsList.appendChild(createNewsCard(news));
         });
 
+        loadNewsReactions(newsItems.map(news => news.id));
+
         currentNewsOffset += newsItems.length;
 
         hasMoreNews =
@@ -2007,6 +2471,8 @@ async function refreshNews() {
                 newsList.appendChild(createNewsCard(news));
             });
 
+            loadNewsReactions(newestItems.map(news => news.id));
+
             currentNewsOffset = newestItems.length;
 
             hasMoreNews =
@@ -2045,6 +2511,7 @@ async function refreshNews() {
                 }
             });
 
+            loadNewsReactions(newItems.map(news => news.id));
             currentNewsOffset += newItems.length;
         }
 
@@ -2134,3 +2601,7 @@ db
 // Backup refresh every 60 seconds
 
 setInterval(refreshNews, 60000);
+
+
+/* Realtime reaction counts */
+subscribeToNewsReactions();

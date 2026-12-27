@@ -564,3 +564,312 @@ html[dir="rtl"] .news-status {
 html[dir="rtl"] #load-more-wrapper {
     direction: rtl;
 }
+
+/* Full Unicode emoji picker (emoji-picker-element) */
+.news-emoji-picker {
+    position: absolute;
+    z-index: 1000;
+    left: 0;
+    bottom: calc(100% + 8px);
+    width: min(360px, calc(100vw - 48px));
+    height: 390px;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #e8edf2;
+    background: #18212a;
+    border: 1px solid #465565;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+}
+
+.news-emoji-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 15px;
+    color: #b9c6d2;
+    text-align: center;
+    font-size: 13px;
+}
+
+.news-full-emoji-picker {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --background: #18212a;
+    --border-color: #465565;
+    --input-border-color: #3b4a58;
+    --input-font-color: #e8edf2;
+    --input-placeholder-color: #9eacb9;
+    --outline-color: #438dcc;
+    --category-font-color: #b9c6d2;
+    --button-hover-background: #344657;
+    --indicator-color: #438dcc;
+    --emoji-padding: 7px;
+}
+
+@media (max-width: 800px) {
+    .news-emoji-picker {
+        width: min(340px, calc(100vw - 42px));
+        height: 370px;
+    }
+}
+
+/* Reaction row and + button — explicit styling (avoid browser-default button) */
+.news-reactions {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 38px;
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px solid #38434f;
+    overflow: visible;
+}
+
+.news-reaction,
+.news-reaction-add {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 38px;
+    min-height: 34px;
+    padding: 5px 10px;
+    color: #dce6ef;
+    background: #202b36;
+    border: 1px solid #526273;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.news-reaction:hover,
+.news-reaction-add:hover {
+    background: #344657;
+    border-color: #7d96ad;
+}
+
+.news-reaction.is-selected {
+    color: #fff;
+    background: #244d70;
+    border-color: #59a5e8;
+}
+
+.news-reaction:disabled { opacity: .6; cursor: wait; }
+.news-reaction-emoji { font-size: 17px; }
+.news-reaction-count { font-size: 11px; font-weight: 700; }
+
+.news-reaction-add {
+    width: 36px;
+    min-width: 36px;
+    height: 34px;
+    padding: 0;
+    color: #fff;
+    background: #293947;
+    border: 1px solid #71879a;
+    border-radius: 50%;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+
+.news-reaction-add::before,
+.news-reaction-add::after { content: none !important; }
+
+.news-emoji-picker {
+    position: absolute;
+    z-index: 9999;
+    left: 0;
+    bottom: calc(100% + 9px);
+    width: min(360px, calc(100vw - 48px));
+    height: 390px;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #18212a;
+    border: 1px solid #526273;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.55);
+}
+
+.news-emoji-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #cbd5df;
+    font-size: 13px;
+}
+
+.news-full-emoji-picker {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --background: #18212a;
+    --border-color: #465565;
+    --input-border-color: #3b4a58;
+    --input-font-color: #e8edf2;
+    --input-placeholder-color: #9eacb9;
+    --outline-color: #438dcc;
+    --category-font-color: #b9c6d2;
+    --button-hover-background: #344657;
+    --indicator-color: #438dcc;
+}
+
+@media (max-width: 800px) {
+    .news-reaction-add { width: 38px; height: 36px; }
+    .news-emoji-picker { width: min(340px, calc(100vw - 42px)); height: 370px; }
+}
+
+
+/* Picker is mounted on document.body and positioned against the viewport. */
+.news-emoji-picker {
+    position: fixed !important;
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    overflow: hidden;
+    padding: 8px;
+    background: #18212a;
+    border: 1px solid #526273;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.55);
+}
+
+.news-full-emoji-picker {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    --background: #18212a;
+    --border-color: #465565;
+    --input-border-color: #3b4a58;
+    --input-font-color: #e8edf2;
+    --input-placeholder-color: #9eacb9;
+    --outline-color: #438dcc;
+    --category-font-color: #b9c6d2;
+    --button-hover-background: #344657;
+    --indicator-color: #438dcc;
+}
+
+/* Custom Empire / Bronik Group / Wrap Station reaction emoji */
+.news-custom-emoji-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 5px 9px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #465565;
+}
+
+.news-custom-emoji-heading {
+    flex: 0 0 100%;
+    color: #b9c6d2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.news-custom-emoji-option {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 44px;
+    padding: 3px;
+    background: #263441;
+    border: 1px solid #526273;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.news-custom-emoji-option:hover {
+    background: #3a4d5e;
+    border-color: #8aa2b7;
+}
+
+.news-custom-emoji-option img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.news-reaction-custom-image {
+    display: inline-block;
+    width: 34px;
+    height: 21px;
+    object-fit: contain;
+    vertical-align: middle;
+    border-radius: 4px;
+}
+
+.news-emoji-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.news-full-emoji-picker {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: calc(100% - 67px);
+}
+
+
+/* Wide digital custom flag reactions (WEBP assets). */
+.news-custom-emoji-option {
+    width: 68px;
+    height: 44px;
+    border-radius: 7px;
+}
+.news-custom-emoji-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.news-reaction-custom-image {
+    width: 34px;
+    height: 21px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+
+/* Country flag emoji are rendered as Twemoji images for consistent Windows support. */
+.news-reaction-flag-image,
+.news-full-emoji-picker img.emoji {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    object-fit: contain;
+    vertical-align: -0.2em;
+}
+
+.news-reaction-flag-image {
+    width: 22px;
+    height: 17px;
+    border-radius: 2px;
+}
