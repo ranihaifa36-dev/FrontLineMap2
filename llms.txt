@@ -8,6 +8,9 @@ Website: https://kiryateliezerempire.com/
 AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 
 ## Content pages
+- ⚡️ХОДЯТ СЛУХИ О ВОЗОБНОВЛЕНИИ ФРОНТА С ЕВРОПОЙ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/5e7246b3-e3b9-4fa8-b476-36acfc5e60bb-item.html
+- ⚡️БОМБЁЖКА⚡️ (News): https://kiryateliezerempire.com/ai-content/news/2b84946b-85af-4c4d-a771-13a1b6e446ba-item.html
+- ⚡️ПРОДОЛЖАЮТЯ БОИ В ЮЖНОЙ ФРАНЦИИ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/654d50b9-232c-43a2-9fe0-9e436289c2e7-item.html
 - ⚡️ ШОН САМАНЙЕЦ ⚡️ (News): https://kiryateliezerempire.com/ai-content/news/22a8b245-615b-4574-9b8b-5bc22ccfc7e3-item.html
 - ⚡️ШОН САМАНЙЕЦ:⚡️ (News): https://kiryateliezerempire.com/ai-content/news/48185550-7db7-43f5-8a38-1959a744b30e-item.html
 - ⚡️⚡️МАКРОН:⚡️⚡️ (News): https://kiryateliezerempire.com/ai-content/news/3f55da1d-dbd7-4aae-a7d9-1ab2439609cb-item.html
@@ -145,6 +148,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Парламент Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/5-item.html
 - Центральный Банк Кирьят Элиезера (State profile): https://kiryateliezerempire.com/ai-content/state-profile-items/17-item.html
 - ЛЕОНИД АБУ ХОРОШКИН - ЖИВ? (Videos): https://kiryateliezerempire.com/ai-content/videos/25f7ec09-7c01-4093-8cdb-c16b51f9f95a-item.html
+- Frontline — December 27, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/b534e50a-3eec-47b4-b329-43e86050f195-frontline-december-27-2026.html
 - Frontline — December 26, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/ae4a53ea-b778-4497-a3f6-bf0040f690f2-frontline-december-26-2026.html
 - Frontline — December 25, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/a1696b71-3f4c-43e6-8b94-f2399f40d285-frontline-december-25-2026.html
 - Frontline — December 24, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/91c619ba-8566-446b-9380-f6471117ebb4-frontline-december-24-2026.html
