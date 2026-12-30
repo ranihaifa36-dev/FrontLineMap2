@@ -180,6 +180,7 @@ AI-readable content index: https://kiryateliezerempire.com/ai-content/index.html
 - Frontline — December 4, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/fa0c0dc0-96dd-4351-99b2-2af501075a27-frontline-december-4-2026.html
 - Frontline — November 22, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/57fef3e2-f650-46cf-995c-d93557b37d83-frontline-november-22-2026.html
 - Frontline — August 8, 2026 (Maps): https://kiryateliezerempire.com/ai-content/maps/b470afb1-9973-4a16-9718-1952eee036b7-frontline-august-8-2026.html
+- Map archive — 2026-12-31 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-31.html
 - Map archive — 2026-12-30 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-30.html
 - Map archive — 2026-12-29 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-29.html
 - Map archive — 2026-12-28 (Map archive): https://kiryateliezerempire.com/ai-content/map-archive/2026-12-28.html
